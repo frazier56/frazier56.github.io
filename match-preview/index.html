@@ -504,6 +504,7 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .mkr.ramp::-webkit-slider-thumb{border-color:var(--c,#8B5CF6);margin-top:-9px}.mkr.ramp::-moz-range-thumb{border-color:var(--c,#8B5CF6)}
 .dqcard .ir{display:flex;align-items:center;justify-content:space-between;gap:12px}.dqcard .ir small{display:inline;margin-left:8px;color:var(--mut)}.dqcard .sw{flex:none}
 .gts{display:flex;justify-content:center;margin:10px 0 0;min-height:0}.tsok{color:var(--ok);font-weight:700}.gsel .flg{margin-right:8px}.gsel{display:flex;align-items:center}.gsel>span{display:flex;align-items:center;gap:8px}.gopt .flg{margin:0 10px 0 0}
+.meter .mp b{display:block;transform-origin:right center;will-change:transform}.meter .mp b.cnt{color:#7C3AED}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1500,6 +1501,18 @@ function tsMount(){const el=document.getElementById('g-ts');if(!el||!S.gt)return
   if(G.cap){el.innerHTML='<small class="tsok">✓</small>';return}
   tsLoad().then(()=>{const el2=document.getElementById('g-ts');if(!el2||!window.turnstile||el2.dataset.on)return;el2.dataset.on='1';
     try{window.turnstile.render(el2,{sitekey:TSKEY,theme:document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light',callback:tok=>{if(S.gt){S.gt.cap=tok;const b=document.getElementById('g-err');if(b&&b.textContent===t('gErrCap'))b.textContent=''}},'expired-callback':()=>{if(S.gt)S.gt.cap=''},'error-callback':()=>{if(S.gt)S.gt.cap=''}})}catch(e){TS.on=false}}).catch(()=>{TS.on=false})}
+function mpAnim(){const P=S.me;if(!P||!P.seek||!document.querySelector('.meter .mp b'))return;let to;try{to=funnel(P.seek,P.mk).slice(-1)[0].rem}catch(e){return}
+  if(S.mpShown===undefined||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){S.mpShown=to;return}
+  if(!S.mpA&&to===S.mpShown)return;
+  if(!S.mpA||S.mpA.to!==to)S.mpA={from:S.mpShown,to,t0:performance.now()};
+  const A=S.mpA,dur=950;if(A.run)return;A.run=1;
+  const step=now=>{if(S.mpA!==A)return;const p=Math.min(1,(now-A.t0)/dur),e=1-Math.pow(1-p,3.4),v=A.from+(A.to-A.from)*e;S.mpShown=v;
+    const b=document.querySelector('.meter .mp b'),o=document.querySelector('.meter .mp small.one');
+    if(b){b.textContent=pctOnly(v);const sc=p<.14?1+.24*(p/.14):1+.24*(1-(p-.14)/.86);b.style.transform='scale('+sc.toFixed(3)+')';b.classList.toggle('cnt',p<1)}
+    if(o)o.textContent=t('oneIn',{n:oneN(v)});
+    if(p<1)requestAnimationFrame(step);else{S.mpShown=A.to;S.mpA=null;if(b){b.style.transform='';b.classList.remove('cnt')}mkUpdateMeter()}};
+  requestAnimationFrame(step)}
+function mkUpdateMeter(){const P=S.me,m=document.querySelector('.meter .mp');if(P&&m)m.innerHTML=mpHtml(P)}
 function renderGate(){const G=S.gt=S.gt||{cc:'US',st:0,f:'',l:'',ph:'',em:'',loc:'',err:''};
   const hdr=`<h2>${t('gateT')}</h2><p>${t('gateS')}</p>`;
   let body='';
@@ -1519,7 +1532,7 @@ function gateRead(){const G=S.gt,v=id=>{const e=document.getElementById(id);retu
 function render(){document.body.classList.remove('hidebars');const y=window.scrollY;const root=document.getElementById('app');let h='';
   if(S.screen==='home')h=renderHome();else if(S.screen==='setup')h=renderSetup();else if(S.screen==='think')h=renderThink();else if(S.screen==='gate')h=renderGate();else if(S.screen==='done')h=renderDone();else if(S.screen==='match')h=renderMatch();else if(S.screen==='review')h=renderReview();else if(S.screen==='teaser')h=renderTeaser();else if(S.screen==='reveal')h=renderReveal();else if(S.screen==='pay')h=renderPay();else if(S.screen==='paid')h=renderPaid();else if(S.screen==='terms')h=renderTerms();
   else{const i=S.me.step,st=STEPS[i];h=st.kind==='pick'?(st.k==='imp'?renderTwo(i,'imp'):renderPick(i)):st.kind==='bring'?renderBring(i):st.kind==='market'?renderMarket(i):st.kind==='sort'?renderSort(i):st.kind==='social'?renderSocial(i):st.kind==='points'?renderPoints(i):renderDil(i)}
-  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline');if(S.screen==='gate')tsMount()}
+  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline');if(S.screen==='gate')tsMount();mpAnim()}
 const TIPS=['must','market','deal','social'];
 const ROBOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="var(--hue)"/><rect x="10" y="14" width="44" height="36" rx="13" fill="var(--glass2)" stroke="var(--hue)" stroke-width="3"/><g class="eyes"><circle cx="24" cy="31" r="4.5" fill="var(--hue)"/><circle cx="40" cy="31" r="4.5" fill="var(--hue)"/></g><path d="M25 41q7 6 14 0" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="6" height="12" rx="3" fill="var(--hue)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="var(--hue)"/></svg>';
 function reviseHtml(){return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('rvT')}</div></div><p>${t('rvB')}</p><div class="tipbtns"><button class="btn" data-a="rvok">${t('tipOk')}</button></div></div></div>`}
