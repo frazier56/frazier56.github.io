@@ -666,7 +666,7 @@ const MARKET_ORDER=['single','height','income','build','edu','kids','life','supp
 const PRICES={one:2.99,three:7.97,five:12.95,ten:19.97,cop:{one:11900,three:31900,five:51900,ten:79900}};
 const PROMO_NORM='wintermatch2026';
 
-const SOCIAL_IDS=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22'];
+const SOCIAL_IDS=['s1','s2','s4','s5','s6','s7','s8','s9','s11','s12','s14','s15','s16','s19','s20'];
 const INTEG_IDS=['s16','s17','s18','s19','s20','s21','s22'];
 const EXERCISES=[
 ['truth','integrity',5,'One honest sentence',['Think of one thing you have been shading, leaving out or letting slide with someone.','Write the plain version in one sentence, with no excuse attached.','Say it to them kindly today, or decide the date you will.'],'Una frase honesta',['Piensa en algo que has suavizado, omitido o dejado pasar con alguien.','Escríbelo de forma simple en una frase, sin excusas.','Díselo con cariño hoy, o decide la fecha en que lo harás.']],
@@ -767,18 +767,20 @@ function funnel(seek,sel){const M=MARKET[seek];let rem=1000;const out=[{key:'all
 function marketNote(rem){return rem>=300?'open':rem>=100?'healthy':rem>=30?'selective':rem>=10?'narrow':'rare'}
 
 // Everyday You: outside circle vs closest circle + emotional IQ + goodwill (self-report, 1-5)
-const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-function integrityRaw(s){return avg([s.s16,6-s.s17,s.s18,6-s.s19,s.s20,s.s21,s.s22])}
-function socialProfile(s){if(!s||!['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15'].every(k=>s[k]!=null))return null;const hasI=['s16','s17','s18','s19','s20','s21','s22'].every(k=>s[k]!=null);
-  const outer=avg([s.s1,s.s2,s.s9]),inner=avg([s.s3,s.s4,s.s5,6-s.s6,s.s8]);
+const avg=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((x,y)=>x+y,0)/a.length:3};
+const rv=x=>x==null?null:6-x;
+function integrityRaw(s){return avg([s.s16,rv(s.s17),s.s18,rv(s.s19),s.s20,s.s21,s.s22])}
+function socialProfile(s){if(!s||!['s1','s2','s4','s5','s6','s7','s8','s9','s11','s12','s14','s15'].every(k=>s[k]!=null))return null;const hasI=['s16','s19','s20'].every(k=>s[k]!=null);
+  const outer=avg([s.s1,s.s2,s.s9]),inner=avg([s.s3,s.s4,s.s5,rv(s.s6),s.s8]);
   const oh=outer>=3.5,ih=inner>=3.5;const q=oh&&ih?'warm':oh&&!ih?'charm':!oh&&ih?'quiet':'grow';
   const pct=v=>Math.round(100*(v-1)/4);
-  const steady=pct(avg([s.s12,6-s.s6,s.s5]));
-  const integrity=hasI?pct(avg([s.s16,6-s.s17,s.s18,6-s.s19,s.s20,s.s21,s.s22])):null;
+  const steady=pct(avg([s.s12,rv(s.s6),s.s5]));
+  const integrity=hasI?pct(integrityRaw(s)):null;
+  const eqA=avg([s.s11,s.s12,s.s13,s.s5,s.s7,s.s8,rv(s.s6)]);
   return {integrity,outer:pct(outer),inner:pct(inner),gap:Math.round((outer-inner)*25),q,stress:s.s6>=4,
-    eq:pct(avg([s.s11,s.s12,s.s13,s.s5,s.s7,s.s8,6-s.s6])),eqF:100*(avg([s.s11,s.s12,s.s13,s.s5,s.s7,s.s8,6-s.s6])-1)/4,goodwill:pct(avg([s.s14,s.s15,s.s1,s.s2])),
+    eq:pct(eqA),eqF:100*(eqA-1)/4,goodwill:pct(avg([s.s14,s.s15,s.s1,s.s2])),
     steady,steadyBand:steady>=75?'steady':steady>=50?'mostly':'reactive',
-    weak:[['stress',(s.s6>=4?0:5)+Math.min(s.s4,s.s12)],['apology',s.s5],['strangers',(s.s1+s.s2)/2],['fear',s.s8],['listen',s.s7],['tone',5-Math.max(0,outer-inner)],['aware',s.s11],['goodwill',(s.s14+s.s15)/2]].concat(hasI?[['integrity',integrityRaw(s)]]:[]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}}
+    weak:[['stress',(s.s6>=4?0:5)+Math.min(s.s4==null?s.s12:s.s4,s.s12)],['apology',s.s5],['strangers',(s.s1+s.s2)/2],['fear',s.s8],['listen',s.s7],['tone',5-Math.max(0,outer-inner)],['aware',s.s11],['goodwill',(s.s14+s.s15)/2]].concat(hasI?[['integrity',integrityRaw(s)]]:[]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}}
 if(false)module.exports={iqExact,iqFinal,socialProfile,matchScore,iq,iqTitle,balance,funnel,marketNote,dirScore,TRAITS,NEGS,DILEMMAS,MARKET,FOUNDATION};
 const T={en:{
 tagline:'Nobody is perfect. Can you decide what matters most to you?',sub:'Everything of value has a cost, and not only in money. Every quality you ask for in a partner leaves fewer people who fit. In eight quick rounds, you choose what matters most, see what each choice costs you, and find where you can bend to open the door to more people. Then see how well you fit with someone.',
@@ -1315,7 +1317,7 @@ function renderTwo(i,kind){const P=S.me,max=8;const sel=tpSel(P,kind),cnt=sel.le
   const anim=S.dslide?' '+S.dslide:'';S.dslide='';const lab=kind==='bring'?t('lvl'+lv):t('impSev'+lv);
   const ends=kind==='bring'?[t('lvl1'),t('lvl3')]:[t('impSev1'),t('impSev5')];
   const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(it.n)}</h3><p class="sm" style="margin:0 0 4px">${esc(it.d)}</p><p class="tpq">${t(kind==='bring'?'tpRateB':'impHow')}</p><div class="tplab"><b id="lvv_${kind}_${it.id}" style="color:${rampC(kind,lv,mx)}">${lab}</b></div><div class="mkw lvw"><input type="range" class="mkr lvr ramp ${kind==='imp'?'rev':''}" tabindex="-1" data-kind="${kind}" data-id="${it.id}" min="1" max="${mx}" step="1" value="${lv}" style="--c:${rampC(kind,lv,mx)}" aria-label="${esc(it.n)}"></div><div class="mkends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div>`+
-   (kind==='imp'?`<div class="ir" style="margin-top:14px"><span>${t('impWork')}<small>${(P.impWork||{})[it.id]?t('yes'):t('no')}</small></span><button class="sw ${(P.impWork||{})[it.id]?'on':''}" data-a="iwork" data-id="${it.id}" role="switch" aria-checked="${!!(P.impWork||{})[it.id]}" aria-label="${esc(t('impWork'))}"><i></i></button></div>`:'')+`</div>`;
+   (kind==='imp'?`<div class="ir" id="iwrow" style="margin-top:14px${lv>3?';display:none':''}"><span>${t('impWork')}<small>${(P.impWork||{})[it.id]?t('yes'):t('no')}</small></span><button class="sw ${(P.impWork||{})[it.id]?'on':''}" data-a="iwork" data-id="${it.id}" role="switch" aria-checked="${!!(P.impWork||{})[it.id]}" aria-label="${esc(t('impWork'))}"><i></i></button></div>`:'')+`</div>`;
   return stepHead(i)+cqMeta('rq',n,q,true)+`<div class="dqwrap">${card}</div><div class="navrow"><button class="btn ghost" data-a="tpback">${t('back')}</button><button class="btn" data-a="tpnext">${t('next')}</button></div><p class="saved">✓ ${t('savedDev')}</p>`+foot()}
 const renderBring=i=>renderTwo(i,'bring');
 const mkRows=(P)=>{const M=MARKET[P.seek];const ord=MARKET_ORDER.filter(k=>M[k].length);ord.sort((x,y)=>(M[x].length===1?0:1)-(M[y].length===1?0:1));return ord.map(k=>{const cur=P.mk[k]===undefined?-1:P.mk[k];const n=M[k].length;const lbl=cur<0?t('noPref'):(S.lang==='es'?M[k][cur][1]:M[k][cur][0])+' · '+(M[k][cur][2]>=0.01?Math.round(M[k][cur][2]*100)+'%':(M[k][cur][2]*100).toFixed(2)+'%');
@@ -1461,7 +1463,7 @@ async function sendChat(){const el=document.getElementById('chatin');const txt=(
   msgs[0].content=t('coachSys',{ex:exName(ex),area:ex[1]})+'\n\n'+msgs[0].content;
   try{await SAMPLE(msgs,{cache:false,onText:({text})=>{ans.c=text;paintChat()}})}catch(e){if(!ans.c)ans.c=t('chatErr');paintChat()}S.busy=false;render()}
 function renderSocial(i){const P=S.me,L=SOC[S.lang],n=SOCIAL_IDS.length;const q=Math.max(0,Math.min(n-1,S.sq||0));S.sq=q;const id=SOCIAL_IDS[q];const anim=S.dslide?' '+S.dslide:'';S.dslide='';
-  const done=S.sqd===undefined?SOCIAL_IDS.every(x=>P.soc[x]!=null):S.sqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(L[q])}</h3><div class="sc5">${[1,2,3,4,5].map(x=>`<button data-a="socans" data-id="${id}" data-v="${x}" class="${P.soc[id]===x?'on':''}">${x}</button>`).join('')}</div><div class="sc5l"><span>${t('scNever')}</span><span>${t('scAlways')}</span></div></div>`;
+  const done=S.sqd===undefined?SOCIAL_IDS.every(x=>P.soc[x]!=null):S.sqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(L[Number(id.slice(1))-1])}</h3><div class="sc5">${[1,2,3,4,5].map(x=>`<button data-a="socans" data-id="${id}" data-v="${x}" class="${P.soc[id]===x?'on':''}">${x}</button>`).join('')}</div><div class="sc5l"><span>${t('scNever')}</span><span>${t('scAlways')}</span></div></div>`;
   return stepHead(i)+(done?cqDone('sq'):cqMeta('sq',n,q,P.soc[id]!=null)+`<div class="dqwrap">${card}</div>`)+navBar(i)+foot()}
 // ---------- match / report ----------
 function renderMatch(){const P=S.me,code=S.matchCode,inv=db.invites[code];if(!inv)return head()+foot();
@@ -1565,8 +1567,8 @@ function closeGrade(adv){S.grade=null;S.tip=null;if(adv)advance();else{persist()
 function lvInput(r){const P=S.me,kind=r.dataset.kind,id=r.dataset.id,max=Number(r.max);let v=Number(r.value);
   if(kind==='bring'){const had=!!P.bring[id];if(!had&&v>0&&Object.keys(P.bring).length+(P.custom.bring||[]).length>=8){r.value=0;toast(t('c_full',{m:8}));return}if(v>0)P.bring[id]=v;else delete P.bring[id]}
   else{P.impLv=P.impLv||{};P.impWork=P.impWork||{};const had=P.imp.includes(id);if(!had&&v>0){if(P.imp.length+(P.custom.imp||[]).length>=STEPS.find(x=>x.k==='imp').max){r.value=0;toast(t('c_full',{m:STEPS.find(x=>x.k==='imp').max}));return}P.imp.push(id)}
-    if(v>0)P.impLv[id]=v;else{P.imp=P.imp.filter(x=>x!==id);delete P.impLv[id];delete P.impWork[id]}}
-  r.style.setProperty('--p',v/max*100+'%');const lb=document.getElementById('lvv_'+kind+'_'+id);if(lb){lb.textContent=lvLabel(kind,v);lb.className=v>0?'':'off';if(r.classList.contains('ramp')){const c=rampC(kind,v,max);r.style.setProperty('--c',c);lb.style.color=c}}const row=r.closest('.lvrow');if(row)row.classList.toggle('on',v>0)}
+    if(v>0){P.impLv[id]=v;if(v>3)delete P.impWork[id]}else{P.imp=P.imp.filter(x=>x!==id);delete P.impLv[id];delete P.impWork[id]}}
+  r.style.setProperty('--p',v/max*100+'%');const lb=document.getElementById('lvv_'+kind+'_'+id);if(lb){lb.textContent=lvLabel(kind,v);lb.className=v>0?'':'off';if(r.classList.contains('ramp')){const c=rampC(kind,v,max);r.style.setProperty('--c',c);lb.style.color=c}}const row=r.closest('.lvrow');if(row)row.classList.toggle('on',v>0);const iw=document.getElementById('iwrow');if(iw&&kind==='imp')iw.style.display=v>3?'none':'flex'}
 function nextStep(){const P=S.me;P.tips=P.tips||{};const cs=STEPS[P.step];P.iqBank=iqExact(P);
   const tip=cs&&TIPS.includes(cs.k)&&!P.tips[cs.k]?cs.k:null;
   if(!tip){advance();return}
