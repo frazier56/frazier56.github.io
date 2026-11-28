@@ -757,8 +757,8 @@ function socialProfile(s){if(!s||!['s1','s2','s3','s4','s5','s6','s7','s8','s9',
     weak:[['stress',(s.s6>=4?0:5)+Math.min(s.s4,s.s12)],['apology',s.s5],['strangers',(s.s1+s.s2)/2],['fear',s.s8],['listen',s.s7],['tone',5-Math.max(0,outer-inner)],['aware',s.s11],['goodwill',(s.s14+s.s15)/2]].concat(hasI?[['integrity',integrityRaw(s)]]:[]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}}
 if(false)module.exports={iqExact,iqFinal,socialProfile,matchScore,iq,iqTitle,balance,funnel,marketNote,dirScore,TRAITS,NEGS,DILEMMAS,MARKET,FOUNDATION};
 const T={en:{
-tagline:'Nobody is perfect. What matters most to you?',sub:'Eight quick rounds. Pick what matters, see what it costs, and find out how well you fit with someone.',
-start:'Start',resume:'Resume',minutes:'About 10 minutes · Private · No account',invitedBy:'{n} invited you to play',invitedSub:'You each answer privately. Nobody sees anything until you both finish.',
+tagline:'Nobody is perfect. Can you decide what matters most to you?',sub:'Everything of value has a cost, and not only in money. Every quality you ask for in a partner leaves fewer people who fit. In eight quick rounds, you choose what matters most, see what each choice costs you, and find where you can bend to open the door to more people. Then see how well you fit with someone.',
+start:'Start',resume:'Resume',minutes:'About 10 minutes · Private · No account to start',invitedBy:'{n} invited you to play',invitedSub:'You each answer privately. Nobody sees anything until you both finish.',
 setupTitle:'About you',name:'Your first name',lang:'Language',iam:'I am',seek:'I am looking for',man:'Man',woman:'Woman',iamMan:'Man',iamWoman:'Woman',
 kidsNow:'Children now',k0:'None',k1:'1',k2:'2+',wantsKids:'Want children',wy:'Yes',wo:'Open',wn:'No',cont:'Continue',back:'Back',finish:'Finish',
 stepOf:'Step {a} of {b}',minLeft:'about {n} min left',picked:'{a} of {b} picked',pickedFree:'{a} picked',noLimit:'No limit',
@@ -827,8 +827,8 @@ foot:'One Match · The Relationship Puzzle · by One Social',
 yourResults:'Your results',myMatches:'Your matches',noMatches:'No one has finished yet.',
 you:'You'
 },es:{
-tagline:'Nadie es perfecto. ¿Qué es lo más importante para ti?',sub:'Ocho rondas rápidas. Elige lo que importa, mira lo que cuesta y descubre qué tan bien encajas con alguien.',
-start:'Empezar',resume:'Continuar',minutes:'Unos 10 minutos · Privado · Sin cuenta',invitedBy:'{n} te invitó a jugar',invitedSub:'Cada uno responde en privado. Nadie ve nada hasta que ambos terminen.',
+tagline:'Nadie es perfecto. ¿Puedes decidir qué es lo más importante para ti?',sub:'Todo lo valioso tiene un costo, y no solo en dinero. Cada cualidad que pides en una pareja deja menos personas que encajan. En ocho rondas rápidas, eliges lo que más importa, ves lo que te cuesta cada elección y descubres dónde puedes ceder para abrir la puerta a más personas. Luego mira qué tan bien encajas con alguien.',
+start:'Empezar',resume:'Continuar',minutes:'Unos 10 minutos · Privado · Sin cuenta para empezar',invitedBy:'{n} te invitó a jugar',invitedSub:'Cada uno responde en privado. Nadie ve nada hasta que ambos terminen.',
 setupTitle:'Sobre ti',name:'Tu nombre',lang:'Idioma',iam:'Soy',seek:'Busco',man:'Hombre',woman:'Mujer',iamMan:'Hombre',iamWoman:'Mujer',
 kidsNow:'Hijos actuales',k0:'Ninguno',k1:'1',k2:'2+',wantsKids:'Quiero hijos',wy:'Sí',wo:'Abierto',wn:'No',cont:'Continuar',back:'Atrás',finish:'Terminar',
 stepOf:'Paso {a} de {b}',minLeft:'faltan unos {n} min',picked:'{a} de {b} elegidos',pickedFree:'{a} elegidos',noLimit:'Sin límite',
