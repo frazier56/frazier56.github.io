@@ -505,6 +505,7 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .dqcard .ir{display:flex;align-items:center;justify-content:space-between;gap:12px}.dqcard .ir small{display:inline;margin-left:8px;color:var(--mut)}.dqcard .sw{flex:none}
 .gts{display:flex;justify-content:center;margin:10px 0 0;min-height:0}.tsok{color:var(--ok);font-weight:700}.gsel .flg{margin-right:8px}.gsel{display:flex;align-items:center}.gsel>span{display:flex;align-items:center;gap:8px}.gopt .flg{margin:0 10px 0 0}
 .meter .mp b{display:block;transform-origin:right center;will-change:transform}.meter .mp b.cnt{color:#7C3AED}
+.cqdone{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:10px 14px;border-radius:16px;border:1px solid var(--line2);background:var(--glass);font-weight:700;color:var(--ok);animation:dqr .3s ease-out}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1122,6 +1123,8 @@ Object.assign(T.en,{mq_single:'Should your partner be single?',mq_kids:'How do y
 Object.assign(T.es,{mq_single:'¿Tu pareja debería estar soltera?',mq_kids:'¿Qué piensas de que tu pareja tenga hijos?',mq_life:'¿Y el tabaco y las drogas?',mq_height:'¿Qué estatura debería tener tu pareja?',mq_income:'¿Cuánto debería ganar tu pareja?',mq_build:'¿Qué tipo de cuerpo quieres que tenga tu pareja?',mq_edu:'¿Cuánta educación debería tener tu pareja?',mq_support:'¿Qué tan atenta debería ser tu pareja?',mq_peace:'¿Qué tan tranquila y en paz debería ser tu pareja?',tpPickB:'Marca hasta {m}. Luego calificas qué tan fuerte eres en cada una.',tpPickI:'Marca hasta {m}. Luego dices qué tan grande es cada una.',tpRateB:'¿Qué tan fuerte eres en esto?'});
 
 Object.assign(T.en,{gErrCap:'The security check is still running. Wait a second and tap again.'});Object.assign(T.es,{gErrCap:'La verificación de seguridad sigue en curso. Espera un segundo y toca de nuevo.'});
+
+Object.assign(T.en,{allDone:'All answered',changeAns:'Change an answer'});Object.assign(T.es,{allDone:'Todo respondido',changeAns:'Cambiar una respuesta'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1317,12 +1320,13 @@ function mkUpdate(){const P=S.me;if(!P)return;const n=document.getElementById('m
 const mkOrd=P=>{const M=MARKET[P.seek];const o=MARKET_ORDER.filter(k=>M[k].length);o.sort((x,y)=>(M[x].length===1?0:1)-(M[y].length===1?0:1));return o};
 const pctT=r=>r>=0.01?Math.round(r*100)+'%':(r*100).toFixed(2)+'%';
 const cqMeta=(key,n,cur,fwd)=>`<div class="dqmeta"><button class="cqa" data-a="cqprev" data-c="${key}" ${cur>0?'':'disabled'} aria-label="${esc(t('prevQ'))}">${CHV}</button><span>${t('qOf',{a:cur+1,b:n})}</span><button class="cqa fw" data-a="cqnext" data-c="${key}" ${fwd&&cur<n-1?'':'disabled'} aria-label="${esc(t('next'))}">${CHV}</button></div><div class="cqbar"><i style="width:${(cur+1)/n*100}%"></i></div>`;
-function cqAdv(key,n){const q=S[key]||0;if(q>=n-1)return;const c=document.getElementById('dqc');setTimeout(()=>{if(c)c.classList.add('outl');setTimeout(()=>{if((S[key]||0)!==q)return;S[key]=q+1;S.dslide='inr';S.keepScroll=false;render()},230)},260)}
+function cqAdv(key,n){const q=S[key]||0;const c=document.getElementById('dqc');setTimeout(()=>{if(c)c.classList.add('outl');setTimeout(()=>{if((S[key]||0)!==q)return;if(q>=n-1){S[key+'d']=true;S.keepScroll=true;S.dslide='';render();return}S[key]=q+1;S.dslide='inr';S.keepScroll=false;render()},230)},260)}
+const cqDone=(key)=>`<div class="cqdone"><span>✓ ${t('allDone')}</span><button class="btn ghost sm2" data-a="cqedit" data-c="${key}">${t('changeAns')}</button></div>`;
 function renderMarket(i){const P=S.me,M=MARKET[P.seek],ord=mkOrd(P),n=ord.length,es=S.lang==='es';const q=Math.max(0,Math.min(n-1,S.mq||0));S.mq=q;const k=ord[q];
   const cur=(P.mkd&&P.mkd[k])?(P.mk[k]===undefined?-1:P.mk[k]):-2;const anim=S.dslide?' '+S.dslide:'';S.dslide='';
   const opts=M[k].length===1?[[t('bin_'+k+'0'),-1,''],[t('bin_'+k+'1'),0,pctT(M[k][0][2])]]:[[t('noPref'),-1,'']].concat(M[k].map((r,j)=>[es?r[1]:r[0],j,pctT(r[2])]));
-  const card=`<div class="card dqcard${anim}" id="dqc"><h3>${t('mq_'+k)}</h3><div class="rads ${opts.length>5?'two':''}" role="radiogroup" aria-label="${esc(t('mq_'+k))}">${opts.map(o=>`<button class="rad ${cur===o[1]?'on':''}" role="radio" aria-checked="${cur===o[1]}" data-a="mkans" data-k="${k}" data-v="${o[1]}"><i></i><span>${esc(o[0])}</span>${o[2]?`<em>${o[2]}</em>`:''}</button>`).join('')}</div></div>`;
-  return stepHead(i)+`<div class="card" id="mknote">${mkNoteHtml(P)}</div>`+cqMeta('mq',n,q,cur!==-2)+`<div class="dqwrap">${card}</div><p class="sm" style="margin-top:14px">${t('mkNote')}</p><div id="mkbars">${mkBars(P)}</div>`+navBar(i)+foot()}
+  const done=S.mqd===undefined?ord.every(x=>P.mkd&&P.mkd[x]):S.mqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${t('mq_'+k)}</h3><div class="rads ${opts.length>5?'two':''}" role="radiogroup" aria-label="${esc(t('mq_'+k))}">${opts.map(o=>`<button class="rad ${cur===o[1]?'on':''}" role="radio" aria-checked="${cur===o[1]}" data-a="mkans" data-k="${k}" data-v="${o[1]}"><i></i><span>${esc(o[0])}</span>${o[2]?`<em>${o[2]}</em>`:''}</button>`).join('')}</div></div>`;
+  return stepHead(i)+`<div class="card" id="mknote">${mkNoteHtml(P)}</div>`+(done?cqDone('mq'):cqMeta('mq',n,q,cur!==-2)+`<div class="dqwrap">${card}</div>`)+`<p class="sm" style="margin-top:14px">${t('mkNote')}</p><div id="mkbars">${mkBars(P)}</div>`+navBar(i)+foot()}
 function renderPoints(i){const P=S.me;const tot=pointsTotal();
   return stepHead(i)+`<div class="card ptsleft"><span>${t('remaining')}</span><b style="color:${tot===100?'var(--ok)':'var(--tx)'}">${100-tot}</b></div>`+
    P.must.map(id=>`<div class="pt"><div><b>${esc(traitName(id))}</b></div><div class="st"><button data-a="pt" data-id="${id}" data-v="-5">−</button><span>${P.points[id]||0}</span><button data-a="pt" data-id="${id}" data-v="5">+</button></div></div>`).join('')+
@@ -1447,8 +1451,8 @@ async function sendChat(){const el=document.getElementById('chatin');const txt=(
   msgs[0].content=t('coachSys',{ex:exName(ex),area:ex[1]})+'\n\n'+msgs[0].content;
   try{await SAMPLE(msgs,{cache:false,onText:({text})=>{ans.c=text;paintChat()}})}catch(e){if(!ans.c)ans.c=t('chatErr');paintChat()}S.busy=false;render()}
 function renderSocial(i){const P=S.me,L=SOC[S.lang],n=SOCIAL_IDS.length;const q=Math.max(0,Math.min(n-1,S.sq||0));S.sq=q;const id=SOCIAL_IDS[q];const anim=S.dslide?' '+S.dslide:'';S.dslide='';
-  const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(L[q])}</h3><div class="sc5">${[1,2,3,4,5].map(x=>`<button data-a="socans" data-id="${id}" data-v="${x}" class="${P.soc[id]===x?'on':''}">${x}</button>`).join('')}</div><div class="sc5l"><span>${t('scNever')}</span><span>${t('scAlways')}</span></div></div>`;
-  return stepHead(i)+cqMeta('sq',n,q,P.soc[id]!=null)+`<div class="dqwrap">${card}</div>`+navBar(i)+foot()}
+  const done=S.sqd===undefined?SOCIAL_IDS.every(x=>P.soc[x]!=null):S.sqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(L[q])}</h3><div class="sc5">${[1,2,3,4,5].map(x=>`<button data-a="socans" data-id="${id}" data-v="${x}" class="${P.soc[id]===x?'on':''}">${x}</button>`).join('')}</div><div class="sc5l"><span>${t('scNever')}</span><span>${t('scAlways')}</span></div></div>`;
+  return stepHead(i)+(done?cqDone('sq'):cqMeta('sq',n,q,P.soc[id]!=null)+`<div class="dqwrap">${card}</div>`)+navBar(i)+foot()}
 // ---------- match / report ----------
 function renderMatch(){const P=S.me,code=S.matchCode,inv=db.invites[code];if(!inv)return head()+foot();
   const other=db.profiles[inv.owner===P.id?inv.invitee:inv.owner];const open=isOpen(P,code);const credits=(db.wallet.credits||{})[P.id]||0;const promo=!!db.wallet.promo[P.id];
@@ -1559,8 +1563,8 @@ function nextStep(){const P=S.me;P.tips=P.tips||{};const cs=STEPS[P.step];P.iqBa
   S.grade={tip};S.tip=tip;render()}
 function advance(){const P=S.me;let i=P.step+1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i++;S.coach=null;
   if(i>=STEPS.length){P.complete=true;snapshot(P);if(S.invite)attach(S.invite,P);S.tab='me';if(!P.acct){S.screen='teaser';persist();render();return}S.screen='think';persist();render();setTimeout(()=>{if(S.screen==='think'){S.screen='reveal';render();runReveal()}},2600);return}
-  P.step=i;S.dq=0;S.mq=0;S.sq=0;S.rq=0;S.tph='pick';persist();render()}
-function prevStep(){const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.setup=P;S.screen='setup'}else{P.step=i;S.mq=0;S.sq=0;S.rq=0;S.tph='pick'}persist();render()}
+  P.step=i;S.dq=0;S.mq=0;S.sq=0;S.rq=0;S.mqd=undefined;S.sqd=undefined;S.tph='pick';persist();render()}
+function prevStep(){const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.setup=P;S.screen='setup'}else{P.step=i;S.mq=0;S.sq=0;S.rq=0;S.mqd=undefined;S.sqd=undefined;S.tph='pick'}persist();render()}
 function demoPartner(code){const inv=db.invites[code];const o=db.profiles[inv.owner];const rr=a=>a[Math.floor(Math.random()*a.length)];
   const tr=TRAITS.map(x=>x[0]),beh=NEGS.filter(n=>n[5]==='beh').map(n=>n[0]);const sh=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);
   const must=sh(tr,6),bring={};sh(tr,8).forEach(i=>bring[i]=1+Math.floor(Math.random()*3));const dil={};o.scen.forEach(s=>dil[s]=Math.floor(Math.random()*3));
@@ -1616,6 +1620,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='teaserback'){S.screen='step';S.me.complete=false;S.dq=S.me.scen.length-1;render();return}
   if(a==='mkans'){const P=S.me;P.mk[d.k]=Number(d.v);(P.mkd=P.mkd||{})[d.k]=1;persist();S.keepScroll=true;render();cqAdv('mq',mkOrd(P).length);return}
   if(a==='socans'){S.me.soc[d.id]=Number(d.v);persist();S.keepScroll=true;render();cqAdv('sq',SOCIAL_IDS.length);return}
+  if(a==='cqedit'){const n=d.c==='mq'?mkOrd(S.me).length:SOCIAL_IDS.length;S[d.c+'d']=false;S[d.c]=n-1;S.dslide='inl';S.keepScroll=true;render();return}
   if(a==='cqprev'){S[d.c]=Math.max(0,(S[d.c]||0)-1);S.dslide='inl';S.keepScroll=false;render();return}
   if(a==='cqnext'){S[d.c]=(S[d.c]||0)+1;S.dslide='inr';S.keepScroll=false;render();return}
   if(a==='tpnext'){const P=S.me,kind=STEPS[P.step].k,n=tpSel(P,kind).length;if(S.tph!=='rate'){if(!n){nextStep();return}S.tph='rate';S.rq=0;S.keepScroll=false;render();return}
