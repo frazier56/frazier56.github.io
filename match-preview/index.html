@@ -506,6 +506,16 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .gts{display:flex;justify-content:center;margin:10px 0 0;min-height:0}.tsok{color:var(--ok);font-weight:700}.gsel .flg{margin-right:8px}.gsel{display:flex;align-items:center}.gsel>span{display:flex;align-items:center;gap:8px}.gopt .flg{margin:0 10px 0 0}
 .meter .mp b{display:block;transform-origin:right center;will-change:transform}.meter .mp b.cnt{color:#7C3AED}
 .cqdone{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:10px 14px;border-radius:16px;border:1px solid var(--line2);background:var(--glass);font-weight:700;color:var(--ok);animation:dqr .3s ease-out}
+
+.pickhd{margin:4px 0 4px}.pkc{display:inline-block;font-size:17px;color:var(--tx);transform-origin:left center}.pkc.full{color:#7C3AED}.pkc.pop{animation:pkpop .5s ease-out}
+@keyframes pkpop{0%{transform:scale(1);color:var(--tx)}30%{transform:scale(1.35);color:#7C3AED}60%{transform:scale(.96)}100%{transform:scale(1)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.tile{position:relative;text-align:left;min-height:88px;padding:10px 34px 10px 12px;border-radius:14px;border:1.5px solid var(--line2);background:var(--glass);color:var(--tx);font:inherit;cursor:pointer;display:block;min-width:0}
+.tile b{display:block;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}.tile small{display:block;font-size:12px;line-height:1.3;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
+.tile.on{border-color:#8B5CF6;background:rgba(139,92,246,.10)}
+.tn{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#8B5CF6,#5B2FBF);color:#fff;font:800 13px Inter,sans-serif;font-style:normal;display:grid;place-items:center}.tn.pop{animation:tnpop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tnpop{from{transform:scale(0)}to{transform:scale(1)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-start}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1297,9 +1307,9 @@ const tpSel=(P,kind)=>kind==='bring'?poolItems('give').filter(it=>P.bring[it.id]
 const rampC=(kind,v,max)=>{const f=(v-1)/Math.max(1,max-1);return `hsl(${Math.round((kind==='imp'?1-f:f)*120)} 72% 44%)`};
 function renderTwo(i,kind){const P=S.me,max=8;const sel=tpSel(P,kind),cnt=sel.length;const n=cnt;
   if(S.tph==='rate'&&!n)S.tph='pick';
-  if(S.tph!=='rate'){const items=poolItems(kind==='bring'?'give':'imp');
-    return stepHead(i)+`<div class="meta" style="margin:4px 0 4px"><b style="color:var(--tx)">${t('picked',{a:cnt,b:max})}</b></div><p class="sm" style="margin:0 0 6px">${t(kind==='bring'?'tpPickB':'tpPickI',{m:max})}</p>`+
-     items.map(it=>{const on=kind==='bring'?!!P.bring[it.id]:P.imp.includes(it.id);return `<button class="row cmp ${on?'on':''}" data-a="tog" data-k="${kind}" data-id="${it.id}"><span class="chk"></span><span><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span></button>`}).join('')+
+  if(S.tph!=='rate'){const items=poolItems(kind==='bring'?'give':'imp');const order=kind==='bring'?Object.keys(P.bring):P.imp;const pop=S.pbump?' pop':'';const last=S.plast;S.pbump=0;S.plast=null;
+    return stepHead(i)+`<div class="pickhd"><b class="pkc${pop} ${cnt>=max?'full':''}">${t('picked',{a:cnt,b:max})}</b></div><p class="sm" style="margin:0 0 8px">${t(kind==='bring'?'tpPickB':'tpPickI',{m:max})}</p><div class="tiles">`+
+     items.map(it=>{const k=order.indexOf(it.id),on=k>=0;return `<button class="tile ${on?'on':''}" data-a="tog" data-k="${kind}" data-id="${it.id}" aria-pressed="${on}"><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${on?`<i class="tn${last===it.id?' pop':''}">${k+1}</i>`:''}</button>`}).join('')+`</div>`+
      `<div class="navrow"><button class="btn ghost" data-a="tpback">${t('back')}</button><button class="btn" data-a="tpnext" ${kind==='bring'&&!cnt?'disabled':''}>${t('next')}</button></div><p class="saved">✓ ${t('savedDev')}</p>`+foot()}
   const q=Math.max(0,Math.min(n-1,S.rq||0));S.rq=q;const it=sel[q];const lv=kind==='bring'?P.bring[it.id]:((P.impLv||{})[it.id]||3),mx=kind==='bring'?3:5;
   const anim=S.dslide?' '+S.dslide:'';S.dslide='';const lab=kind==='bring'?t('lvl'+lv):t('impSev'+lv);
@@ -1603,7 +1613,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     S.me=P;ls.set('om_me',P.id);persist();S.screen='step';render();return}
   if(a==='sortmove'&&S._noclick){return}
   if(a==='sortmove'){sortMove(STEPS[S.me.step].k,d.id,d.to||null);S.keepScroll=true;render();return}
-  if(a==='tog'){tog(d.k,d.id);if(d.k==='imp'){const P=S.me;P.impLv=P.impLv||{};P.impWork=P.impWork||{};if(P.imp.includes(d.id)){if(!P.impLv[d.id])P.impLv[d.id]=3}else{delete P.impLv[d.id];delete P.impWork[d.id]}}S.keepScroll=true;render();return}
+  if(a==='tog'){tog(d.k,d.id);S.pbump=1;S.plast=d.id;if(d.k==='imp'){const P=S.me;P.impLv=P.impLv||{};P.impWork=P.impWork||{};if(P.imp.includes(d.id)){if(!P.impLv[d.id])P.impLv[d.id]=3}else{delete P.impLv[d.id];delete P.impWork[d.id]}}S.keepScroll=true;render();return}
   if(a==='isev'){const P=S.me;P.impLv=P.impLv||{};P.impLv[d.id]=Math.max(1,Math.min(5,(P.impLv[d.id]||3)+Number(d.v)));persist();S.keepScroll=true;render();return}
   if(a==='iwork'){const P=S.me;P.impWork=P.impWork||{};P.impWork[d.id]=!P.impWork[d.id];persist();S.keepScroll=true;render();return}
   if(a==='lvl'){S.me.bring[d.id]=Number(d.v);persist();S.keepScroll=true;render();return}
