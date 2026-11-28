@@ -516,6 +516,8 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .tn{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#8B5CF6,#5B2FBF);color:#fff;font:800 13px Inter,sans-serif;font-style:normal;display:grid;place-items:center}.tn.pop{animation:tnpop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tnpop{from{transform:scale(0)}to{transform:scale(1)}}
 .tile{display:flex;flex-direction:column;justify-content:flex-start}
+
+.gts{margin:10px 0 0}#g-ts{width:246px;height:53px;border-radius:14px;overflow:hidden;border:1px solid var(--line,rgba(120,120,140,.28));background:#fafafa}#g-ts>div{transform:scale(.82);transform-origin:0 0}#g-ts .tsok{display:block;text-align:center;line-height:51px}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1137,6 +1139,8 @@ Object.assign(T.es,{mq_single:'¿Tu pareja debería estar soltera?',mq_kids:'¿Q
 Object.assign(T.en,{gErrCap:'The security check is still running. Wait a second and tap again.'});Object.assign(T.es,{gErrCap:'La verificación de seguridad sigue en curso. Espera un segundo y toca de nuevo.'});
 
 Object.assign(T.en,{allDone:'All answered',changeAns:'Change an answer'});Object.assign(T.es,{allDone:'Todo respondido',changeAns:'Cambiar una respuesta'});
+
+Object.assign(T.en,{gErrSms:'Text codes are not working right now. Use your email instead.'});Object.assign(T.es,{gErrSms:'Los códigos por mensaje no funcionan ahora. Usa tu correo.'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1669,7 +1673,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gSend'||a==='gVerify'||a==='gResend'||a==='gDone'||a==='gBack'){e.preventDefault();gateRead();const G=S.gt;const er=m=>{G.err=m;G.busy=false;S.keepScroll=true;render()};
     if(a==='gBack'){G.st=0;G.err='';render();return}
     const sendOtp=()=>{G.busy=true;G.err='';S.keepScroll=true;render();if(TS.on&&!G.cap){G.busy=false;G.err=t('gErrCap');S.keepScroll=true;render();return}const body=G.m==='email'?{email:G.em,create_user:true,data:{first_name:G.f,last_name:G.l}}:{phone:G.e164,create_user:true,channel:'sms',data:{first_name:G.f,last_name:G.l}};if(G.cap)body.gotrue_meta_security={captcha_token:G.cap};G.cap='';
-      fetch(ONEID+'/auth/v1/otp',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(body)}).then(r=>r.ok?(G.busy=false,G.st=1,G.err='',S.keepScroll=false,render()):r.json().catch(()=>({})).then(j=>er(/rate|seconds/i.test(j.msg||j.message||'')?t('gErrRate'):t('gErrSend')))).catch(()=>er(t('gErrSend')))};
+      fetch(ONEID+'/auth/v1/otp',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(body)}).then(r=>r.ok?(G.busy=false,G.st=1,G.err='',S.keepScroll=false,render()):r.json().catch(()=>({})).then(j=>{const m=j.msg||j.message||'';if(j.error_code==='sms_send_failed'||/twilio|provider/i.test(m)){G.m='email';G.busy=false;G.err=t('gErrSms');S.keepScroll=true;render();return}er(/rate|seconds/i.test(m)?t('gErrRate'):t('gErrSend'))})).catch(()=>er(t('gErrSend')))};
     if(a==='gSend'){if(!G.f||!G.l)return er(t('gErrName'));G.m=G.m||'phone';if(G.m==='phone'){const pn=PN.parsePhoneNumberFromString(G.ph,G.cc);if(!pn||!pn.isValid())return er(t('gErrPhone'));G.e164=pn.number}else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(G.em))return er(t('gErrEmail'));sendOtp();return}
     if(a==='gResend'){sendOtp();return}
     if(a==='gVerify'){const c=(document.getElementById('g-c')||{}).value||'';if(!/^\d{6}$/.test(c))return er(t('gErrCode'));if(!(document.getElementById('g-cap')||{}).checked)return er(t('gErrHuman'));G.busy=true;G.err='';render();
