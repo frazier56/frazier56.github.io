@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FAFAF8"><title>One Match</title><link rel="manifest" href="manifest.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#F3EEE3;--tx:#0F172A;--mut:#5B6577;--faint:#8A94A6;--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.78);--line:rgba(15,23,42,.16);--line2:rgba(15,23,42,.28);--state:#0D9488;--statebg:rgba(13,148,136,.12);--hue:#7C5CE0;--hue2:#9B82F0;--prog:#E11D48;--act1:#4A4038;--act2:#241E19;--actx:#fff;--bad:#BE123C;--warn:#A16207;--ok:#047857;--shadow:0 6px 24px rgba(15,23,42,.08);--navbg:rgba(250,250,248,.82)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FAFAF8"><title>One Match</title><link rel="manifest" href="manifest.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#F3EEE3;--tx:#0F172A;--mut:#5B6577;--faint:#8A94A6;--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.78);--line:rgba(15,23,42,.16);--line2:rgba(15,23,42,.28);--state:#0D9488;--statebg:rgba(13,148,136,.12);--hue:#7C5CE0;--hue2:#9B82F0;--prog:#E11D48;--act1:#4A4038;--act2:#241E19;--actx:#fff;--bad:#BE123C;--warn:#A16207;--ok:#047857;--shadow:0 6px 24px rgba(15,23,42,.08);--navbg:rgba(250,250,248,.82)}
 :root[data-theme=dark]{--bg:#08090B;--tx:#EEF0F4;--mut:#A0A8B8;--faint:#6B7384;--glass:rgba(30,32,38,.62);--glass2:rgba(34,37,44,.85);--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.30);--state:#2DD4BF;--statebg:rgba(45,212,191,.14);--hue:#A78BFA;--hue2:#C4B5FD;--prog:#FB7185;--bad:#FB7185;--warn:#FBBF24;--ok:#34D399;--shadow:0 8px 32px rgba(0,0,0,.5);--navbg:rgba(8,9,11,.8)}
 *{box-sizing:border-box}html{background:var(--bg)}html,body{margin:0;color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 42% at 0% 0%,rgba(96,150,255,.55),transparent 72%),radial-gradient(55% 40% at 100% 18%,rgba(150,110,255,.48),transparent 72%),radial-gradient(60% 45% at 85% 100%,rgba(70,200,150,.45),transparent 72%),radial-gradient(50% 40% at 0% 78%,rgba(255,190,130,.40),transparent 72%)}
@@ -409,7 +409,7 @@ body{padding-bottom:110px}
 .srow .stx{flex:1;font-size:14px}.srmore,.lnk{background:none;border:0;color:var(--teal,#14B8A6);font-weight:600;font-size:13px;cursor:pointer;padding:6px 0}
 .scores{display:grid;gap:4px}
 .rv{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:40px 20px}
-.rvring{width:120px;height:120px;border-radius:50%;border:6px solid var(--teal,#14B8A6);display:grid;place-items:center;animation:rvp 1.4s ease-in-out infinite}
+.rvring{display:flex;justify-content:center;align-items:center;margin:14px auto 10px;width:100%}.rvring .dn{display:block;margin:0 auto}
 @keyframes rvp{50%{transform:scale(1.06);opacity:.8}}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--tx);color:var(--bg,#fff);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:opacity .3s}
 .toast.out{opacity:0}
@@ -435,6 +435,63 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .btn.sm2,.srmore,.lnk,.foot a,.sm a{min-height:44px}
 .foot a,.sm a{display:inline-flex;align-items:center}
 .mkends span,.lvrow .mkends span{font-size:12px}
+
+.rads{display:grid;gap:8px;margin:8px 0 2px}
+.rad{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--glass);color:var(--tx);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.rad i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.rad.on{border-color:#8B5CF6;background:rgba(139,92,246,.10)}
+.rad.on i{border-color:#8B5CF6}.rad.on i::after{content:"";width:11px;height:11px;border-radius:50%;background:#8B5CF6}
+.rad span{flex:1;font-weight:600}.rad em{font-style:normal;font-size:13px;color:var(--faint)}
+.toast{display:flex;align-items:flex-start;gap:12px;max-width:min(92vw,420px);width:max-content;bottom:96px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--bg);color:var(--tx);border:1.5px solid #8B5CF6;box-shadow:0 12px 36px rgba(91,47,191,.28);font-weight:600;font-size:15px;line-height:1.35;text-align:left;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .4s}
+.toast i{flex:none;width:24px;height:24px;border-radius:50%;background:#8B5CF6;color:#fff;font:700 14px/24px Georgia,serif;text-align:center}
+
+/* board: three boxes meeting at the card (triangle) */
+.board{position:relative;margin:10px 0 6px}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.board .zone{position:relative;margin:0;min-height:168px;padding:46px 10px 12px;border-width:2px;border-radius:20px;transition:background .15s,transform .15s}
+.board:not(.fin) .zone.zl,.board:not(.fin) .zone.zr{padding-bottom:84px}
+.board .zone.zl{border-color:var(--ok)}.board .zone.zl.red{border-color:var(--bad)}.board .zone.zr{border-color:var(--state)}
+.board .zone .zh{position:absolute;left:10px;right:10px;top:10px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 13.5px Inter,sans-serif;color:var(--tx);background:none;border:0;padding:6px 8px;border-radius:10px;text-align:left;min-height:32px}
+.board .zone .zh em{font-style:normal;font-weight:800;color:var(--mut);font-size:13px}
+.board .zone .zhb{cursor:pointer;background:rgba(124,58,237,.08)}.board .zone .zhb:active{background:rgba(124,58,237,.22)}
+.bmid{position:relative;height:0;z-index:5}
+.bdeck{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:min(72%,300px);margin:0;display:block}
+.board .bdeck .deck{min-height:140px}
+.board .bdeck .swcard{margin:0!important;box-shadow:0 14px 34px rgba(60,30,120,.30);padding:14px 50px 18px!important;justify-content:center}
+.board .bdeck .abox{width:34px;height:34px}.board .bdeck .abox.ad{bottom:6px}
+.board .swhint,.board .bdeck .swbtns{display:none}
+.bn{width:74%;margin:10px auto 0}
+.board:not(.fin) .bn .zone{padding-top:92px}
+.board .bn .zone .zh{position:absolute}
+.board.fin .bmid{height:auto;margin:10px 0}.board.fin .bdeck{position:static;transform:none;width:auto}
+.board.fin .bn{width:100%}
+.board:has(.deck[data-dir=l]) .zone.zl{background:rgba(31,157,107,.18);transform:scale(1.015)}
+.board:has(.deck[data-dir=r]) .zone.zr{background:var(--statebg);transform:scale(1.015)}
+.board:has(.deck[data-dir=d]) .zone.zn{background:rgba(120,120,140,.22)}
+.board .zone.hot{background:var(--statebg);box-shadow:0 0 0 3px var(--state) inset}
+.board .zone.zn .zcols{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.swundo{margin-top:14px!important}
+.board .bdeck .swcard.back{display:none}
+.board .bdeck{transform:translate(-50%,-64%)}
+.board .bdeck .deck{min-height:150px}
+.board .bdeck .swcard{padding:16px 50px 50px!important;min-height:150px}
+.board .bdeck .swcard b{font-size:19px!important}
+.board:not(.fin) .zone.zl,.board:not(.fin) .zone.zr{padding-bottom:104px}
+.board:not(.fin) .bn .zone{padding-top:104px;min-height:130px}
+.board:not(.fin) .bn .zone .zh{top:64px}
+.bn{margin-top:6px}
+
+.sugs{display:grid;gap:4px;margin:6px 0 0}.sug{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--glass2);color:var(--tx);font:600 15px Inter,sans-serif;cursor:pointer}.sug:active{background:rgba(124,58,237,.14)}
+/* one selection pill everywhere */
+.mood,.sc5{padding:4px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);gap:2px!important}
+.mood{flex-wrap:wrap;border-radius:26px}
+.mood button,.sc5 button{border:0!important;background:transparent!important;border-radius:999px!important;min-height:44px;height:auto;color:var(--tx)}
+.mood button.on,.sc5 button.on{background:linear-gradient(180deg,#8B5CF6,#5B2FBF)!important;color:#fff!important;font-weight:700;box-shadow:0 4px 12px rgba(91,47,191,.35)}
+.sc5 button{height:44px}
+.navrow .btn.ghost{flex:0 0 36%}.navrow .btn:not(.ghost){flex:1}
+.bar>div>.btn:only-child{width:100%}
+.btn.sm2,.mic,.pt button,.swundo{min-height:44px}.pt button{min-width:44px}
+.prog i{background:var(--state)!important}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -812,7 +869,7 @@ status_wait:'Esperando',status_in:'Resultados listos',status_open:'Desbloqueado'
 shareMsg:'Encontré un juego de pareja que creo que sería divertido hacer juntos. Muestra qué quiere cada uno, qué aporta y qué tan bien encajan nuestras expectativas. Cada uno responde por separado y luego comparamos. Toma unos 10 minutos: {u}',
 demoBtn:'Prueba: añadir pareja demo',newPerson:'Prueba: empezar como otra persona',
 matchTitle:'Tu compatibilidad con {n}',bothDone:'Ambos terminaron.',lockedSub:'Desbloquea para ver tu puntaje, tus fortalezas, las brechas y de qué hablar.',
-buy1:'1 resultado',buy3:'3 resultados',buy5:'5 resultados',save:'Ahorra {s}',useCredit:'Usar 1 crédito',credits:'Créditos: {n}',
+buy1:'1 comparación',buy3:'3 comparaciones',buy5:'5 comparaciones',save:'Ahorra {s}',useCredit:'Usar 1 crédito',credits:'Créditos: {n}',
 promoPh:'Código promocional',apply:'Aplicar',promoOk:'Código aceptado. Tus resultados son gratis.',promoBad:'Ese código no es válido.',cardSoon:'El pago con tarjeta se activa en el lanzamiento',
 overall:'Puntaje de Alineación de Pareja',youMeet:'Cómo {n} cumple tus necesidades',theyMeet:'Cómo cumples las necesidades de {n}',
 cat_must:'Imprescindibles',cat_shared:'Valores y futuro',cat_accept:'Aceptar defectos',cat_recip:'Dar y recibir',cat_nice:'Deseables',
@@ -935,7 +992,7 @@ buy10:'10 matches',inviteTitle:'Send to people',inviteSub:'Sending is free, to a
 alertsT:'Your daily reminders',alertsSub:'Pick how often your coach nudges you to practise.',alertN0:'Off',alertN1:'Once daily',alertN2:'Twice daily',alertsNote:'Reminders arrive as phone notifications once the app is installed. In this preview they are saved but not sent.',
 keepNote:'Your results stay on your account for 6 months.',saveCopy:'Save a copy',coachT:'Your daily coach exercise'});
 Object.assign(T.es,{tab_today:'Coaching diario',tab_matches:'Personas',kind_partner:'Pareja',kind_friend:'Amistad',kind_family:'Familia',
-buy10:'10 resultados',inviteTitle:'Enviar a personas',inviteSub:'Enviar es gratis, a tu pareja, amigos o familia. Cuando terminen, aparecen aquí. Comparar los resultados cuesta 2.99 por uno, o menos en un paquete. Paga uno de los dos y ambos lo ven.',
+buy10:'10 comparaciones',inviteTitle:'Enviar a personas',inviteSub:'Enviar es gratis, a tu pareja, amigos o familia. Cuando terminen, aparecen aquí. Comparar los resultados cuesta 2.99 por uno, o menos en un paquete. Paga uno de los dos y ambos lo ven.',
 alertsT:'Tus recordatorios diarios',alertsSub:'Elige cada cuánto tu coach te recuerda practicar.',alertN0:'Apagado',alertN1:'1 al día',alertN2:'2 al día',alertsNote:'Los recordatorios llegan como notificaciones al instalar la app. En esta vista previa se guardan pero no se envían.',
 keepNote:'Tus resultados quedan en tu cuenta durante 6 meses.',saveCopy:'Guardar copia'});
 
@@ -963,8 +1020,8 @@ Object.assign(T.en,{poolShort:'of people fit',flexShort:'Flexibility',t_iq_explo
 Object.assign(T.es,{poolShort:'de personas encajan',flexShort:'Flexibilidad',t_iq_explorer:'Aún explorando. Se califica al continuar.',t_iq_grounded:'Con los pies en la tierra. Sigue.',t_iq_strategist:'Una imagen fuerte y realista.'});
 Object.assign(T.en,{inviteSub:'Sending is free and unlimited, to a partner, friend or family. When they finish, they show up here. Comparing results costs 2.99 for one, or less in a pack. One of you pays and you both see it.',shareBtn:'Share',shMsgs:'Messages',shMore:'More',shareMsg2:'{n} shared this link. {n} wants you to find your emotional IQ number with One Match, the AI app that scores your social and relationship intelligence and gives ongoing advice on how to improve.'});
 Object.assign(T.es,{inviteSub:'Enviar es gratis e ilimitado, a tu pareja, amigos o familia. Cuando terminen, aparecen aquí. Comparar resultados cuesta 2.99 por uno, o menos en un paquete. Paga uno de los dos y ambos lo ven.',shareBtn:'Compartir',shMsgs:'Mensajes',shMore:'Más',shareMsg2:'{n} te compartió este enlace. {n} quiere que descubras tu número de inteligencia emocional con One Match, la app de IA que mide tu inteligencia social y de pareja y te da consejos continuos para mejorar.'});
-Object.assign(T.en,{gateT:'Create your profile',gateS:'Save your results and get daily coaching. Your answers stay private.',gFirst:'First name',gLast:'Last name',gPhone:'Phone',gCountry:'Country',gEmail:'Email',gSend:'Send code',gSent:'We sent a 6-digit code to {p} and {e}.',gCode:'Code',gHuman:'I am not a robot',gPrev:'Preview: any 6 digits work. Live uses the real One ID code and bot check.',gVerify:'Verify',gLoc:'Where do you live?',gLocPh:'City, country',gLocWhy:'Used to show how many people near you fit. Never shown to others.',gCreate:'Create profile',gErrName:'Enter your first and last name.',gErrPhone:'Enter a valid phone number for the selected country.',gErrEmail:'Enter a valid email.',gErrCode:'Enter the 6-digit code.',gErrHuman:'Please confirm you are not a robot.',gErrLoc:'Enter your city.'});
-Object.assign(T.es,{gateT:'Crea tu perfil',gateS:'Guarda tus resultados y recibe coaching diario. Tus respuestas son privadas.',gFirst:'Nombre',gLast:'Apellido',gPhone:'Teléfono',gCountry:'País',gEmail:'Correo',gSend:'Enviar código',gSent:'Enviamos un código de 6 dígitos a {p} y {e}.',gCode:'Código',gHuman:'No soy un robot',gPrev:'Vista previa: sirve cualquier código de 6 dígitos. En producción usa el código real de One ID y la verificación anti-bots.',gVerify:'Verificar',gLoc:'¿Dónde vives?',gLocPh:'Ciudad, país',gLocWhy:'Sirve para mostrar cuántas personas cerca de ti encajan. Nunca se muestra a otros.',gCreate:'Crear perfil',gErrName:'Escribe tu nombre y apellido.',gErrPhone:'Escribe un teléfono válido para el país elegido.',gErrEmail:'Escribe un correo válido.',gErrCode:'Escribe el código de 6 dígitos.',gErrHuman:'Confirma que no eres un robot.',gErrLoc:'Escribe tu ciudad.'});
+Object.assign(T.en,{gateT:'Create your profile',gateS:'Save your results and get daily coaching. Your answers stay private.',gFirst:'First name',gLast:'Last name',gPhone:'Phone',gCountry:'Country',gEmail:'Email',gSend:'Send code',gSent:'We sent a 6-digit code to {to}.',gCode:'Code',gHuman:'I am not a robot',gPrev:'Preview: any 6 digits work. Live uses the real One ID code and bot check.',gVerify:'Verify',gLoc:'Where do you live?',gLocPh:'City, country',gLocWhy:'Used to show how many people near you fit. Never shown to others.',gCreate:'Create profile',gErrName:'Enter your first and last name.',gErrPhone:'Enter a valid phone number for the selected country.',gErrEmail:'Enter a valid email.',gErrCode:'Enter the 6-digit code.',gErrHuman:'Please confirm you are not a robot.',gErrLoc:'Enter your city.'});
+Object.assign(T.es,{gateT:'Crea tu perfil',gateS:'Guarda tus resultados y recibe coaching diario. Tus respuestas son privadas.',gFirst:'Nombre',gLast:'Apellido',gPhone:'Teléfono',gCountry:'País',gEmail:'Correo',gSend:'Enviar código',gSent:'Enviamos un código de 6 dígitos a {to}.',gCode:'Código',gHuman:'No soy un robot',gPrev:'Vista previa: sirve cualquier código de 6 dígitos. En producción usa el código real de One ID y la verificación anti-bots.',gVerify:'Verificar',gLoc:'¿Dónde vives?',gLocPh:'Ciudad, país',gLocWhy:'Sirve para mostrar cuántas personas cerca de ti encajan. Nunca se muestra a otros.',gCreate:'Crear perfil',gErrName:'Escribe tu nombre y apellido.',gErrPhone:'Escribe un teléfono válido para el país elegido.',gErrEmail:'Escribe un correo válido.',gErrCode:'Escribe el código de 6 dígitos.',gErrHuman:'Confirma que no eres un robot.',gErrLoc:'Escribe tu ciudad.'});
 Object.assign(T.en,{undo:'Undo',tapHint:'Tap any item in the lists to put it back to undecided.',iqEarly:'early estimate'});
 Object.assign(T.es,{undo:'Deshacer',tapHint:'Toca cualquier elemento de las listas para devolverlo a indeciso.',iqEarly:'estimación inicial'});
 Object.assign(T.en,{lab_neu:'Neutral',swipeHint:'Slide the card left, right, or down',tapHint:'Tap any item in the lists to move it back to undecided.'});
@@ -976,12 +1033,12 @@ Object.assign(T.es,{must_s:'Desliza cada tarjeta a la izquierda, derecha o hacia
 
 Object.assign(T.en,{tip_char_yes:'Mostly character. That lasts.',tip_char_no:'Several are surface traits. Does character belong higher?',
  tip_must_t:'Nice work!',tip_must:'{n} must-haves. Choosing what matters lifts your <b class="pp">Emotional IQ</b>. {char}',
- tip_market_t:'Real numbers',tip_market:'About <b class="pp">{pct}</b> of {scope} fit every line you set. A small pool is fine. Each person just matters more.',
+ tip_market_t:'Real numbers',tip_market:'That is about <b class="pp">1 in {one}</b> {scope}. A small pool is fine. Each person just matters more.',
  tip_deal_t:'Good boundaries',tip_deal:'Safety limits protect you. Whatever you can live with widens your pool and lifts your <b class="pp">Growth Score, {flex}/100</b>.',
  tip_social_t:'Honest answers!',tip_social:'This is how you treat people when it counts. Nobody scores 100. Your Coach gives you one small daily exercise.',tipReview:'Review'});
 Object.assign(T.es,{tip_char_yes:'Sobre todo carácter. Eso dura.',tip_char_no:'Varios son de apariencia. ¿El carácter debería ir más arriba?',
  tip_must_t:'¡Buen trabajo!',tip_must:'{n} imprescindibles. Elegir lo que importa sube tu <b class="pp">IQ emocional</b>. {char}',
- tip_market_t:'Números reales',tip_market:'Cerca de <b class="pp">{pct}</b> de {scope} cumple cada línea. Un grupo pequeño está bien. Cada persona importa más.',
+ tip_market_t:'Números reales',tip_market:'Eso es cerca de <b class="pp">1 de cada {one}</b> {scope}. Un grupo pequeño está bien. Cada persona importa más.',
  tip_deal_t:'Buenos límites',tip_deal:'Los límites de seguridad te protegen. Lo que puedes tolerar amplía tu grupo y sube tu <b class="pp">puntaje de crecimiento, {flex}/100</b>.',
  tip_social_t:'¡Respuestas honestas!',tip_social:'Así tratas a la gente cuando cuenta. Nadie saca 100. Tu Coach te da un pequeño ejercicio diario.',tipReview:'Revisar'});
 
@@ -1017,7 +1074,7 @@ rtkT:'¿Repetir la prueba?',rtkB:'Esto borra tus respuestas y empieza la prueba 
 retakeT:'Repetir la prueba',retakeSub:'Tus respuestas están bloqueadas para que el puntaje sea honesto. Puedes hacer toda la prueba de nuevo cuando quieras. Tu resultado anterior queda en tu historial.',retakeBtn:'Repetir la prueba',
 yourScores:'Tus puntajes',howBuilt:'Cómo se calcula',hideB:'Ocultar',ciSaved:'El registro de hoy está guardado',updCheck:'Actualizar registro',eqT:'Habilidades emocionales'});
 
-Object.assign(T.en,{rvT:'Review your order',rvTotal:'Total today',rvPerMonth:'/ month',rvGetSub:'Your coach remembers your check-ins and advises from your own history.',rvGetUnlock:'Unlocks this comparison, and the report for both of you.',rvGetPack:'{n} comparison credit(s). One of you pays and you both see it.',rvTermsOne:'One-time payment. Credits do not expire. If a comparison cannot be generated, we refund it.',rvTermsSub:'You are charged {p} today and every 30 days until you cancel. Cancel any time in Settings; you keep access until the paid month ends.',rvPay:'Pay {p}',
+Object.assign(T.en,{rvT:'Review your order',rvTotal:'Total today',rvPerMonth:'/ month',rvGetSub:'Your coach remembers your check-ins and advises from your own history.',rvGetUnlock:'Unlocks this comparison, and the report for both of you.',rvGetPack:'{n} match credit(s). One of you pays and you both see it.',rvTermsOne:'One-time payment. Credits do not expire. If a comparison cannot be generated, we refund it.',rvTermsSub:'You are charged {p} today and every 30 days until you cancel. Cancel any time in Settings; you keep access until the paid month ends.',rvPay:'Pay {p}',
 memPrice:'$2.99 a month',inviteSub:'Sending is free and unlimited. Comparing results costs $2.99 for one, or less in a pack. One of you pays and you both see it.',
 invitedAs:'They invited you as their {k}.',kind_partner:'Partner',kind_parent:'Parent',kind_child:'Child',kind_sibling:'Sibling',kind_cousin:'Cousin',kind_friend:'Friend',kind_coworker:'Coworker',kind_other:'Other',
 kindAs_partner:'partner',kindAs_parent:'child',kindAs_child:'parent',kindAs_sibling:'sibling',kindAs_cousin:'cousin',kindAs_friend:'friend',kindAs_coworker:'coworker',kindAs_other:'contact',kindAs_family:'family member',
@@ -1038,7 +1095,17 @@ tzT:'Tus resultados están listos',tzS:'Calificamos tus respuestas y sumamos lo 
 
 Object.assign(T.en,{lvNone:'Not selected',slideHint:'Slide to rate each one that applies. Leave the rest alone.',next:'Next',savedDev:'Progress saved on this device'});
 Object.assign(T.es,{lvNone:'Sin elegir',slideHint:'Desliza para calificar las que aplican. Deja las demás.',next:'Siguiente',savedDev:'Progreso guardado en este dispositivo'});
+
+Object.assign(T.en,{bin_single0:'Any status',bin_single1:'Single',bin_kids0:'Has children',bin_kids1:'No children',bin_life0:'Smoking or drugs',bin_life1:'No smoking or drugs'});
+Object.assign(T.es,{bin_single0:'Cualquier estado',bin_single1:'Soltero/a',bin_kids0:'Tiene hijos',bin_kids1:'Sin hijos',bin_life0:'Tabaco o drogas',bin_life1:'Sin tabaco ni drogas'});
+
+Object.assign(T.en,{rvT:'All sorted',rvB:'Want to change one? Touch and hold any item, then drag it to another box.'});
+Object.assign(T.es,{rvT:'Todo ordenado',rvB:'¿Quieres cambiar alguno? Mantén presionado cualquier elemento y arrástralo a otra caja.'});
+
+Object.assign(T.en,{gVia:'Send my code to',gSending:'Sending…',gResend:'Resend code',gErrSend:'We could not send the code. Check the details and try again.',gErrRate:'Too many tries. Wait a minute and try again.',gErrBad:'That code is not right or has expired.'});
+Object.assign(T.es,{gVia:'Enviar mi código a',gSending:'Enviando…',gResend:'Reenviar código',gErrSend:'No pudimos enviar el código. Revisa los datos e inténtalo de nuevo.',gErrRate:'Demasiados intentos. Espera un minuto e inténtalo de nuevo.',gErrBad:'Ese código no es correcto o venció.'});
 // ===== APP =====
+const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
 const mem={};const ls={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
 let db=(()=>{try{return JSON.parse(ls.get('om_db'))}catch(e){return null}})()||{profiles:{},invites:{},wallet:{promo:{},unlocked:{}}};
@@ -1127,7 +1194,7 @@ const head=()=>{const dark=document.documentElement.getAttribute('data-theme')==
   const gp=S.gs?(()=>{const g=S.gs;return `<div class="drawerbg center" data-a="gsx"><div class="gpop" role="listbox"><div class="gt">${esc(g.title)}</div>${g.opts.map(o=>`<button class="gopt ${String(o[0])===g.cur?'on':''}" data-a="gspick" data-v="${esc(String(o[0]))}" role="option"><i></i><span>${esc(o[1])}</span></button>`).join('')}</div></div>`})():'';
   const fm=S.flagMenu?`<div class="drawerbg clear" data-a="flagx"><div class="ow-sheet fmenu" role="listbox" translate="no">${LANGS2.map(l=>l[3]?`<button class="frow ${fl===l[0]?'on':''}" data-a="lang" data-v="${l[0]}"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span></button>`:`<div class="frow soon"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span><em>${S.lang==='es'?'pronto':'soon'}</em></div>`).join('')}</div></div>`:'';
   return `<div class="ow-reveal-space"></div><header class="ow-reveal is-static has-glass"><a class="ow-reveal-logo" data-a="home" href="#"><span class="ow-reveal-wordmark">${wordmark(38)}</span></a><div class="ow-reveal-controls">${done&&S.me.acct?`<button class="ow-tap owbell" data-a="bell" aria-label="${t('alertsT')}">${NI('bell',20,'op70')}</button>`:''}<button class="ow-tap owflag" data-a="flagmenu" aria-label="Language"><span class="flgbox"><img src="${FLAGIMG[FKEY[fl]||'us']}" alt=""></span></button><button class="ow-tap ow-reveal-menu" data-a="drawer" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>`+fm+gp+cf+rtk+shareSheet()+(S.drawer?`<div class="drawerbg" data-a="drawerx"><div class="drawer"><button class="ibtn x" data-a="drawerx" aria-label="Close">×</button><h3>One Match</h3><button class="drow" data-a="theme">${dark?SUN:MOON}<span>${t(dark?'lightMode':'darkMode')}</span></button>${done?`<button class="drow" data-a="tab" data-v="settings"><span>${t('tab_settings')}</span></button>`:''}</div></div>`:'')};
-const foot=()=>`<div class="foot">${t('foot')}${PREVIEW?`<br>${t('previewNote')}<br><a href="#" data-a="resetAll" style="color:var(--mut)">${t('resetAll')}</a>`:''}</div>`;
+const foot=()=>`<div class="foot">${t('foot')}${PREVIEW&&/debug/.test(location.href)?`<br>${t('previewNote')}<br><a href="#" data-a="resetAll" style="color:var(--mut)">${t('resetAll')}</a>`:''}</div>`;
 const pctStr=r=>{const p=r/10;const n=p>=10?Math.round(p):p>=1?p.toFixed(1):p>=0.01?p.toFixed(2):'0.01';return (S.lang==='es'?n.toString().replace('.',','):n)+'%'};
 const oneN=r=>Math.round(1000/r).toLocaleString(S.lang==='es'?'es-CO':'en-US');
 const pctOnly=r=>r>=1000?'100%':(r<0.1?'<0.1%':pctStr(r));
@@ -1138,14 +1205,14 @@ function renderHome(){const inv=S.invite&&db.invites[S.invite];const owner=inv&&
   <button class="btn" data-a="start">${S.me?t('resume'):t('start')}</button><p class="sm" style="margin-top:10px">${t('minutes')}</p></div>
   <h2 style="margin-top:22px">${t('why_t')}</h2><div class="grid2">${[1,2,3,4].map(i=>`<div class="card"><h3>${t('w'+i+'t')}</h3><p class="sm" style="margin:0">${t('w'+i+'d')}</p></div>`).join('')}</div>`+foot()}
 function renderSetup(){const P=S.setup;const seg=(k,opts)=>`<div class="seg" style="--n:${opts.length};--i:${Math.max(0,opts.findIndex(o=>String(o[0])===String(P[k])))}">${opts.map(([v,l])=>`<button data-a="set" data-k="${k}" data-v="${v}" class="${String(P[k])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
-  return head()+`<h2>${t('setupTitle')}</h2><label>${t('name')}</label><input id="nm" value="${esc(P.name)}" maxlength="30" autocomplete="given-name">
+  return head()+`<div class="meta"><span>${t('stepOf',{a:1,b:STEPS.length+1})}</span><span>${t('minLeft',{n:9})}</span></div><div class="prog"><i style="width:${Math.round(100/(STEPS.length+1))}%"></i></div><h2 style="margin-top:12px">${t('setupTitle')}</h2><label>${t('name')}</label><input id="nm" value="${esc(P.name)}" maxlength="30" autocomplete="given-name">
   <label>${t('iam')}</label>${seg('gender',[['man',t('iamMan')],['woman',t('iamWoman')]])}
   <label>${t('seek')}</label>${seg('seek',[['man',t('man')],['woman',t('woman')],['any',t('anyone')]])}
   <label>${t('kidsNow')}</label>${seg('kids',[[0,t('k0')],[1,t('k1')],[2,t('k2')]])}
   <label>${t('wantsKids')}</label>${seg('wantsKids',[['yes',t('wy')],['open',t('wo')],['no',t('wn')]])}
-  <div class="bar"><div><button class="btn ghost" data-a="${S.me?'done':'home'}">${t('back')}</button><button class="btn" data-a="setupGo">${t('cont')}</button></div></div>`+foot()}
+  <div class="bar"><div><button class="btn ghost" data-a="${S.me&&S.me.complete?'done':'home'}">${t('back')}</button><button class="btn" data-a="setupGo">${t('cont')}</button></div></div>`+foot()}
 function stepHead(i){const st=STEPS[i];const left=Math.max(1,Math.round((STEPS.length-i)*1.1));
-  return head()+`<div class="meta"><span>${t('stepOf',{a:i+1,b:STEPS.length})}</span><span>${t('minLeft',{n:left})} · <a href="#" data-a="restart" style="color:var(--mut)">${t('restart')}</a></span></div><div class="prog"><i style="width:${Math.round(100*(i+1)/STEPS.length)}%"></i></div>
+  return head()+`<div class="meta"><span>${t('stepOf',{a:i+2,b:STEPS.length+1})}</span><span>${t('minLeft',{n:left})}</span></div><div class="prog"><i style="width:${Math.round(100*(i+2)/(STEPS.length+1))}%"></i></div>
   <h2 style="margin-top:12px">${t(st.k+'_t')}</h2><p class="stsub">${st.k==='market'?t('market_s'):t(st.k+'_s')}</p>
   ${i===0||st.k==='points'||st.k==='dil'?'':meter()}`}
 const ivf=v=>{const r=Math.round(v*10)/10,i=Math.floor(r);return {i,d:r>=100?0:Math.round((r-i)*10),r}};
@@ -1183,17 +1250,18 @@ function renderSort(i){const st=STEPS[i],P=S.me,k=st.k,b=st.b;const SAFE=NEGS.fi
   const cnt=x=>x==='deal'?dealUsed(P):P[x].length+(P.custom[x]||[]).length,mx=x=>x===k?st.max:st.bmax;
   const lab=x=>t('lab_'+x);const hist=(P.sortHist||[]).filter(h=>h.k===k&&P[h.to].includes(h.id));
   P.neu=P.neu||[];reconcile(P);
-  const zone=x=>{const ids=x==='neu'?P.neu.filter(id=>byId[id]):P[x].filter(id=>byId[id]);return `<div class="zone ${x==='neu'?'zn':x===k?'zl':'zr'} ${k==='deal'&&x===k?'red':''}" data-drop="${x}"><div class="zh">${lab(x)}<em>${x==='neu'?ids.length:cnt(x)+'/'+mx(x)}</em></div>${x==='neu'?'<div class="zcols">':''}${
+  const mid0=items.filter(it=>!P[k].includes(it.id)&&!P[b].includes(it.id)&&!P.neu.includes(it.id));if(k==='deal')mid0.sort((a,c)=>(isSafe(c.id)?1:0)-(isSafe(a.id)?1:0));const cur0=mid0.find(x=>x.id===S.focus)||mid0[0];const CURID=cur0?cur0.id:'';
+  const zone=x=>{const ids=x==='neu'?P.neu.filter(id=>byId[id]):P[x].filter(id=>byId[id]);return `<div class="zone ${x==='neu'?'zn':x===k?'zl':'zr'} ${k==='deal'&&x===k?'red':''}" data-drop="${x}">${CURID&&!(x!=='neu'&&sortFull(x,CURID))?`<button class="zh zhb" data-a="sortmove" data-id="${CURID}" data-to="${x}">${lab(x)}<em>${x==='neu'?ids.length:cnt(x)+'/'+mx(x)}</em></button>`:`<div class="zh">${lab(x)}<em>${x==='neu'?ids.length:cnt(x)+'/'+mx(x)}</em></div>`}${x==='neu'?'<div class="zcols">':''}${
     ids.slice().sort((a,c)=>(isSafe(c)?1:0)-(isSafe(a)?1:0)).map(id=>`<button class="chip bl ${isSafe(id)?'safechip':''}" ${DRG} data-drag="${id}" data-a="sortmove" data-id="${id}" data-to="" aria-label="${esc(byId[id].n)}">${esc(byId[id].n)}</button>`).join('')+
     (x==='neu'?'':(P.custom[x]||[]).map((c,j)=>`<button class="chip bl" data-a="delcustom" data-k="${x}" data-j="${j}">${esc(c)}</button>`).join(''))||`<small class="zempty">${t('sortEmpty')}</small>`}${x==='neu'?'</div>':''}</div>`};
   const mid=items.filter(it=>!P[k].includes(it.id)&&!P[b].includes(it.id)&&!P.neu.includes(it.id));if(k==='deal')mid.sort((a,c)=>(isSafe(c.id)?1:0)-(isSafe(a.id)?1:0));const cur=mid.find(x=>x.id===S.focus)||mid[0];
   const stage=cur?`<div class="deck" data-dir="">${mid[1]?'<div class="swcard back"></div>':''}<div class="swcard ${k==='deal'&&isSafe(cur.id)?'safe':''}" data-sw="${cur.id}">${k==='deal'&&isSafe(cur.id)?`<span class="sbadge">${t('safetyB')}</span>`:''}<b>${esc(cur.n)}</b><small>${esc(cur.d)}</small><button class="abox al" data-a="sortmove" data-id="${cur.id}" data-to="${k}" aria-label="${esc(lab(k))}">${CHV}</button><button class="abox ar" data-a="sortmove" data-id="${cur.id}" data-to="${b}" aria-label="${esc(lab(b))}">${CHV}</button><button class="abox ad" data-a="sortmove" data-id="${cur.id}" data-to="neu" aria-label="${esc(lab('neu'))}">${CHV}</button></div></div>
    <p class="swhint">${t('swipeHint')}</p>
-   <div class="swbtns"><button class="btn ghost ${k==='deal'?'red':''}" data-a="sortmove" data-id="${cur.id}" data-to="${k}" ${sortFull(k,cur.id)?'disabled':''}><span>${lab(k)}</span><em>${cnt(k)}/${mx(k)}</em></button><button class="btn ghost" data-a="sortmove" data-id="${cur.id}" data-to="neu"><span>${lab('neu')}</span><em>${P.neu.filter(id=>byId[id]).length}</em></button><button class="btn ghost" data-a="sortmove" data-id="${cur.id}" data-to="${b}" ${sortFull(b,cur.id)?'disabled':''}><span>${lab(b)}</span><em>${cnt(b)}/${mx(b)}</em></button></div>
-   <button class="swundo" data-a="sortundo" ${hist.length?'':'disabled'}>${UNDOI}<span>${t('undo')}</span></button>`:`<div class="alldone"><p><b>${t('sortDone1')}</b><br>${t('sortDone2')}</p></div><div class="swbtns"></div><button class="swundo" data-a="sortundo" ${hist.length?'':'disabled'}>${UNDOI}<span>${t('undo')}</span></button>`;
+`:`<div class="alldone"><p><b>${t('sortDone1')}</b><br>${t('sortDone2')}</p></div>`;
   const noteImpl=k==='deal'?(P.deal.includes('kids1')?`<p class="sm impl">${t('impK2')}</p>`:'')+(P.deal.includes('nokids')?`<p class="sm impl">${t('impWant')}</p>`:'')+(P.deal.includes('wantkids')?`<p class="sm impl">${t('impNo')}</p>`:''):'';
   const tray=`<div class="tray ${S.trayOpen?'open':''}"><button class="trh" data-a="tray"><b>${t('trayT',{n:mid.length,m:items.length})}</b><i class="tgl">${CHV}</i></button><div class="trl">${mid.length?mid.map(it=>`<button class="chip tr ${S.focus===it.id?'cur':''} ${k==='deal'&&isSafe(it.id)?'safechip':''}" ${DRG} data-drag="${it.id}" data-a="focus" data-id="${it.id}">${esc(it.n)}</button>`).join(''):`<small class="zempty">${t('trayDone')}</small>`}</div></div>`;
-  return stepHead(i)+(k==='deal'?`<div class="safefree"><b>${t('safeFreeT')}</b> ${t('safeFree',{n:SAFE.length})}</div>`:'')+`<div class="swstage">${stage}</div>${tray}<div class="zones">${zone(k)}${zone(b)}${zone('neu')}</div>${noteImpl}<p class="sm" style="margin:2px 0 8px">${cur?t('tapHint')+' '+t('sortHint'):t('tapHint')}</p>`+
+  if(!cur&&!(P.rvTip||{})[k]&&!S.tip&&S.revise!==k)S.revise=k;if(cur&&S.revise===k)S.revise=null;
+  return stepHead(i)+(k==='deal'?`<div class="safefree"><b>${t('safeFreeT')}</b> ${t('safeFree',{n:SAFE.length})}</div>`:'')+`<div class="board ${cur?'':'fin'}"><div class="brow">${zone(k)}${zone(b)}</div><div class="bmid"><div class="bdeck swstage">${stage}</div></div><div class="bn">${zone('neu')}</div></div><button class="swundo" data-a="sortundo" ${hist.length?'':'disabled'}>${UNDOI}<span>${t('undo')}</span></button>${tray}${noteImpl}<p class="sm" style="margin:2px 0 8px">${cur?t('tapHint')+' '+t('sortHint'):t('tapHint')}</p>`+
    (FEATURES.custom?[k,b].map(x=>`<h3 style="margin:14px 0 4px">${lab(x)} · ${t('addOwn')}</h3>`+customBlock(x).replace(/<button class="row on"[^]*?<\/button>/g,'')).join(''):'')+navBar(i)+foot()}
 function renderPick(i){const st=STEPS[i],P=S.me,k=st.k;const items=poolItems(st.pool);const sel=P[k];const cnt=sel.length+(P.custom[k]||[]).length;
   const cntTxt=st.max>=99?t('pickedFree',{a:cnt}):t('picked',{a:cnt,b:st.max});
@@ -1207,6 +1275,7 @@ const sliderRow=(kind,it,v,max)=>`<div class="lvrow ${v>0?'on':''}"><div class="
 function renderBring(i){const P=S.me,items=poolItems('give');const cnt=Object.keys(P.bring).length+(P.custom.bring||[]).length;
   return stepHead(i)+`<div class="meta" style="margin:4px 0 8px"><b style="color:var(--tx)">${t('picked',{a:cnt,b:8})}</b></div><p class="sm" style="margin:0 0 6px">${t('slideHint')}</p>`+items.map(it=>sliderRow('bring',it,P.bring[it.id]||0,3)).join('')+customBlock('bring')+navBar(i)+foot()}
 const mkRows=(P)=>{const M=MARKET[P.seek];return MARKET_ORDER.filter(k=>M[k].length).map(k=>{const cur=P.mk[k]===undefined?-1:P.mk[k];const n=M[k].length;const lbl=cur<0?t('noPref'):(S.lang==='es'?M[k][cur][1]:M[k][cur][0])+' · '+(M[k][cur][2]>=0.01?Math.round(M[k][cur][2]*100)+'%':(M[k][cur][2]*100).toFixed(2)+'%');
+  if(n===1)return `<div class="mkrow"><div class="mkh"><span>${t('mk_'+k)}</span></div><div class="rads" role="radiogroup" aria-label="${esc(t('mk_'+k))}"><button class="rad ${cur<0?'on':''}" role="radio" aria-checked="${cur<0}" data-a="mkrad" data-k="${k}" data-v="-1"><i></i><span>${t('bin_'+k+'0')}</span></button><button class="rad ${cur===0?'on':''}" role="radio" aria-checked="${cur===0}" data-a="mkrad" data-k="${k}" data-v="0"><i></i><span>${t('bin_'+k+'1')}</span><em>${M[k][0][2]>=0.01?Math.round(M[k][0][2]*100)+'%':(M[k][0][2]*100).toFixed(2)+'%'}</em></button></div></div>`;
   return `<div class="mkrow"><div class="mkh"><span>${t('mk_'+k)}</span><b id="mkv_${k}" class="${cur<0?'off':''}">${esc(lbl)}</b></div><div class="mkw"><input type="range" class="mkr" tabindex="-1" data-k="${k}" min="0" max="${n}" step="1" value="${cur+1}" style="--p:${(cur+1)/n*100}%" aria-label="${esc(t('mk_'+k))}"></div>${(k==='support'||k==='peace')?`<div class="mkends"><span>${t('end_'+k+'0')}</span><span>${t('end_'+k+'1')}</span></div>`:''}</div>`}).join('')};
 const mkCard=(P)=>{const f=funnel(P.seek,P.mk);const last=f[f.length-1];return `<div class="mkl"><span>${t('poolNow')}</span><b>${pctOnly(last.rem)}</b>${last.rem<500?`<em>${t('oneIn',{n:oneN(last.rem)})}</em>`:''}</div>`};
 const mkBars=P=>{const M=MARKET[P.seek];const f=funnel(P.seek,P.mk);return f.map(x=>`<div class="fun"><div class="r"><span>${x.key==='all'?t('mk_all'):x.key==='single'?esc(S.lang==='es'?M.single[x.idx][1]:M.single[x.idx][0]):t('mk_'+x.key)+' · '+esc(S.lang==='es'?M[x.key][x.idx][1]:M[x.key][x.idx][0])}</span><span>${fmtRem(x.rem)}</span></div><div class="b"><i style="width:${Math.max(.5,x.rem/10)}%"></i></div></div>`).join('')};
@@ -1291,7 +1360,7 @@ function renderReveal(){const P=S.me;return head()+`<div class="card rv"><small>
 function runReveal(){const P=S.me,to=iqExact(P),ms=3800,t0=performance.now()+500;const ease=p=>1-Math.pow(1-p,3.4);
   const step=now=>{if(S.screen!=='reveal')return;const p=Math.max(0,Math.min(1,(now-t0)/ms));const svg=document.querySelector('.rvring .dn');if(svg){svg.querySelector('.arc').setAttribute('stroke-dasharray',dnArc(to*ease(p)));svg.querySelector('text').innerHTML=dnText(to*ease(p))}
     if(p<1)requestAnimationFrame(step);else{const l=document.getElementById('rvl');if(l)l.textContent=t('iq_'+iqTitle(Math.round(to)));const x=document.getElementById('rvt');if(x)x.style.opacity=1;const b=document.getElementById('rvgo');if(b)b.style.visibility='visible'}};requestAnimationFrame(step)}
-function toast(msg){const old=document.getElementById('toast');if(old)old.remove();const d=document.createElement('div');d.id='toast';d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},2600)}
+function toast(msg){const old=document.getElementById('toast');if(old)old.remove();const d=document.createElement('div');d.id='toast';d.className='toast';d.setAttribute('role','status');d.innerHTML='<i>i</i><span></span>';d.querySelector('span').textContent=msg;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400)},4800)}
 function renderThink(){const L=['think1','think2','think3','think4'];return head()+`<div class="think card"><div class="spin"></div><h2>${t('thinkT')}</h2><ul>${L.map((k,n)=>`<li style="animation-delay:${n*0.65}s">${t(k)}</li>`).join('')}</ul></div>`}
 function whyCard(){return `<div class="card why"><h3>${t('whyT')}</h3><p>${t('whyLead')}</p>
  <ol class="steps"><li><b>${t('why1h')}</b> ${t('why1')}</li><li><b>${t('why2h')}</b> ${t('why2')}</li><li><b>${t('why3h')}</b> ${t('why3')}</li></ol>
@@ -1390,28 +1459,29 @@ function renderTeaser(){const lock='<svg viewBox="0 0 24 24" width="22" height="
 function renderGate(){const G=S.gt=S.gt||{cc:'US',st:0,f:'',l:'',ph:'',em:'',loc:'',err:''};
   const hdr=`<h2>${t('gateT')}</h2><p>${t('gateS')}</p>`;
   let body='';
-  if(G.st===0)body=`<div class="card"><div class="two"><div><label>${t('gFirst')}</label><input id="g-f" autocomplete="given-name" maxlength="40" value="${esc(G.f)}"></div><div><label>${t('gLast')}</label><input id="g-l" autocomplete="family-name" maxlength="40" value="${esc(G.l)}"></div></div>
-    <label>${t('gPhone')}</label><div class="phrow">${gsel('cc',t('gCountry'),ccList(),G.cc,'cc').replace(/<span>[^]*?<\/span>/,`<span>${ccFlag(G.cc)} +${PN.getCountryCallingCode(G.cc)}</span>`)}<input id="g-p" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(G.ph)}" placeholder="${G.cc==='CO'?'300 123 4567':'201 555 0123'}"></div>
-    <label>${t('gEmail')}</label><input id="g-e" type="email" autocomplete="email" maxlength="80" value="${esc(G.em)}">
-    <p class="sm err" id="g-err">${esc(G.err)}</p><button class="btn" data-a="gSend">${t('gSend')}</button></div>`;
-  else if(G.st===1)body=`<div class="card"><p class="sm">${t('gSent',{p:G.e164,e:G.em})}</p><label>${t('gCode')}</label><input id="g-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-    <label class="capt"><input type="checkbox" id="g-cap"> <span>${t('gHuman')}</span></label><p class="sm" style="color:var(--mut)">${PREVIEW?t('gPrev'):''}</p>
-    <p class="sm err" id="g-err">${esc(G.err)}</p><button class="btn" data-a="gVerify">${t('gVerify')}</button> <button class="btn ghost" data-a="gBack">${t('back')}</button></div>`;
-  else body=`<div class="card"><label>${t('gLoc')}</label><input id="g-loc" autocomplete="address-level2" maxlength="60" value="${esc(G.loc)}" placeholder="${t('gLocPh')}"><p class="sm">${t('gLocWhy')}</p>
+  if(G.st===0){const m=G.m||'phone';body=`<div class="card"><div class="two"><div><label>${t('gFirst')}</label><input id="g-f" autocomplete="given-name" maxlength="40" value="${esc(G.f)}"></div><div><label>${t('gLast')}</label><input id="g-l" autocomplete="family-name" maxlength="40" value="${esc(G.l)}"></div></div>
+    <label>${t('gVia')}</label><div class="seg" style="--n:2;--i:${m==='phone'?0:1}"><button data-a="gm" data-v="phone" class="${m==='phone'?'on':''}">${t('gPhone')}</button><button data-a="gm" data-v="email" class="${m==='email'?'on':''}">${t('gEmail')}</button></div>
+    ${m==='phone'?`<label>${t('gPhone')}</label><div class="phrow">${gsel('cc',t('gCountry'),ccList(),G.cc,'cc').replace(/<span>[^]*?<\/span>/,`<span>${ccFlag(G.cc)} +${PN.getCountryCallingCode(G.cc)}</span>`)}<input id="g-p" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(G.ph)}" placeholder="${G.cc==='CO'?'300 123 4567':'201 555 0123'}"></div>`:`<label>${t('gEmail')}</label><input id="g-e" type="email" autocomplete="email" maxlength="80" value="${esc(G.em)}">`}
+    <p class="sm err" id="g-err">${esc(G.err)}</p><button class="btn" data-a="gSend" ${G.busy?'disabled':''}>${G.busy?t('gSending'):t('gSend')}</button> <button class="btn ghost" data-a="gHome">${t('back')}</button></div>`}
+  else if(G.st===1)body=`<div class="card"><p class="sm">${t('gSent',{to:G.m==='email'?G.em:G.e164})}</p><label>${t('gCode')}</label><input id="g-c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+    <label class="capt"><input type="checkbox" id="g-cap"> <span>${t('gHuman')}</span></label>
+    <p class="sm err" id="g-err">${esc(G.err)}</p><button class="btn" data-a="gVerify" ${G.busy?'disabled':''}>${t('gVerify')}</button> <button class="btn ghost" data-a="gBack">${t('back')}</button> <button class="btn ghost" data-a="gResend">${t('gResend')}</button></div>`;
+  else body=`<div class="card"><label>${t('gLoc')}</label><input id="g-loc" autocomplete="off" maxlength="80" value="${esc(G.loc)}" placeholder="${t('gLocPh')}"><div id="g-sug" class="sugs" role="listbox"></div><p class="sm">${t('gLocWhy')}</p>
     <p class="sm err" id="g-err">${esc(G.err)}</p><button class="btn" data-a="gDone">${t('gCreate')}</button></div>`;
   return head()+hdr+body+foot()}
 function gateRead(){const G=S.gt,v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
-  if(G.st===0){G.f=v('g-f');G.l=v('g-l');G.ph=v('g-p');G.em=v('g-e')}if(G.st===2)G.loc=v('g-loc')}
+  if(G.st===0){G.f=v('g-f');G.l=v('g-l');if(document.getElementById('g-p'))G.ph=v('g-p');if(document.getElementById('g-e'))G.em=v('g-e')}if(G.st===2)G.loc=v('g-loc')}
 // ---------- main render ----------
 function render(){document.body.classList.remove('hidebars');const y=window.scrollY;const root=document.getElementById('app');let h='';
   if(S.screen==='home')h=renderHome();else if(S.screen==='setup')h=renderSetup();else if(S.screen==='think')h=renderThink();else if(S.screen==='gate')h=renderGate();else if(S.screen==='done')h=renderDone();else if(S.screen==='match')h=renderMatch();else if(S.screen==='review')h=renderReview();else if(S.screen==='teaser')h=renderTeaser();else if(S.screen==='reveal')h=renderReveal();else if(S.screen==='pay')h=renderPay();else if(S.screen==='paid')h=renderPaid();else if(S.screen==='terms')h=renderTerms();
   else{const i=S.me.step,st=STEPS[i];h=st.kind==='pick'?renderPick(i):st.kind==='bring'?renderBring(i):st.kind==='market'?renderMarket(i):st.kind==='sort'?renderSort(i):st.kind==='social'?renderSocial(i):st.kind==='points'?renderPoints(i):renderDil(i)}
-  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline')}
+  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline')}
 const TIPS=['must','market','deal','social'];
 const ROBOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="var(--hue)"/><rect x="10" y="14" width="44" height="36" rx="13" fill="var(--glass2)" stroke="var(--hue)" stroke-width="3"/><g class="eyes"><circle cx="24" cy="31" r="4.5" fill="var(--hue)"/><circle cx="40" cy="31" r="4.5" fill="var(--hue)"/></g><path d="M25 41q7 6 14 0" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="6" height="12" rx="3" fill="var(--hue)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="var(--hue)"/></svg>';
+function reviseHtml(){return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('rvT')}</div></div><p>${t('rvB')}</p><div class="tipbtns"><button class="btn" data-a="rvok">${t('tipOk')}</button></div></div></div>`}
 function tipHtml(){const P=S.me,g=S.grade;if(!g||!g.tip)return '';const k=g.tip;const f=funnel(P.seek,P.mk).slice(-1)[0];
   const found=P.must.filter(x=>FOUNDATION.includes(x)).length;
-  const v={n:P.must.length,pct:pctOnly(f.rem),scope:t('sc_'+P.seek),flex:flex(P),char:found>=Math.ceil(P.must.length/2)?t('tip_char_yes'):t('tip_char_no')};
+  const v={n:P.must.length,pct:pctOnly(f.rem),one:oneN(f.rem),scope:t('sc_'+P.seek),flex:flex(P),char:found>=Math.ceil(P.must.length/2)?t('tip_char_yes'):t('tip_char_no')};
   return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('tip_'+k+'_t')}</div></div><div class="score"><div><small>${t('poolShort')}</small><b>${v.pct}</b></div></div><p>${t('tip_'+k,v)}</p><div class="tipbtns"><button class="btn" data-a="tipok">${t('tipOk')}</button></div></div></div>`}
 function paintGrade(v){const svg=document.querySelector('.gcard .dn');if(!svg)return;svg.querySelector('.arc').setAttribute('stroke-dasharray',dnArc(v));svg.querySelector('text').innerHTML=dnText(v)}
 function runGrade(){const g=S.grade;if(!g)return;const t0=performance.now()+350;const ease=p=>1-Math.pow(1-p,3.4);
@@ -1433,7 +1503,7 @@ function nextStep(){const P=S.me;P.tips=P.tips||{};const cs=STEPS[P.step];P.iqBa
 function advance(){const P=S.me;let i=P.step+1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i++;S.coach=null;
   if(i>=STEPS.length){P.complete=true;snapshot(P);if(S.invite)attach(S.invite,P);S.tab='me';if(!P.acct){S.screen='teaser';persist();render();return}S.screen='think';persist();render();setTimeout(()=>{if(S.screen==='think'){S.screen='reveal';render();runReveal()}},2600);return}
   P.step=i;S.dq=0;persist();render()}
-function prevStep(){const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.screen=P.complete?'done':'home'}else P.step=i;persist();render()}
+function prevStep(){const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.setup=P;S.screen='setup'}else P.step=i;persist();render()}
 function demoPartner(code){const inv=db.invites[code];const o=db.profiles[inv.owner];const rr=a=>a[Math.floor(Math.random()*a.length)];
   const tr=TRAITS.map(x=>x[0]),beh=NEGS.filter(n=>n[5]==='beh').map(n=>n[0]);const sh=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);
   const must=sh(tr,6),bring={};sh(tr,8).forEach(i=>bring[i]=1+Math.floor(Math.random()*3));const dil={};o.scen.forEach(s=>dil[s]=Math.floor(Math.random()*3));
@@ -1451,6 +1521,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='start'){if(S.me){S.screen=S.me.complete?'done':'step'}else{const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];S.setup=newProfile({lang:S.lang});if(o){if(o.seek!=='any')S.setup.gender=o.seek;S.setup.seek=o.gender}S.screen='setup'}render();return}
   if(a==='theme'){ls.set('om_theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();render();return}
   if(a==='mic'){startMic(d.t);return}
+  if(a==='rvok'){S.me.rvTip=S.me.rvTip||{};S.me.rvTip[S.revise]=1;S.revise=null;persist();S.keepScroll=true;render();return}
+  if(a==='mkrad'){const P=S.me;P.mk[d.k]=Number(d.v);persist();S.keepScroll=true;render();return}
   if(a==='tipok'){S.me.tips[S.tip]=1;closeGrade(true);return}
   if(a==='tipback'){closeGrade(false);return}
   if(a==='acc'){S.open[d.k]=!S.open[d.k]||!!d.jump;S.keepScroll=true;render();if(d.jump){const el=document.querySelector('.acch[data-k="'+d.k+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}return}
@@ -1510,11 +1582,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     if(ty==='more'){if(navigator.share){navigator.share({title:'One Match',text:m,url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(full)}catch(err){}S.copied=c;render()}return}
     const L={wa:'https://wa.me/?text='+E(full),sms:'sms:?&body='+E(full),fb:'https://www.facebook.com/sharer/sharer.php?u='+E(u),em:'mailto:?subject='+E('One Match')+'&body='+E(full)};
     window.open(L[ty],'_blank','noopener');return}
-  if(a==='gSend'||a==='gVerify'||a==='gDone'||a==='gBack'){e.preventDefault();gateRead();const G=S.gt;const er=m=>{G.err=m;S.keepScroll=true;render()};
+  if(a==='gm'){gateRead();S.gt.m=d.v;S.gt.err='';S.keepScroll=true;render();return}
+  if(a==='gHome'){S.gt=null;S.screen=S.me&&S.me.complete?'done':'teaser';render();return}
+  if(a==='gpick'){const G=S.gt;G.loc=d.v;S.keepScroll=true;render();return}
+  if(a==='gSend'||a==='gVerify'||a==='gResend'||a==='gDone'||a==='gBack'){e.preventDefault();gateRead();const G=S.gt;const er=m=>{G.err=m;G.busy=false;S.keepScroll=true;render()};
     if(a==='gBack'){G.st=0;G.err='';render();return}
-    if(a==='gSend'){if(!G.f||!G.l)return er(t('gErrName'));const pn=PN.parsePhoneNumberFromString(G.ph,G.cc);if(!pn||!pn.isValid())return er(t('gErrPhone'));if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(G.em))return er(t('gErrEmail'));G.e164=pn.number;G.err='';G.st=1;render();return}
-    if(a==='gVerify'){const c=(document.getElementById('g-c')||{}).value||'';if(!/^\d{6}$/.test(c))return er(t('gErrCode'));if(!(document.getElementById('g-cap')||{}).checked)return er(t('gErrHuman'));G.err='';G.st=2;render();return}
-    if(a==='gDone'){if(!G.loc)return er(t('gErrLoc'));const P=S.me;P.name=P.name||G.f;P.acct={first:G.f,last:G.l,phone:G.e164,email:G.em,loc:G.loc,cc:G.cc,at:Date.now()};persist();S.gt=null;S.screen='think';render();setTimeout(()=>{if(S.screen==='think'){S.screen='reveal';render();runReveal()}},2600);return}}
+    const sendOtp=()=>{G.busy=true;G.err='';S.keepScroll=true;render();const body=G.m==='email'?{email:G.em,create_user:true,data:{first_name:G.f,last_name:G.l}}:{phone:G.e164,create_user:true,channel:'sms',data:{first_name:G.f,last_name:G.l}};
+      fetch(ONEID+'/auth/v1/otp',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(body)}).then(r=>r.ok?(G.busy=false,G.st=1,G.err='',S.keepScroll=false,render()):r.json().catch(()=>({})).then(j=>er(/rate|seconds/i.test(j.msg||j.message||'')?t('gErrRate'):t('gErrSend')))).catch(()=>er(t('gErrSend')))};
+    if(a==='gSend'){if(!G.f||!G.l)return er(t('gErrName'));G.m=G.m||'phone';if(G.m==='phone'){const pn=PN.parsePhoneNumberFromString(G.ph,G.cc);if(!pn||!pn.isValid())return er(t('gErrPhone'));G.e164=pn.number}else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(G.em))return er(t('gErrEmail'));sendOtp();return}
+    if(a==='gResend'){sendOtp();return}
+    if(a==='gVerify'){const c=(document.getElementById('g-c')||{}).value||'';if(!/^\d{6}$/.test(c))return er(t('gErrCode'));if(!(document.getElementById('g-cap')||{}).checked)return er(t('gErrHuman'));G.busy=true;G.err='';render();
+      const vb=G.m==='email'?{type:'email',email:G.em,token:c}:{type:'sms',phone:G.e164,token:c};
+      fetch(ONEID+'/auth/v1/verify',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(vb)}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(!x.ok||!x.j.access_token)return er(t('gErrBad'));G.uid=(x.j.user||{}).id||'';G.busy=false;G.err='';G.st=2;S.keepScroll=false;render()}).catch(()=>er(t('gErrSend')));return}
+    if(a==='gDone'){if(!G.loc)return er(t('gErrLoc'));const P=S.me;P.name=P.name||G.f;P.acct={first:G.f,last:G.l,phone:G.m==='phone'?G.e164:'',email:G.m==='email'?G.em:'',via:G.m||'phone',uid:G.uid||'',loc:G.loc,cc:G.cc,at:Date.now()};persist();S.gt=null;S.screen='think';render();setTimeout(()=>{if(S.screen==='think'){S.screen='reveal';render();runReveal()}},2600);return}}
   if(a==='copy'){try{navigator.clipboard.writeText(d.u).then(()=>{S.copied=d.code;S.keepScroll=true;render()}).catch(()=>{})}catch(err){}return}
   if(a==='demo'){demoPartner(d.code);S.keepScroll=true;render();return}
   if(a==='match'){S.matchCode=d.code;S.promoMsg=null;S.screen='match';render();return}
@@ -1588,4 +1668,8 @@ document.addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x;
   const n=Number(D.r.max),wd=Math.max(80,D.w.clientWidth-28),d=dx-(dx>0?12:-12);let v=Math.max(0,Math.min(n,Math.round(D.v+d/wd*n)));if(v!==Number(D.r.value)){D.r.value=v;D.r.dispatchEvent(new Event('input',{bubbles:true}))}});
 const end=()=>{if(D&&D.on)D.r.dispatchEvent(new Event('change',{bubbles:true}));D=null};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',()=>{D=null});})();
+
+(function(){let tm=null,last='';const PL='https://onevoice-checkout.vercel.app/api/oneapp-places';
+document.addEventListener('input',e=>{const i=e.target;if(!i||i.id!=='g-loc')return;const q=i.value.trim();clearTimeout(tm);const box=document.getElementById('g-sug');if(q.length<2){if(box)box.innerHTML='';return}
+ tm=setTimeout(()=>{if(q===last)return;last=q;fetch(PL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:q})}).then(r=>r.json()).then(j=>{const b=document.getElementById('g-sug');if(!b||document.getElementById('g-loc').value.trim()!==q)return;b.innerHTML=(j.suggestions||[]).slice(0,5).map(s=>'<button type="button" class="sug" data-a="gpick" data-v="'+esc(s)+'">'+esc(s)+'</button>').join('')}).catch(()=>{})},220)});})();
 </script></body></html>
