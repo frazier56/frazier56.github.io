@@ -537,6 +537,16 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .crrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.crrow .big{font-size:30px;font-weight:800;line-height:1.1}
 .cn .cnh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.cnav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#5B2FBF);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .cnempty{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.cnempty .botsvg{width:72px;height:72px}
+.botimg{display:block}.bothead .botimg{height:84px;width:auto;margin:0;flex:none}.bothead .bubble{max-width:none;font-size:15px;flex:1}.cnempty .botimg{height:90px;margin:0 auto}
+.dbtn{display:flex;gap:8px;margin-top:12px}.dbtn .btn{flex:1;white-space:normal;line-height:1.2}
+.subbar{margin:0 0 10px}
+.radar{width:100%;height:auto;max-width:340px;display:block;margin:4px auto}.rdl{font:600 11px Inter,sans-serif;fill:var(--tx);opacity:.75;cursor:pointer}.rdl.on{opacity:1;fill:#5B21B6;font-weight:800}
+.shtype{border-radius:16px;padding:12px 14px;background:rgba(91,33,182,.08);border:1px solid rgba(91,33,182,.3);margin:6px 0 12px}.shtype small{display:block;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.05em}.shtype b{display:block;font-size:19px;margin:2px 0}.shtype span{font-size:14px;line-height:1.4;opacity:.9}
+.shcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.shc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:2px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.shc b{font-size:24px;line-height:1}.shc span{font-size:12px;opacity:.8}.shc.on{border-color:#5B21B6;background:rgba(91,33,182,.1)}
+.shd{border-radius:18px;padding:14px;border:1px solid var(--line);border-top:4px solid #22A06B;background:rgba(34,160,107,.05)}.shd.g{border-top-color:#E5A100;background:rgba(229,161,0,.06)}.shdh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.shdh b{font-size:17px}.shdh em{font-style:normal;font-weight:800}
+.evr{padding:10px 0;border-top:1px solid var(--line)}.evr p{margin:0 0 6px;font-size:14px;line-height:1.4}.evm{display:flex;align-items:center;gap:8px}.evm small{font-size:12px;font-weight:700}.evm small.ok{color:#1E8A5A}.evm small.bad{color:#B7791F}.evm small.mid{opacity:.7}
+.pp{display:inline-flex;gap:4px}.pp i{width:18px;height:8px;border-radius:99px;background:var(--line)}.pp.ok i.f{background:#22A06B}.pp.bad i.f{background:#E5A100}.pp.mid i.f{background:#8A8FA3}
+.tip2{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(91,33,182,.08);font-size:14px;line-height:1.4}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -767,7 +777,7 @@ function matchScore(A,B,kind){const partner=!kind||kind==='partner';
 const IQ_MAX=160;
 function iqChoices(P){return Math.round(100*iqRaw(P)/IQ_MAX)}
 // Emotional IQ: answers' realism blended with the Everyday You score once answered (early estimate before)
-function iqExact(P){const c=100*iqRaw(P)/IQ_MAX,sp=socialProfile(P.soc);const v=sp?0.5*c+0.5*sp.eqF:c;return Math.round(Math.min(100,Math.max(0,v))*10)/10}
+function iqExact(P){const c=100*iqRaw(P)/IQ_MAX,sp=socialProfile(P.soc);const ch=sp?(sp.integrity!=null?(sp.goodwill+sp.integrity)/2:sp.goodwill):0;const v=sp?0.4*c+0.35*sp.eqF+0.25*ch:c;return Math.round(Math.min(100,Math.max(0,v))*10)/10}
 function iq(P){return Math.round(iqExact(P))}
 function iqFinal(P){return !!socialProfile(P.soc)}
 function iqRaw(P){let n=0;try{
@@ -1203,6 +1213,66 @@ retakeSub:'Tus respuestas están bloqueadas para que el puntaje sea honesto. La 
 rtWait:'Próxima repetición gratis en {d} día(s).',rtWhy:'¿Quieres repetirla antes? Una repetición extra cuesta $2.99.',rtHave:'Tienes una repetición pagada lista. Úsala cuando quieras.',rtBuy:'Repetir ahora · $2.99',rtItem:'Una repetición extra',rvGetRt:'Una repetición extra de la prueba, disponible ahora mismo. Tu resultado anterior queda en tu historial.',paidRt:'Tu repetición extra está lista. Puedes repetir la prueba desde tus resultados.',
 cnCredits:'Análisis listos',cnGet:'Obtener análisis',cnSub:'Cada análisis revisa cómo encajan tú y una persona, según la relación que elegiste. Paga uno de los dos y ambos lo ven.',cnEmpty:'Las personas que invites aparecen aquí cuando terminen la prueba. Entonces puedes ver cómo encajan.',cnInvite:'Invitar a alguien',cnView:'Ver análisis',cnAnalyze:'Analizar compatibilidad',
 pkT:'Elige tus análisis',pkSub:'Elige cuántos quieres. Cada uno revisa cómo encajan tú y una persona.',pkOne:'análisis',pkMany:'análisis',pkMore:'Más opciones',pkGo:'Continuar · {p}'});
+
+Object.assign(T.en,{
+rs_defIq:'How well you read feelings, stay steady, treat people, and keep realistic relationship expectations. One score, five parts, shown below. It is a coaching measure, not a clinical IQ.',
+rs_gtA:'Asking too much',rs_gtE:'Even',rs_gtG:'Giving too much',
+bal_asking:'You ask for more than you give back. Expect a narrow pool, or add to what you bring.',
+bal_balanced:'Your asks and offers are in balance. In other words, for everything you ask of a partner, you give about as much back. That is what lasting couples look like.',
+bal_giving:'You give more than you ask. Do not undersell yourself.',
+rs_charNote:'How you treat a security guard or a grocery clerk shows up in how you treat your family and closest friends. That is why goodwill and integrity count toward this one score.',
+rs_btnOdds:'Improve your odds',rs_btnShape:'What shaped your score',
+rs_shape:'What shaped your score',rs_shapeSub:'Built only from the statements you rated. Tap a point on the chart to see the answers behind it.',
+rs_yourType:'Your style',rs_strengths:'Strengths',rs_growth:'Growth areas',rs_yourAns:'Your answers',rs_helps:'helps you',rs_hurts:'holds you back',rs_mixed:'in the middle',rs_tryThis:'Try this:',
+dm_outer:'Strangers',dm_inner:'Close people',dm_steady:'Steady',dm_eq:'Feelings',dm_goodwill:'Goodwill',dm_integrity:'Integrity',
+dd_outer:'How warm and patient you are with people you barely know, like clerks, drivers and new faces.',
+dd_inner:'How much care and patience you bring to the people closest to you.',
+dd_steady:'How well you stay calm and kind when you are angry or stressed.',
+dd_eq:'How well you notice feelings, listen, say sorry and share what you really feel.',
+dd_goodwill:'Real goodwill toward people in general, and gratitude for the world around you.',
+dd_integrity:'Telling the truth and keeping your word, even when no one would notice.',
+dt_outer:'Greet one stranger today and stay patient when something goes wrong.',
+dt_inner:'Give your closest person your full attention for ten minutes, phone away.',
+dt_steady:'When you feel heat rising, pause for one breath before you answer.',
+dt_eq:'Name your feeling in one word before you react, then listen without cutting in.',
+dt_goodwill:'Do one small kind thing for someone who cannot repay you.',
+dt_integrity:'Keep one small promise today that nobody would check.'});
+Object.assign(T.es,{
+rs_defIq:'Qué tan bien lees los sentimientos, te mantienes estable, tratas a la gente y mantienes expectativas de relación realistas. Un solo puntaje, cinco partes, abajo. Es una medida de coaching, no un IQ clínico.',
+rs_gtA:'Pido demasiado',rs_gtE:'Parejo',rs_gtG:'Doy demasiado',
+bal_asking:'Pides más de lo que das a cambio. Espera un grupo estrecho, o aumenta lo que aportas.',
+bal_balanced:'Lo que pides y lo que ofreces está en equilibrio. Es decir, por todo lo que le pides a tu pareja, das casi lo mismo a cambio. Así se ven las parejas duraderas.',
+bal_giving:'Das más de lo que pides. No te subestimes.',
+rs_charNote:'Cómo tratas a un guardia o a un cajero se nota en cómo tratas a tu familia y a tus amigos más cercanos. Por eso la buena voluntad y la integridad cuentan en este único puntaje.',
+rs_btnOdds:'Mejora tus probabilidades',rs_btnShape:'Qué formó tu puntaje',
+rs_shape:'Qué formó tu puntaje',rs_shapeSub:'Hecho solo con las frases que calificaste. Toca un punto del gráfico para ver las respuestas detrás.',
+rs_yourType:'Tu estilo',rs_strengths:'Fortalezas',rs_growth:'Para crecer',rs_yourAns:'Tus respuestas',rs_helps:'te ayuda',rs_hurts:'te frena',rs_mixed:'en el medio',rs_tryThis:'Prueba esto:',
+dm_outer:'Desconocidos',dm_inner:'Cercanos',dm_steady:'Estable',dm_eq:'Emociones',dm_goodwill:'Bondad',dm_integrity:'Integridad',
+dd_outer:'Qué tan cálido y paciente eres con gente que apenas conoces, como cajeros, conductores y caras nuevas.',
+dd_inner:'Cuánto cuidado y paciencia das a las personas más cercanas.',
+dd_steady:'Qué tan bien te mantienes calmado y amable cuando estás enojado o estresado.',
+dd_eq:'Qué tan bien notas sentimientos, escuchas, pides perdón y compartes lo que de verdad sientes.',
+dd_goodwill:'Buena voluntad real hacia la gente en general y gratitud por el mundo que te rodea.',
+dd_integrity:'Decir la verdad y cumplir tu palabra, aunque nadie lo note.',
+dt_outer:'Saluda hoy a un desconocido y mantén la paciencia cuando algo salga mal.',
+dt_inner:'Dale diez minutos de atención total a tu persona más cercana, sin teléfono.',
+dt_steady:'Cuando sientas que sube el enojo, respira una vez antes de responder.',
+dt_eq:'Nombra tu emoción en una palabra antes de reaccionar y luego escucha sin interrumpir.',
+dt_goodwill:'Haz una pequeña buena acción por alguien que no puede devolverla.',
+dt_integrity:'Cumple hoy una promesa pequeña que nadie revisaría.'});
+
+Object.assign(T.en,{dm_inner:'Close ones',
+goodSub:'Patience and kindness toward people you do not have to be nice to. Hold the door, thank the butcher, stay patient when service is slow.',
+integSub:'Honest, fair, and true to your word, even when no one is watching. Self-rated.',
+rs_charNote:'How you treat strangers does not stay outside. If you snap at the butcher for being slow, that mood comes home, and the people closest to you feel it. Goodwill and integrity are your outside habits, and they shape your inside relationships. That is why they count toward this one score.',
+dd_goodwill:'Patience and kindness toward people you meet in passing. These habits travel home with you, so goodwill outside shapes how you are with the people closest to you.',
+dd_integrity:'Telling the truth and keeping your word when no one would notice. People closest to you learn quickly whether your word holds, so honesty outside becomes trust inside.'});
+Object.assign(T.es,{dm_inner:'Cercanos',
+goodSub:'Paciencia y amabilidad con personas con quienes no tienes que ser amable. Sostén la puerta, agradece al carnicero, ten paciencia cuando el servicio es lento.',
+integSub:'Honesto, justo y fiel a tu palabra, aunque nadie mire. Autoevaluado.',
+rs_charNote:'Cómo tratas a los desconocidos no se queda afuera. Si le gritas al carnicero por demorarse, ese ánimo llega a casa y los más cercanos lo sienten. La buena voluntad y la integridad son tus hábitos de afuera, y moldean tus relaciones de adentro. Por eso cuentan en este único puntaje.',
+dd_goodwill:'Paciencia y amabilidad con gente que encuentras de paso. Esos hábitos viajan contigo a casa, así que la buena voluntad afuera moldea cómo eres con los más cercanos.',
+dd_integrity:'Decir la verdad y cumplir tu palabra cuando nadie lo notaría. Los más cercanos descubren rápido si tu palabra vale, así que la honestidad afuera se vuelve confianza adentro.'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1449,7 +1519,7 @@ const srow=(title,v,label,desc,more,k)=>`<div class="srow"><div class="dnw">${do
 const ladder=(q)=>{const L=[['explorer','0–39'],['grounded','40–64'],['strategist','65–100']],cur=iqTitle(q);return `<div class="ldr">${L.map(x=>`<span class="${x[0]===cur?'on':''}"><b>${t('iq_'+x[0])}</b><small>${x[1]}</small></span>`).join('')}</div>`};
 const sc=(title,v,def,body)=>`<div class="srow"><div class="dnw">${donut(v,76)}</div><div class="stx"><b>${title}</b><p>${def}</p></div></div>${body||''}`;
 const DIMS=['outer','inner','steady','eq','goodwill','integrity'];
-const BOT='<svg class="botsvg" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="12" stroke="#5B21B6" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="4" r="3.4" fill="#2DD4BF"/><rect x="10" y="12" width="44" height="34" rx="12" fill="#EDE7FB" stroke="#5B21B6" stroke-width="3"/><rect x="16" y="20" width="32" height="18" rx="8" fill="#fff"/><ellipse class="eye" cx="25" cy="29" rx="3.2" ry="4" fill="#2B1B63"/><ellipse class="eye" cx="39" cy="29" rx="3.2" ry="4" fill="#2B1B63"/><path d="M27 35q5 4 10 0" fill="none" stroke="#5B21B6" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="48" width="24" height="12" rx="6" fill="#5B21B6"/><circle cx="32" cy="54" r="2.4" fill="#2DD4BF"/><rect x="4" y="22" width="5" height="12" rx="2.5" fill="#5B21B6"/><rect x="55" y="22" width="5" height="12" rx="2.5" fill="#5B21B6"/></svg>';
+const BOT=`<img class="botimg" src="${ROBOTIMG}" alt="">`;
 const tileH=(cls,txt)=>{const m=String(txt).match(/^(.+?[.!?])\s+(.+)$/);return `<div class="tl ${cls}"><b>${esc(m?m[1]:txt)}</b>${m?`<span>${esc(m[2])}</span>`:''}</div>`};
 const RT_DAYS=3;
 const lastTest=P=>{const h=P.history||[];return h.length?h[h.length-1].t:0};
@@ -1474,25 +1544,45 @@ function impCard(P){const s=sim(P);if(s.rem==null)return '';
   const l2=s.iqUp>s.iq?`<div class="lev"><b>${t('rs_lev2')}</b><p>${t('rs_lev2b',{a:(s.flaws||[]).map(id=>nm(NEGS,id)).join(', ')||'—',b:(s.bring||[]).map(id=>nm(TRAITS,id)).join(', ')||'—',x:s.iq,y:s.iqUp})}</p></div>`:`<div class="lev"><b>${t('rs_lev2')}</b><p>${t('rs_lev2ok')}</p></div>`;
   const both=(s.iqBoth>s.iq||s.rem2>s.rem*1.05)?`<div class="lev both"><b>${t('rs_lev3')}</b><p>${t('rs_lev3b',{x:s.iq,y:Math.max(s.iqBoth,s.iq),n1:oneN(s.rem),n2:oneN(Math.max(s.rem,s.rem2))})}</p></div>`:'';
   return `<div class="card scores imp"><h3>${t('rs_impT')}</h3><p class="sm">${t('rs_impSub')}</p>${l1}${l2}${both}<button class="btn ghost sm2" data-a="tab" data-v="today">${t('rs_impGo')}</button></div>`}
-function renderMe(){const P=S.me;const b=balance(P);const f=funnel(P.seek,P.mk).slice(-1)[0];const cur=flex(P);const sp=socialProfile(P.soc);const q=iq(P);
+const REVI=['s6','s17','s19'];
+const DIMIDS={outer:['s1','s2','s9'],inner:['s4','s5','s6','s8'],steady:['s12','s6','s5'],eq:['s11','s12','s5','s7','s8','s6'],goodwill:['s14','s15','s1','s2'],integrity:['s16','s19','s20']};
+const dimVals=sp=>({outer:sp.outer,inner:sp.inner,steady:sp.steady,eq:sp.eq,goodwill:sp.goodwill,integrity:sp.integrity});
+function evidence(P,k,grow){const rows=(DIMIDS[k]||[]).filter(id=>P.soc[id]!=null).map(id=>{const r=P.soc[id],rev=REVI.includes(id),eff=rev?6-r:r;return {id,r,eff}});rows.sort((x,y)=>grow?x.eff-y.eff:y.eff-x.eff);return rows.slice(0,3)}
+function radar(P,sp,sel){const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null),n=ks.length,cx=140,cy=124,R=78;
+  const pt=(i,r)=>{const an=-Math.PI/2+2*Math.PI*i/n;return [cx+r*Math.cos(an),cy+r*Math.sin(an)]};
+  const ring=f=>`<polygon points="${ks.map((k,i)=>pt(i,R*f).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`;
+  const poly=ks.map((k,i)=>pt(i,R*Math.max(.08,v[k]/100)).map(x=>x.toFixed(1)).join(',')).join(' ');
+  const axes=ks.map((k,i)=>{const q=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="var(--line)"/>`}).join('');
+  const dots=ks.map((k,i)=>{const q=pt(i,R*Math.max(.08,v[k]/100));return `<circle data-a="shsel" data-k="${k}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${k===sel?9:6}" fill="${k===sel?'#5B21B6':'#fff'}" stroke="#5B21B6" stroke-width="3" style="cursor:pointer"/>`}).join('');
+  const lbl=ks.map((k,i)=>{const q=pt(i,R+22),an=-Math.PI/2+2*Math.PI*i/n,c=Math.cos(an);const anc=Math.abs(c)<.3?'middle':c>0?'start':'end';return `<text data-a="shsel" data-k="${k}" x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" text-anchor="${anc}" class="rdl ${k===sel?'on':''}">${esc(t('dm_'+k))}</text>`}).join('');
+  return `<svg class="radar" viewBox="-24 0 328 250" role="img" aria-label="${esc(t('rs_shape'))}">${ring(1)}${ring(.66)}${ring(.33)}${axes}<polygon points="${poly}" fill="rgba(91,33,182,.18)" stroke="#5B21B6" stroke-width="2.5" stroke-linejoin="round"/>${dots}${lbl}</svg>`}
+function pips(r,cls){return `<span class="pp ${cls}">${[1,2,3,4,5].map(x=>`<i class="${x<=r?'f':''}"></i>`).join('')}</span>`}
+function renderShape(){const P=S.me,sp=socialProfile(P.soc);if(!sp)return '';const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null).sort((x,y)=>v[y]-v[x]);
+  const tab=S.shTab||'str',str=ks.slice(0,3),gro=ks.slice().reverse().slice(0,3);const list=tab==='str'?str:gro;
+  let sel=S.shSel&&ks.includes(S.shSel)?S.shSel:list[0];if(!list.includes(sel))sel=list[0];
+  const grow=tab==='gro';const ev=evidence(P,sel,grow);
+  const chip=k=>`<button class="shc ${k===sel?'on':''}" data-a="shsel" data-k="${k}"><b>${v[k]}</b><span>${esc(t('dm_'+k))}</span></button>`;
+  const evh=ev.map(x=>{const cls=x.eff>=4?'ok':x.eff<=2?'bad':'mid';return `<div class="evr"><p>${esc(SOC[S.lang][Number(x.id.slice(1))-1])}</p><div class="evm">${pips(x.r,cls)}<small class="${cls}">${t(cls==='ok'?'rs_helps':cls==='bad'?'rs_hurts':'rs_mixed')}</small></div></div>`}).join('');
+  const type=`<div class="shtype"><small>${t('rs_yourType')}</small><b>${t('q_'+sp.q)}</b><span>${t('qt_'+sp.q)}</span></div>`;
+  return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div><div class="card scores shp"><div class="bothead">${BOT}<div class="bubble">${t('rs_botSay')}</div></div><h3>${t('rs_shape')}</h3><p class="sm">${t('rs_shapeSub')}</p>${radar(P,sp,sel)}${type}<div class="seg" style="--n:2;--i:${tab==='str'?0:1};margin:6px 0 10px"><button class="${tab==='str'?'on':''}" data-a="shtab" data-v="str">${t('rs_strengths')}</button><button class="${tab==='gro'?'on':''}" data-a="shtab" data-v="gro">${t('rs_growth')}</button></div><div class="shcs">${list.map(chip).join('')}</div><div class="shd ${grow?'g':'s'}"><div class="shdh"><b>${esc(t('dm_'+sel))}</b><em>${v[sel]}/100</em></div><div class="b"><i class="gr" style="width:${v[sel]}%;background-size:${v[sel]>0?10000/v[sel]:100}% 100%"></i></div><p class="sm">${t('dd_'+sel)}</p><h4 class="rsh">${t('rs_yourAns')}</h4>${evh}${grow?`<div class="tip2"><b>${t('rs_tryThis')}</b> ${t('dt_'+sel)}</div>`:''}</div><p class="sm" style="margin:10px 0 0">${t('rs_evid')} ${t('blind')}</p></div>`}
+function renderOdds(){return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div>`+impCard(S.me)}
+function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub==='shape'&&socialProfile(P.soc))return renderShape();
+  const b=balance(P);const f=funnel(P.seek,P.mk).slice(-1)[0];const cur=flex(P);const sp=socialProfile(P.soc);const q=iq(P);
   const wish=Math.max(0,Math.min(100,Math.round(100*iqRaw(P)/IQ_MAX)));
   const nxt=q>=65?t('rs_next3'):q>=40?t('rs_next2',{n:65-q}):t('rs_next1',{n:40-q});
   const who=P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople');
   const verdict=f.rem>=100?t('rs_vWide'):f.rem>=20?t('rs_vMid'):t('rs_vNarrow');
-  const meter=`<div class="gtm"><div class="gtl"><b>${t('rs_gt')}</b></div><div class="balt"><i class="mid"></i><i class="dot" style="left:${cur}%"></i></div><div class="balL"><span>${t('rs_gtA')}</span><span>${t('rs_gtE')}</span><span>${t('rs_gtG')}</span></div><p class="sm">${t('bal_'+b.label)}</p></div>`;
   const pool=`<div class="gtm"><p class="sm" style="margin:0 0 4px"><b>${t('rs_poolLine',{p:pctOnly(f.rem)})}</b>${f.rem<900?' '+t('rs_poolWho',{n:oneN(f.rem),w:who}):''}</p><p class="sm" style="margin:0">${verdict}</p></div>`;
-  const iqBody=`${ladder(q)}<div class="rsb"><p class="sm">${nxt}</p>${sp?bar(t('rs_skills'),sp.eq,t('rs_skillsSub')):''}${bar(t('rs_wish'),wish,t('rs_wishSub'))}${meter}${pool}</div>`;
-  const ch=sp?Math.round(sp.integrity!=null?(sp.goodwill+sp.integrity)/2:sp.goodwill):null;
-  const cBody=sp?`<div class="rsb">${bar(t('goodT'),sp.goodwill,t('goodSub'))}${sp.integrity!=null?bar(t('integT'),sp.integrity,t('integSub')):''}</div>`:'';
-  const mine=`<div class="card scores"><h3>${t('yourScores')} <small class="priv">${t('rs_priv')}</small></h3>${sp?sc(t('rs_char'),ch,t('rs_defChar'),cBody):''}${sc(t('iqLabel'),q,t('rs_defIq'),iqBody)}</div>`;
-  let shape='';
-  if(sp){const val={outer:sp.outer,inner:sp.inner,steady:sp.steady,eq:sp.eq,goodwill:sp.goodwill,integrity:sp.integrity};const ds=DIMS.filter(k=>val[k]!=null).sort((x,y)=>val[y]-val[x]);const shine=ds.slice(0,2),watch=(sp.weak||[]).filter(k=>!(k==='stress'&&sp.stress)).slice(0,2);
-    shape=`<div class="card scores shp"><div class="bothead">${BOT}<div class="bub">${t('rs_botSay')}</div></div><h3>${t('rs_shape')}</h3><div class="tl type"><b>${t('q_'+sp.q)}</b><span>${t('qt_'+sp.q)}</span></div><h4 class="rsh">${t('rs_shine')}</h4><div class="tg">${shine.map(k=>tileH('g',t('rs_s_'+k))).join('')}</div><h4 class="rsh">${t('rs_watch')}</h4><div class="tg">${watch.map(k=>tileH('w',t('rs_w_'+k))).join('')}${sp.stress?tileH('w',t('stressNote')):''}</div><p class="sm" style="margin:10px 0 0">${t('rs_evid')} ${t('blind')}</p></div>`}
+  const meter=`<div class="gtm"><div class="gtl"><b>${t('rs_gt')}</b></div><div class="balt"><i class="mid"></i><i class="dot" style="left:${cur}%"></i></div><div class="balL"><span>${t('rs_gtA')}</span><span>${t('rs_gtE')}</span><span>${t('rs_gtG')}</span></div><p class="sm">${t('bal_'+b.label)}</p></div>`;
+  const chr=sp?`<div class="gtm">${bar(t('goodT'),sp.goodwill,t('goodSub'))}${sp.integrity!=null?bar(t('integT'),sp.integrity,t('integSub')):''}<p class="sm">${t('rs_charNote')}</p></div>`:'';
+  const btns=`<div class="dbtn"><button class="btn sm2" data-a="sub" data-v="odds">${t('rs_btnOdds')}</button>${sp?`<button class="btn ghost sm2" data-a="sub" data-v="shape">${t('rs_btnShape')}</button>`:''}</div>`;
+  const iqBody=`${ladder(q)}<div class="rsb"><p class="sm">${nxt}</p>${sp?bar(t('rs_skills'),sp.eq,t('rs_skillsSub')):''}${bar(t('rs_wish'),wish,t('rs_wishSub'))}${pool}${meter}${chr}</div>${btns}`;
+  const mine=`<div class="card scores"><h3>${t('yourScores')} <small class="priv">${t('rs_priv')}</small></h3>${sc(t('iqLabel'),q,t('rs_defIq'),iqBody)}</div>`;
   const left=rtDays(P),cred=P.rtCredit||0;
   const rtBody=rtOK(P)?`${cred>0&&left>0?`<p class="sm"><b>${t('rtHave')}</b></p>`:`<p class="sm">${t('retakeSub')}</p>`}<button class="btn ghost sm2" data-a="retake">${t('retakeBtn')}</button>`:`<p class="sm"><b>${t('rtWait',{d:left})}</b> ${t('rtWhy')}</p>${buyBtn('retake')}${isUS(P)?payInfo(false):`<p class="sm paynote">${t('payRegion')}</p>`}`;
   const retake=`<div class="card"><h3>${t('retakeT')}</h3>${rtBody}</div>`;
   const cmp=`<div class="card"><h3>${t('cmpT')}</h3><p class="sm">${t('cmpS')}</p><button class="btn sm2" data-a="tab" data-v="matches">${t('cmpGo')}</button></div>`;
-  return `${mine}${impCard(P)}${shape}${cmp}${retake}`+(PREVIEW?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
+  return `${mine}${cmp}${retake}`+(PREVIEW?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
 const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:10,retake:0};
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
 const PAY_ON=false; // flip to true when go.oneworldlabs.ai/pay is live; preview always shows the buttons
@@ -1713,7 +1803,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='tipok'){S.me.tips[S.tip]=1;closeGrade(true);return}
   if(a==='tipback'){closeGrade(false);return}
   if(a==='acc'){S.open[d.k]=!S.open[d.k]||!!d.jump;S.keepScroll=true;render();if(d.jump){const el=document.querySelector('.acch[data-k="'+d.k+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}return}
-  if(a==='tab'){stopMic();S.tab=d.v;S.savedMsg=null;render();return}
+  if(a==='sub'){S.sub=d.v;if(d.v==='shape'){S.shTab='str';S.shSel=null}render();window.scrollTo(0,0);return}
+  if(a==='subx'){S.sub=null;render();window.scrollTo(0,0);return}
+  if(a==='shtab'){S.shTab=d.v;S.shSel=null;S.keepScroll=true;render();return}
+  if(a==='shsel'){const sp=socialProfile(S.me.soc);if(sp){const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null).sort((x,y)=>v[y]-v[x]);S.shTab=ks.slice(0,3).includes(d.k)?'str':'gro';S.shSel=d.k}S.keepScroll=true;render();return}
+  if(a==='tab'){S.sub=null;stopMic();S.tab=d.v;S.savedMsg=null;render();return}
   if(a==='backm'){S.screen='done';S.tab='matches';render();return}
   if(a==='soc'){S.me.soc[d.id]=Number(d.v);persist();S.keepScroll=true;render();return}
   if(a==='mood'){S.ci=S.ci||{};S.ci.mood=d.v;S.ci.note=document.getElementById('cnote').value;S.keepScroll=true;render();return}
