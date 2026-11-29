@@ -632,7 +632,7 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 
 .offer h3{margin:0 0 4px}.offr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.offon{color:var(--ok);font-weight:700;font-size:13px}
 .cpl{margin:6px 0 0;padding-left:18px}.cpl li{margin:4px 0;font-size:14px}.cpcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cpc h3{margin:0 0 4px;font-size:15px}.cpc.on{border-left:2px solid var(--teal);padding-left:12px}
-.pickrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:8px 0 0;color:inherit;cursor:pointer}.pickrow.on{border-color:#7C3AED;background:rgba(124,58,237,.1)}.pickrow .pwn{flex:1}.rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none}.pickrow.on .rad{border-color:#7C3AED;background:radial-gradient(#7C3AED 45%,transparent 50%)}
+.pickrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:8px 0 0;color:inherit;cursor:pointer}.pickrow.on{border-color:#7C3AED;background:rgba(124,58,237,.1)}.pickrow .pwn{flex:1}.pickrow .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none}.pickrow.on .rad{border-color:#7C3AED;background:radial-gradient(#7C3AED 45%,transparent 50%)}
 .pickrow .rad{display:block!important;width:20px!important;height:20px!important;min-width:20px;flex:none;position:static;transform:none}
 
 .trialc .trbadge{display:inline-block;background:var(--hue);color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
@@ -649,6 +649,8 @@ html.embed body::before{display:none}
 html.embed #app{max-width:none;padding:0 0 8px}
 html.embed .tipbg,html.embed .drawerbg{top:var(--vt,0px);bottom:auto;height:var(--vh,100vh)}
 html.embed .toast{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 180px)}
+
+html.embed .setuph{display:none}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1616,6 +1618,8 @@ Object.assign(T.en,{iq_expert:'Expert',t_iq_expert:'Strong in every area, and co
 Object.assign(T.es,{iq_expert:'Experto',t_iq_expert:'Fuerte en todas las áreas y coherente.',iqScale:'Sobre 100. Explorador menos de 35, Con los pies en la tierra 35 a 59, Estratega 60 a 79, Experto 80 o más. Para llegar a Experto debes ser fuerte en todas las áreas, no solo en promedio, y tus respuestas deben ser coherentes entre sí. Un área muy baja frena tu puntaje. Es una medida de coaching, no un IQ clínico.',rs_next1:'Te faltan {n} puntos para llegar a Con los pies en la tierra.',rs_next2:'Te faltan {n} puntos para llegar a Estratega.',rs_next3b:'Te faltan {n} puntos para llegar a Experto. Exige fuerza en todas las áreas y respuestas coherentes.',rs_next4:'Eres Experto. Mantenlo siendo estable y honesto cuando estés cansado o estresado.'});
 
 Object.assign(T.en,{khT:'Know how you show up with people.'});Object.assign(T.es,{khT:'Conoce cómo te muestras ante la gente.'});
+
+Object.assign(T.en,{welcomeN:'Welcome, {n}',startHere:'Start here'});Object.assign(T.es,{welcomeN:'Te damos la bienvenida, {n}',startHere:'Empieza aquí'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1731,14 +1735,16 @@ function renderHome(){const inv=S.invite&&db.invites[S.invite];const owner=inv&&
   ${owner?`<div class="card good"><h3>${t('invitedBy',{n:esc(owner.name)})}</h3><p class="sm">${t('invitedSub')}</p></div>`:(S.invite&&S.inviter&&S.inviter.n?`<div class="card good"><h3>${t('invitedBy',{n:esc(S.inviter.n)})}</h3><p class="sm">${t('invitedAs',{k:t('kindAs_'+S.inviter.k)})}</p></div>`:'')}
   <button class="btn" data-a="start">${S.me?t('resume'):t('start')}</button><p class="sm" style="margin-top:10px">${t('minutes')}</p><p style="margin-top:14px">${t('sub')}</p></div>
   <h2 style="margin-top:22px">${t('why_t')}</h2><div class="grid2">${[1,2,3,4].map(i=>`<div class="card"><h3>${t('w'+i+'t')}</h3><p class="sm" style="margin:0">${t('w'+i+'d')}</p></div>`).join('')}</div>`+foot()}
+const knownName=()=>!!(SES&&SES.user&&SES.user.name&&firstName(SES.user.name));
+const setupTitle=()=>knownName()?t('welcomeN',{n:esc(firstName(SES.user.name))}):t('startHere');
 function renderSetup(){const P=S.setup;const seg=(k,opts)=>`<div class="seg" style="--n:${opts.length};--i:${Math.max(0,opts.findIndex(o=>String(o[0])===String(P[k])))}">${opts.map(([v,l])=>`<button data-a="set" data-k="${k}" data-v="${v}" class="${String(P[k])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
-  return head()+`<div class="meta"><span>${t('stepOf',{a:1,b:STEPS.length+1})}</span><span>${t('minLeft',{n:9})}</span></div><div class="prog"><i style="width:${Math.round(100/(STEPS.length+1))}%"></i></div><h2 style="margin-top:12px">${t('setupTitle')}</h2><label>${t('name')}</label><input id="nm" value="${esc(P.name)}" maxlength="30" autocomplete="given-name">
+  return head()+`<div class="meta"><span>${t('stepOf',{a:1,b:STEPS.length+1})}</span><span>${t('minLeft',{n:7})}</span></div><div class="prog"><i style="width:${Math.round(100/(STEPS.length+1))}%"></i></div><h2 class="setuph" style="margin-top:12px">${setupTitle()}</h2>${knownName()?'':`<label>${t('name')}</label><input id="nm" value="${esc(P.name)}" maxlength="30" autocomplete="given-name">`}
   <label>${t('iam')}</label>${seg('gender',[['man',t('iamMan')],['woman',t('iamWoman')]])}
   <label>${t('seek')}</label>${seg('seek',[['man',t('man')],['woman',t('woman')],['any',t('anyone')]])}
   <label>${t('kidsNow')}</label>${seg('kids',[[0,t('k0')],[1,t('k1')],[2,t('k2')]])}
   <label>${t('wantsKids')}</label>${seg('wantsKids',[['yes',t('wy')],['open',t('wo')],['no',t('wn')]])}
   <div class="bar"><div><button class="btn ghost" data-a="${S.me&&S.me.complete?'done':'home'}">${t('back')}</button><button class="btn" data-a="setupGo">${t('cont')}</button></div></div>`+foot()}
-function stepHead(i){const st=STEPS[i];const left=Math.max(1,Math.round((STEPS.length-i)*1.1));
+function stepHead(i){const st=STEPS[i];const left=Math.max(1,Math.round((STEPS.length-i)*0.85));
   return head()+`<div class="meta"><span>${t('stepOf',{a:i+2,b:STEPS.length+1})}</span><span>${t('minLeft',{n:left})}</span></div><div class="prog"><i style="width:${Math.round(100*(i+2)/(STEPS.length+1))}%"></i></div>
   <h2 style="margin-top:12px">${t(st.k+'_t')}</h2><p class="stsub">${st.k==='market'?t('market_s'):t(st.k+'_s')}</p>
   ${i===0||st.k==='points'||st.k==='dil'?'':meter()}`}
@@ -2290,7 +2296,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='home'){S.screen='home';render();return}
   if(a==='set'&&!b._go){const sg=b.closest('.seg');if(sg){const bs=[...sg.children];sg.style.setProperty('--i',bs.indexOf(b));b._go=1;setTimeout(()=>b.click(),150);return}}
   if(a==='set'){const nmv=document.getElementById('nm');if(nmv)S.setup.name=nmv.value;const v=d.v;S.setup[d.k]=(d.k==='kids')?Number(v):v;if(d.k==='seek')S.setup.mk={single:0};S.keepScroll=true;render();return}
-  if(a==='setupGo'){const P=S.setup;P.name=(document.getElementById('nm').value||'').trim()||(S.lang==='es'?'Yo':'Me');P.lang=S.lang;
+  if(a==='setupGo'){const P=S.setup;{const nmEl=document.getElementById('nm');P.name=((nmEl?nmEl.value:P.name)||'').trim()||(knownName()?firstName(SES.user.name):(S.lang==='es'?'Yo':'Me'))}P.lang=S.lang;
     const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];P.scen=o?o.scen.slice():DILEMMAS.map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,5);
     if(S.me&&S.me.id===P.id){S.me.complete?(S.screen='done',S.tab='me'):(S.screen='step');persist();render();return}
     S.me=P;ls.set('om_me',P.id);persist();S.screen='step';render();return}
@@ -2423,6 +2429,7 @@ if(EMBED){document.documentElement.classList.add('embed');
     if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=S.me.lang||S.lang}
     if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.tab==='me'?'today':S.tab;S.screen=needTrial(S.me)?'trial':'done'}}
     SES.ready=1;fillName();render()}).catch(()=>{SES.ready=1;fillName();render()})}});
+ const postT=()=>{try{window.parent.postMessage({om:true,type:'title',title:(S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'')},'*')}catch(e){}};let lastT=null;const postT2=()=>{const x=S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'';if(x!==lastT){lastT=x;postT()}};setInterval(postT2,400);
  const postH=()=>{try{const a=document.getElementById('app');window.parent.postMessage({om:true,type:'height',h:Math.ceil(a.offsetTop+a.offsetHeight+8)},'*')}catch(e){}};
  try{new ResizeObserver(postH).observe(document.getElementById('app'))}catch(e){}setInterval(postH,700);
  window.addEventListener('message',ev=>{const m=ev.data;if(m&&m.om===true&&m.type==='vp'){const r=document.documentElement.style;r.setProperty('--vt',m.top+'px');r.setProperty('--vh',m.h+'px')}});
