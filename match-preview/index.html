@@ -348,7 +348,7 @@ body{padding-bottom:110px}
 .bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:8px solid rgba(124,58,237,.35);border-left:0}
 .bubble::after{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:7px solid #fff;border-left:0}
 .dark .bubble,[data-theme=dark] .bubble{background:#2A2540;color:#E4D9FF}.dark .bubble::after,[data-theme=dark] .bubble::after{border-right-color:#2A2540}
-.tipcard .score{margin:0 0 8px}.tipcard .score small{font-size:11px}.tipcard .score b{font-size:15px}
+.tipcard .score{margin:0 0 8px;flex-direction:row;justify-content:center;align-items:baseline;gap:6px}.tipcard .score b{font-size:20px}.tipcard .score small{display:inline;font-size:13px}.tipcard .score small{font-size:11px}.tipcard .score b{font-size:15px}
 .tipcard p{font-size:15px!important;line-height:1.4;margin:0 0 4px!important;text-align:center!important}
 .tipcard .pp{color:#6D28D9;font-weight:800}.dark .tipcard .pp{color:#C4B5FD}
 .tipbtns{margin-top:10px}
@@ -1453,6 +1453,50 @@ ar_stress:'mantener la calma bajo estrés',ar_apology:'asumir tus errores',ar_st
 plT:'Tu plan de crecimiento de 15 días',plSub:'Un ejercicio al día, elegido según lo que más necesitas trabajar. Termina los 15 para desbloquear una repetición gratis. Si fuiste honesto, tu inteligencia emocional debería subir.',plAll:'Terminaste todos los ejercicios. Repite la prueba y mira qué cambió.',plDay:'Día {n} de 15',plDone:'Completo',plProg:'{n} de 15 hechos',plToGo:'faltan {n}',plUnlocked:'Repetición gratis desbloqueada',plWhy:'Por qué este: desarrolla {a}.',plMark:'Marcar como hecho',plDoneToday:'Listo por hoy. El siguiente ejercicio se abre mañana.',plTomorrow:'Sigue (mañana)',plEarnedToast:'Completaste los 15. Tu repetición gratis está lista.',
 rtEarned:'Ganaste una repetición gratis.',rtKeep:'Empiezas de cero y tu puntaje anterior queda guardado para comparar.',rtProg:'Plan de crecimiento: {n} de 15 ejercicios hechos.',rtUnlock:'Termina los 15 para desbloquear una repetición gratis.',rtGoPlan:'Abrir mi plan'});
 Object.assign(T.en,{plTodayEx:'Today\'s exercise'});Object.assign(T.es,{plTodayEx:'El ejercicio de hoy'});
+
+// ---- situation-aware step pop-ups (title _t + body). {pct} {one} {scope} {n} {m} {b} {flex}
+Object.assign(T.en,{
+tv_market_tiny_t:'Very few people fit',tv_market_tiny:'About 1 in {one} {scope} meets every line you set. That is hard to meet, and it is your choice. Loosen one must-have and the pool grows fast. Your Coach can help you decide which.',
+tv_market_small_t:'A narrow pool',tv_market_small:'About 1 in {one} {scope} fits. Workable, but you will meet few people who check every box. Moving one nice-to-have down costs little.',
+tv_market_ok_t:'A healthy pool',tv_market_ok:'About 1 in {one} {scope} fits. Your standards are clear without shutting most people out.',
+tv_market_wide_t:'Wide open',tv_market_wide:'Most {scope} fit what you set. Good for options. Check that your must-haves are firm enough to say what you truly need.',
+tv_must_good_t:'Solid must-haves',tv_must_good:'{n} must-haves. {char} Choosing what matters, and accepting you cannot have everything, lifts your <b class="pp">Emotional IQ</b>.',
+tv_must_surface_t:'Heavy on surface traits',tv_must_surface:'More of your must-haves are about looks, money or status than character. Those fade faster in a long relationship. Worth a second look at the order.',
+tv_must_few_t:'Very short list',tv_must_few:'Only {n} must-have(s). That is flexible, but be sure you are not leaving out something you would later refuse to compromise on.',
+tv_must_full_t:'Full list',tv_must_full:'You used all {n} slots. Everything cannot be a must-have. If every line is a must, the next screen will show how small that pool gets.',
+tv_deal_rigid_t:'Very little flexibility',tv_deal_rigid:'You can live with almost nothing on that list. Safety limits are right. For the rest, this can leave you with few real matches.',
+tv_deal_mid_t:'Balanced boundaries',tv_deal_mid:'Safety limits protect you. What you can live with widens your pool and lifts your <b class="pp">Emotional IQ</b>.',
+tv_deal_open_t:'Very open',tv_deal_open:'You can live with many things. Flexible is healthy, as long as these are real tolerances and not things you will resent later.',
+tv_bring_few_t:'Say more about you',tv_bring_few:'You claimed {b} quality. A fair picture of what you offer matters as much as what you want. Add a few you can honestly stand behind.',
+tv_bring_high_t:'Strong self-view. Is it earned?',tv_bring_high:'You rated most of what you bring as consistent. Few people are strong at everything. Your partner will judge by what they see, so the Coach will test it.',
+tv_bring_low_t:'Honest, and it counts',tv_bring_low:'You rated most of what you bring as rarely or sometimes. That honesty is rare. These are the best things to practice with your Coach.',
+tv_bring_mid_t:'A realistic picture',tv_bring_mid:'{b} qualities, rated honestly. You show some always and some only sometimes. The daily exercises target the gap.',
+tv_social_warm_t:'Warm inside and out',tv_social_warm:'Your answers show you treat people well, in public and in private. Nobody is perfect. Keep it up under stress, which is the real test.',
+tv_social_charm_t:'Charming in public',tv_social_charm:'You come across better outside than at home. Closer people may feel that gap. Your Coach exercises focus on how you act with the people closest to you.',
+tv_social_quiet_t:'Better close than in public',tv_social_quiet:'You are warmer one-on-one than in a crowd. That is a real strength. Your Coach can help you show more of it early.',
+tv_social_grow_t:'Room to grow',tv_social_grow:'Your answers show some patterns that could cost you in a relationship. This is not a verdict. Your Coach turns them into small daily exercises.',
+tv_social_mid_t:'Honest answers',tv_social_mid:'Nobody scores 100. Noticing your patterns is step one. Your Coach gives you one small daily exercise.'});
+Object.assign(T.es,{
+tv_market_tiny_t:'Muy pocas personas encajan',tv_market_tiny:'Cerca de 1 de cada {one} {scope} cumple todo lo que pusiste. Es difícil de lograr, y es tu decisión. Suaviza un imprescindible y el grupo crece rápido. Tu Coach te ayuda a elegir cuál.',
+tv_market_small_t:'Un grupo reducido',tv_market_small:'Cerca de 1 de cada {one} {scope} encaja. Es posible, pero conocerás pocas personas que cumplan todo. Bajar un deseable cuesta poco.',
+tv_market_ok_t:'Un grupo sano',tv_market_ok:'Cerca de 1 de cada {one} {scope} encaja. Tus estándares son claros sin cerrar la puerta a casi todos.',
+tv_market_wide_t:'Muy abierto',tv_market_wide:'La mayoría de {scope} encaja con lo que pusiste. Bien para tener opciones. Verifica que tus imprescindibles digan de verdad lo que necesitas.',
+tv_must_good_t:'Imprescindibles sólidos',tv_must_good:'{n} imprescindibles. {char} Elegir lo que importa, y aceptar que no se puede tener todo, sube tu <b class="pp">IQ emocional</b>.',
+tv_must_surface_t:'Muy de apariencia',tv_must_surface:'Más de tus imprescindibles son de físico, dinero o estatus que de carácter. Eso se desgasta más rápido en una relación larga. Vale la pena revisar el orden.',
+tv_must_few_t:'Lista muy corta',tv_must_few:'Solo {n}. Es flexible, pero asegúrate de no dejar fuera algo en lo que luego no cederías.',
+tv_must_full_t:'Lista llena',tv_must_full:'Usaste los {n} lugares. No todo puede ser imprescindible. Si todo lo es, la próxima pantalla te muestra lo pequeño que queda el grupo.',
+tv_deal_rigid_t:'Muy poca flexibilidad',tv_deal_rigid:'Casi nada de esa lista lo puedes tolerar. Los límites de seguridad están bien. En lo demás, puede dejarte con pocas opciones reales.',
+tv_deal_mid_t:'Límites equilibrados',tv_deal_mid:'Los límites de seguridad te protegen. Lo que puedes tolerar amplía tu grupo y sube tu <b class="pp">IQ emocional</b>.',
+tv_deal_open_t:'Muy abierto',tv_deal_open:'Toleras muchas cosas. Ser flexible es sano, mientras sean tolerancias reales y no cosas que luego te pesen.',
+tv_bring_few_t:'Cuéntanos más de ti',tv_bring_few:'Marcaste {b}. Mostrar lo que ofreces importa tanto como lo que quieres. Agrega algunas que puedas respaldar con honestidad.',
+tv_bring_high_t:'Gran imagen de ti. ¿Se la ganas?',tv_bring_high:'Calificaste casi todo como constante. Pocas personas son fuertes en todo. Tu pareja juzgará por lo que ve, y el Coach lo pondrá a prueba.',
+tv_bring_low_t:'Honesto, y eso cuenta',tv_bring_low:'Calificaste casi todo como pocas veces o a veces. Esa honestidad es rara. Es justo lo mejor para practicar con tu Coach.',
+tv_bring_mid_t:'Un retrato realista',tv_bring_mid:'{b} cualidades, calificadas con honestidad. Algunas las muestras siempre y otras a veces. Los ejercicios diarios atacan esa brecha.',
+tv_social_warm_t:'Cálido por dentro y por fuera',tv_social_warm:'Tus respuestas muestran que tratas bien a la gente, en público y en privado. Nadie es perfecto. Mantenlo bajo estrés, que es la prueba real.',
+tv_social_charm_t:'Encantador en público',tv_social_charm:'Te ves mejor afuera que en casa. Los más cercanos pueden sentir esa brecha. Tus ejercicios se enfocan en cómo actúas con quienes más te importan.',
+tv_social_quiet_t:'Mejor de cerca que en público',tv_social_quiet:'Eres más cálido uno a uno que en grupo. Es una fortaleza real. Tu Coach te ayuda a mostrarla antes.',
+tv_social_grow_t:'Espacio para crecer',tv_social_grow:'Tus respuestas muestran patrones que podrían costarte en una relación. No es un veredicto. Tu Coach los convierte en pequeños ejercicios diarios.',
+tv_social_mid_t:'Respuestas honestas',tv_social_mid:'Nadie saca 100. Notar tus patrones es el primer paso. Tu Coach te da un pequeño ejercicio diario.'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -2003,13 +2047,21 @@ function render(){document.body.classList.remove('hidebars');const y=window.scro
   if(S.screen==='home')h=renderHome();else if(S.screen==='setup')h=renderSetup();else if(S.screen==='think')h=renderThink();else if(S.screen==='gate')h=renderGate();else if(S.screen==='done')h=renderDone();else if(S.screen==='match')h=renderMatch();else if(S.screen==='review')h=renderReview();else if(S.screen==='packs')h=renderPacks();else if(S.screen==='teaser')h=renderTeaser();else if(S.screen==='reveal')h=renderReveal();else if(S.screen==='pay')h=renderPay();else if(S.screen==='paid')h=renderPaid();else if(S.screen==='terms')h=renderTerms();
   else{const i=S.me.step,st=STEPS[i];h=st.kind==='pick'?(st.k==='imp'?renderTwo(i,'imp'):renderPick(i)):st.kind==='bring'?renderBring(i):st.kind==='market'?renderMarket(i):st.kind==='sort'?renderSort(i):st.kind==='social'?renderSocial(i):st.kind==='points'?renderPoints(i):renderDil(i)}
   root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline');if(S.screen==='gate')tsMount();mpAnim()}
-const TIPS=['must','market','deal','social'];
+const TIPS=['must','market','deal','bring','social'];
 const ROBOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="var(--hue)"/><rect x="10" y="14" width="44" height="36" rx="13" fill="var(--glass2)" stroke="var(--hue)" stroke-width="3"/><g class="eyes"><circle cx="24" cy="31" r="4.5" fill="var(--hue)"/><circle cx="40" cy="31" r="4.5" fill="var(--hue)"/></g><path d="M25 41q7 6 14 0" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="6" height="12" rx="3" fill="var(--hue)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="var(--hue)"/></svg>';
 function reviseHtml(){return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('rvsT')}</div></div><p>${t('rvsB')}</p><div class="tipbtns"><button class="btn" data-a="rvok">${t('tipOk')}</button></div></div></div>`}
+function tipVar(k,P,f){const pct=f.rem/10;
+  if(k==='market')return pct<1?'market_tiny':pct<5?'market_small':pct<20?'market_ok':'market_wide';
+  if(k==='must'){const found=P.must.filter(x=>FOUNDATION.includes(x)).length;const sur=P.must.filter(x=>SURFACE.includes(x)).length;return P.must.length>=7?'must_full':sur>found?'must_surface':P.must.length<=2?'must_few':'must_good'}
+  if(k==='deal'){const n=(P.tol||[]).length;return n<=1?'deal_rigid':n>=6?'deal_open':'deal_mid'}
+  if(k==='bring'){const v=Object.values(P.bring||{});const n=v.length,av=n?v.reduce((a,b)=>a+b,0)/n:0;return n<4?'bring_few':av>=2.6?'bring_high':av<=1.6?'bring_low':'bring_mid'}
+  if(k==='social'){const sp=socialProfile(P.soc);return sp?'social_'+sp.q:'social_mid'}
+  return k}
 function tipHtml(){const P=S.me,g=S.grade;if(!g||!g.tip)return '';const k=g.tip;const f=funnel(P.seek,P.mk).slice(-1)[0];
-  const found=P.must.filter(x=>FOUNDATION.includes(x)).length;
-  const v={n:P.must.length,pct:pctOnly(f.rem),one:oneN(f.rem),scope:t('sc_'+P.seek),flex:flex(P),char:found>=Math.ceil(P.must.length/2)?t('tip_char_yes'):t('tip_char_no')};
-  return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('tip_'+k+'_t')}</div></div><div class="score"><div><small>${t('poolShort')}</small><b>${v.pct}</b></div></div><p>${t('tip_'+k,v)}</p><div class="tipbtns"><button class="btn" data-a="tipok">${t('tipOk')}</button></div></div></div>`}
+  const found=P.must.filter(x=>FOUNDATION.includes(x)).length;const tv=tipVar(k,P,f);
+  const v={n:P.must.length,pct:pctOnly(f.rem),one:oneN(f.rem),scope:t('sc_'+P.seek),flex:flex(P),char:found>=Math.ceil(P.must.length/2)?t('tip_char_yes'):t('tip_char_no'),m:(P.tol||[]).length,b:Object.keys(P.bring||{}).length};
+  const sc=(k==='market'||k==='must'||k==='deal')?`<div class="score"><b>${v.pct}</b><small>${t('poolShort')}</small></div>`:'';
+  return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('tv_'+tv+'_t')}</div></div>${sc}<p>${t('tv_'+tv,v)}</p><div class="tipbtns"><button class="btn" data-a="tipok">${t('tipOk')}</button></div></div></div>`}
 function paintGrade(v){const svg=document.querySelector('.gcard .dn');if(!svg)return;svg.querySelector('.arc').setAttribute('stroke-dasharray',dnArc(v));svg.querySelector('text').innerHTML=dnText(v)}
 function runGrade(){const g=S.grade;if(!g)return;const t0=performance.now()+350;const ease=p=>1-Math.pow(1-p,3.4);
   const step=now=>{if(S.grade!==g)return;const p=Math.max(0,Math.min(1,(now-t0)/g.ms));paintGrade(g.from+(g.to-g.from)*ease(p));if(p<1)requestAnimationFrame(step);else gradeDone(g)};requestAnimationFrame(step)}
