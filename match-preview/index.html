@@ -602,6 +602,22 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 [data-theme=dark] .odds .cb.up{background:#10353A;border-color:#2DD4BF;box-shadow:0 2px 6px rgba(0,0,0,.45)}
 [data-theme=dark] .odds .cb.up b{color:#7EF0E0}
 .odds .cmp{width:100%;box-sizing:border-box}
+/* people table */
+.ptab{margin-top:12px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;overflow:hidden;background:var(--card2,rgba(255,255,255,.5))}
+.pth,.ptr{display:grid;grid-template-columns:30px 1fr 74px 80px;align-items:center;gap:8px;padding:10px 12px}
+.pth{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line,rgba(128,128,128,.25))}
+.ptr+.ptr{border-top:1px solid var(--line,rgba(128,128,128,.18))}.ptr.on{background:rgba(109,40,217,.08)}
+.pwho b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pwho small{display:block;font-size:12px;color:var(--mut)}
+.pcb{width:24px;height:24px;border-radius:7px;border:2px solid var(--line2,rgba(100,100,120,.55));background:transparent;display:grid;place-items:center;padding:0;cursor:pointer;color:transparent;font-size:14px;font-weight:800}
+.pcb.on{background:#6D28D9;border-color:#6D28D9;color:#fff}.pcb:disabled{opacity:.35;cursor:default}
+.tchip{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}.tchip.ok{background:rgba(20,184,166,.16);color:#0B6F63}.tchip.no{background:rgba(120,120,140,.16);color:var(--mut)}
+[data-theme=dark] .tchip.ok{color:#7EF0E0}.tlink{background:none;border:0;padding:0;color:#6D28D9;font-weight:700;font-size:12.5px;text-decoration:underline;cursor:pointer}[data-theme=dark] .tlink{color:#C4B5FD}
+.cnact{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}.cnact .btn{width:100%}.cnhint{text-align:center;margin:4px 0 0}
+.cnpay h3{margin:4px 0 6px}.cnpay small{color:var(--mut)}.cnpay .btn{width:100%;margin-top:6px}
+.pth,.ptr{grid-template-columns:26px minmax(0,1fr) 78px 84px;gap:6px;padding:10px}
+.pth span,.ptr>span{min-width:0;justify-self:start}.pth span:nth-child(3),.ptr>span:nth-child(3),.pth span:nth-child(4),.ptr>span:nth-child(4){justify-self:start}
+.ptr .pwho{justify-self:stretch}.tchip{padding:3px 7px;font-size:11.5px}
+.pwho b{white-space:normal;overflow:visible;line-height:1.2;font-size:14.5px}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1514,6 +1530,9 @@ tv_social_mid_t:'Respuestas honestas',tv_social_mid:'Nadie saca 100. Notar tus p
 
 Object.assign(T.en,{dqAll:'All answered',dqAllS:'That is everything. Finish to see your results.',nqT:'Which name is right?',nqB:'Your test says {a}, but your profile says {b}. Pick the one to keep so your results and profile match.',nqUse:'Use {n}'});
 Object.assign(T.es,{dqAll:'Todo respondido',dqAllS:'Eso es todo. Termina para ver tus resultados.',nqT:'¿Qué nombre es el correcto?',nqB:'Tu prueba dice {a}, pero tu perfil dice {b}. Elige el que quieres conservar para que tus resultados y tu perfil coincidan.',nqUse:'Usar {n}'});
+
+Object.assign(T.en,{cnTableT:'People you invited',cnTableS:'Tick someone who finished the test, then analyze your personalities.',cnColWho:'Person',cnColSent:'Sent',cnColDone:'Done',cnSent:'Sent',cnSendNow:'Send link',cnYes:'Yes',cnNo:'Pending',cnAnalyzeBtn:'Analyze personalities',cnHint:'You can analyze once the person you invited has finished the test.',cnInvite:'Invite someone',cnAbout:'You are about to analyze',cnCost:'Compare your personalities with {n}. One analysis is {p}.',cnUse:'Analyze now (use 1 of your {n} ready)',cnPkgT:'Pay once, or save for later',cnPkgS:'Buy 1 to analyze {n} now, or a package of 5 or 10. Extras stay saved for other people.',cnView:'View analysis'});
+Object.assign(T.es,{cnTableT:'Personas que invitaste',cnTableS:'Marca a alguien que terminó la prueba y analiza sus personalidades.',cnColWho:'Persona',cnColSent:'Enviado',cnColDone:'Listo',cnSent:'Enviado',cnSendNow:'Enviar enlace',cnYes:'Sí',cnNo:'Pendiente',cnAnalyzeBtn:'Analizar personalidades',cnHint:'Podrás analizar cuando la persona que invitaste termine la prueba.',cnInvite:'Invitar a alguien',cnAbout:'Vas a analizar a',cnCost:'Compara tu personalidad con {n}. Un análisis cuesta {p}.',cnUse:'Analizar ahora (usar 1 de tus {n} listos)',cnPkgT:'Paga una vez o guarda para después',cnPkgS:'Compra 1 para analizar a {n} ahora, o un paquete de 5 o 10. Los extras quedan guardados para otras personas.',cnView:'Ver análisis'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1941,15 +1960,20 @@ function shareSheet(){const c=S.share;if(!c)return '';const u=shortUrl(c),m=shar
   return `<div class="drawerbg center" data-a="shx"><div class="gpop shsheet"><div class="gt">${t('shareBtn')}</div><div class="shprev"><div class="shw">${wordmark(34)}</div><div><small>${esc(shareText(c))}</small><em>${esc(u.replace(/^https?:\/\//,''))}</em></div></div><div class="shgrid">${T.map(x=>`<button data-a="sh" data-t="${x[0]}" data-code="${c}"><i style="background:${x[2]}">${x[3]}</i><span>${x[1]}</span></button>`).join('')}</div></div></div>`}
 function packPicker(code){const sel=S.pk||'one';const main=['one','five','ten'];
   const tile=k=>`<button class="pkt ${sel===k?'on':''}" data-a="pksel" data-v="${k}" role="radio" aria-checked="${sel===k}"><b>${PACKS[k]}</b><small>${PACKS[k]===1?t('pkOne'):t('pkMany')}</small><em>${money(PRICES[k])}</em><span>${k==='one'?'&nbsp;':t('perMatch',{p:money(PRICES[k]/PACKS[k])})}</span></button>`;
-  const more=gsel('pk3',t('pkMore'),[['x',t('pkMore')],['three',t('buy3')+' · '+money(PRICES.three)]],sel==='three'?'three':'x','pk');
   const go=(PREVIEW||PAY_ON)&&canPay(S.me)?`<button class="btn" style="width:100%" data-a="buy" data-pack="${sel}" data-code="${code||''}">${t('pkGo',{p:money(PRICES[sel])})}</button>`:'';
-  return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div><div class="pkmore">${sel==='three'?`<div class="pkt3"><b>${t('buy3')}</b> · ${money(PRICES.three)}</div>`:''}${more}</div>${go}${payInfo(false)}`}
+  return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div>${go}${payInfo(false)}`}
 function renderPacks(){return head()+`<div class="card"><h3>${t('pkT')}</h3><p class="sm">${t('pkSub')}</p>${packPicker(null)}</div><div class="bar"><div><button class="btn ghost" data-a="packsback">${t('back')}</button></div></div>`+foot()}
-function renderConn(){const P=S.me;const ms=matchesOf(P);const cr=(db.wallet.credits||{})[P.id]||0;
-  const top=`<div class="card"><div class="crrow"><div><small>${t('cnCredits')}</small><div class="big">${cr}</div></div><button class="btn sm2" data-a="packs">${t('cnGet')}</button></div><p class="sm" style="margin:8px 0 0">${t('cnSub')}</p></div>`;
-  if(!ms.length)return top+`<div class="card cnempty">${BOT}<p class="sm">${t('cnEmpty')}</p><button class="btn sm2" data-a="tab" data-v="matches">${t('cnInvite')}</button></div>`;
-  return top+ms.map(m=>{const open=isOpen(P,m.code),done=m.partner&&m.partner.complete,kd=(db.invites[m.code]||{}).kind||'partner';
-    return `<div class="card cn"><div class="cnh"><span class="cnav">${esc(((m.partner&&m.partner.name)||m.label||'?').trim().charAt(0).toUpperCase())}</span><div><b>${esc((m.partner&&m.partner.name)||m.label||'—')}</b> <span class="iqpill">${t('kind_'+kd)}</span><br><small>${done?(open?t('status_open'):t('status_in')):t('status_wait')}</small></div></div>${done?`<button class="btn sm2" data-a="match" data-code="${m.code}">${open?t('cnView'):t('cnAnalyze')}</button>`:`<button class="btn ghost sm2" data-a="share" data-code="${m.code}">${t('shareBtn')}</button>`}</div>`}).join('')}
+function connRows(P){const rows=[];Object.values(db.invites).forEach(i=>{if(i.owner===P.id){const pr=i.invitee?db.profiles[i.invitee]:null;rows.push({code:i.code,name:i.label||'—',kind:i.kind||'partner',sent:!!i.sent||!!i.invitee,started:!!i.invitee,done:!!(pr&&pr.complete)})}else if(i.invitee===P.id){const o=db.profiles[i.owner];rows.push({code:i.code,name:(o&&o.name)||i.label||'—',kind:i.kind||'partner',sent:true,started:true,done:!!(o&&o.complete),recv:true})}});return rows.sort((x,y)=>(y.done-x.done))}
+function renderConn(){const P=S.me;const rows=connRows(P);const cr=(db.wallet.credits||{})[P.id]||0;S.cn=S.cn||{sel:null,stage:null};const C=S.cn;
+  if(C.sel&&!rows.some(r=>r.code===C.sel&&r.done))C.sel=null;
+  if(C.stage==='pay'&&C.sel){const r=rows.find(x=>x.code===C.sel),nm=esc(r.name),open=isOpen(P,r.code);
+    return `<div class="card cnpay"><small>${t('cnAbout')}</small><h3>${nm} <span class="iqpill">${t('kind_'+r.kind)}</span></h3><p class="sm">${t('cnCost',{n:nm,p:money(PRICES.one)})}</p>${open?`<button class="btn" data-a="match" data-code="${r.code}">${t('cnView')}</button>`:cr>0?`<button class="btn" data-a="cnuse" data-code="${r.code}">${t('cnUse',{n:cr})}</button>`:''}</div>
+    ${open?'':`<div class="card"><h3>${t('cnPkgT')}</h3><p class="sm">${t('cnPkgS',{n:nm})}</p>${packPicker(r.code)}</div>`}<div class="subbar"><button class="btn ghost" data-a="cnback">${t('back')}</button></div>`}
+  const chip=(ok,yes,no)=>`<span class="tchip ${ok?'ok':'no'}">${ok?'✓ '+yes:no}</span>`;
+  const table=rows.length?`<div class="ptab"><div class="pth"><span></span><span>${t('cnColWho')}</span><span>${t('cnColSent')}</span><span>${t('cnColDone')}</span></div>${rows.map(r=>{const open=isOpen(P,r.code),on=C.sel===r.code;return `<div class="ptr ${on?'on':''} ${r.done?'':'dim'}"><button class="pcb ${on?'on':''}" data-a="cnsel" data-code="${r.code}" ${r.done&&!open?'':'disabled'} role="checkbox" aria-checked="${on}" aria-label="${esc(r.name)}"><i>✓</i></button><span class="pwho"><b>${esc(r.name)}</b><small>${t('kind_'+r.kind)}${open?' · '+t('status_open'):''}</small></span><span>${r.sent?chip(1,t('cnSent'),''):`<button class="tlink" data-a="share" data-code="${r.code}">${t('cnSendNow')}</button>`}</span><span>${chip(r.done,t('cnYes'),t('cnNo'))}</span></div>`}).join('')}</div>`:`<div class="cnempty">${BOT}<p class="sm">${t('cnEmpty')}</p></div>`;
+  const sel=rows.find(r=>r.code===C.sel);
+  return `<div class="card"><div class="crrow"><div><h3 style="margin:0">${t('cnTableT')}</h3><p class="sm" style="margin:4px 0 0">${t('cnTableS')}</p></div>${cr>0?`<span class="iqpill">${t('cnCredits')}: ${cr}</span>`:''}</div>${table}</div>
+  <div class="cnact"><button class="btn" data-a="cngo" ${sel?'':'disabled'}>${t('cnAnalyzeBtn')}</button><button class="btn ghost" data-a="tab" data-v="matches">${t('cnInvite')}</button></div>${sel?'':`<p class="sm cnhint">${t('cnHint')}</p>`}`}
 function renderMatchesTab(){const P=S.me;const base=BASE_PREVIEW;const invs=invitesOf(P);const left=99;const matches=matchesOf(P);
   return `${whyCard()}<div class="card"><h3>${t('myMatches')}</h3>${matches.length?matches.map(m=>{const open=isOpen(P,m.code);return `<div class="pack"><div><b>${esc(m.partner?.name||m.label||'—')}</b> <span class="iqpill">${t('kind_'+((db.invites[m.code]||{}).kind||'partner'))}</span><br><small>${m.partner&&m.partner.complete?(open?t('status_open'):t('status_in')):t('status_wait')}</small></div><button class="btn sm2" data-a="match" data-code="${m.code}" ${m.partner&&m.partner.complete?'':'disabled'}>${open?t('viewMatch'):t('unlock')}</button></div>`}).join(''):`<p class="sm">${t('noMatches')}</p>`}</div>
   <div class="card"><h3>${t('inviteTitle')}</h3><p class="sm">${t('inviteSub')}</p>
@@ -2130,7 +2154,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='subx'){S.sub=null;render();window.scrollTo(0,0);return}
   if(a==='shtab'){S.shTab=d.v;S.shSel=null;S.keepScroll=true;render();return}
   if(a==='shsel'){const sp=socialProfile(S.me.soc);if(sp){const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null).sort((x,y)=>v[y]-v[x]);S.shTab=ks.slice(0,3).includes(d.k)?'str':'gro';S.shSel=d.k}S.keepScroll=true;render();return}
-  if(a==='tab'){S.sub=null;stopMic();S.tab=d.v;S.savedMsg=null;render();return}
+  if(a==='tab'){if(S.cn)S.cn.stage=null;S.sub=null;stopMic();S.tab=d.v;S.savedMsg=null;render();return}
   if(a==='backm'){S.screen='done';S.tab='matches';render();return}
   if(a==='soc'){S.me.soc[d.id]=Number(d.v);persist();S.keepScroll=true;render();return}
   if(a==='mood'){S.ci=S.ci||{};S.ci.mood=d.v;S.ci.note=document.getElementById('cnote').value;S.keepScroll=true;render();return}
@@ -2190,7 +2214,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='sortundo'){const P=S.me,st=STEPS[P.step];let h=(P.sortHist||[]);while(h.length){const x=h.pop();if(x.k===st.k&&P[x.to].includes(x.id)){P[x.to].splice(P[x.to].indexOf(x.id),1);delete P.points[x.id];break}}S.coach=null;persist();S.keepScroll=true;render();return}
   if(a==='share'){S.share=d.code;S.keepScroll=true;render();return}
   if(a==='shx'){if(e.target.closest('.shsheet')&&!e.target.closest('[data-a=shx]'))return;S.share=null;S.keepScroll=true;render();return}
-  if(a==='sh'){const c=d.code,u=shortUrl(c),m=shareText(c),full=m+' '+u,E=encodeURIComponent;const ty=d.t;
+  if(a==='sh'){const c=d.code;if(db.invites[c]){db.invites[c].sent=true;save()}const u=shortUrl(c),m=shareText(c),full=m+' '+u,E=encodeURIComponent;const ty=d.t;
     if(ty==='cp'||ty==='ig'){try{navigator.clipboard.writeText(full)}catch(err){}S.copied=c;S.keepScroll=true;render();return}
     if(ty==='more'){if(navigator.share){navigator.share({title:'One Match',text:m,url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(full)}catch(err){}S.copied=c;render()}return}
     const L={wa:'https://wa.me/?text='+E(full),sms:'sms:?&body='+E(full),fb:'https://www.facebook.com/sharer/sharer.php?u='+E(u),em:'mailto:?subject='+E('One Match')+'&body='+E(full)};
@@ -2214,6 +2238,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='done'){S.screen='done';render();return}
   if(a==='buy'){if(!canPay(S.me))return;S.rev={pack:d.pack,code:d.code||null};S.back=S.screen;S.screen='review';render();window.scrollTo(0,0);return}
   if(a==='pksel'){S.pk=d.v;S.keepScroll=true;render();return}
+  if(a==='cnsel'){S.cn=S.cn||{};S.cn.sel=S.cn.sel===d.code?null:d.code;S.keepScroll=true;render();return}
+  if(a==='cngo'){if(S.cn&&S.cn.sel){S.cn.stage='pay';render();window.scrollTo(0,0)}return}
+  if(a==='cnback'){S.cn.stage=null;render();return}
+  if(a==='cnuse'){const w=db.wallet;w.credits=w.credits||{};if((w.credits[S.me.id]||0)>0){w.credits[S.me.id]--;unlockFor(d.code);save();S.cn.stage=null;S.matchCode=d.code;S.screen='match';render();window.scrollTo(0,0)}return}
   if(a==='packs'){S.back='done';S.screen='packs';S.pk=S.pk||'one';render();window.scrollTo(0,0);return}
   if(a==='packsback'){S.screen='done';S.tab='conn';render();return}
   if(a==='revcancel'){S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
