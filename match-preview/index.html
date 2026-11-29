@@ -1724,6 +1724,7 @@ const pctStr=r=>{const p=r/10;const n=p>=10?Math.round(p):p>=1?p.toFixed(1):p>=0
 const oneN=r=>Math.round(1000/r).toLocaleString(S.lang==='es'?'es-CO':'en-US');
 const pctOnly=r=>r>=1000?'100%':(r<0.1?'<0.1%':pctStr(r));
 const fmtRem=r=>r>=500?pctOnly(r):pctOnly(r)+' · '+t('oneIn',{n:oneN(r)});
+const fillName=()=>{if(S.screen==='setup'&&S.setup&&!S.setup.name&&SES&&SES.user&&SES.user.name)S.setup.name=firstName(SES.user.name)};
 const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
 function renderHome(){const inv=S.invite&&db.invites[S.invite];const owner=inv&&db.profiles[inv.owner];
   return head()+`<div class="hero"><h1><span>${esc(t('khT'))}</span></h1>
@@ -2421,7 +2422,7 @@ if(EMBED){document.documentElement.classList.add('embed');
    fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
     if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=S.me.lang||S.lang}
     if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.tab==='me'?'today':S.tab;S.screen=needTrial(S.me)?'trial':'done'}}
-    SES.ready=1;render()}).catch(()=>{SES.ready=1;render()})}});
+    SES.ready=1;fillName();render()}).catch(()=>{SES.ready=1;fillName();render()})}});
  const postH=()=>{try{const a=document.getElementById('app');window.parent.postMessage({om:true,type:'height',h:Math.ceil(a.offsetTop+a.offsetHeight+8)},'*')}catch(e){}};
  try{new ResizeObserver(postH).observe(document.getElementById('app'))}catch(e){}setInterval(postH,700);
  window.addEventListener('message',ev=>{const m=ev.data;if(m&&m.om===true&&m.type==='vp'){const r=document.documentElement.style;r.setProperty('--vt',m.top+'px');r.setProperty('--vh',m.h+'px')}});
