@@ -582,6 +582,7 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .odds .cb{flex:0 0 132px;width:132px;box-sizing:border-box;overflow:hidden}
 .odds .cb b{font-size:20px;white-space:nowrap}.odds .cb.up b{font-size:23px}
 .odds .cb span{font-size:11.5px}
+.shprev .wmk img{width:auto;height:34px}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1173,7 +1174,7 @@ kindAs_partner:'partner',kindAs_parent:'child',kindAs_child:'parent',kindAs_sibl
 invRel:'Who is this for?',invName:'Their name',invNeed:'Add a name',
 whyTrust:'Grounded in the best, most trusted relationship, psychological and personality assessments, brought together in one place. It is a coaching tool, not a clinical study or medical advice.',
 shareMsg:'I took a relationship assessment I think is worth your time. It looks at what each of us wants, what we bring, and how well our expectations fit. We each answer separately, then compare. About 10 minutes: {u}',
-shareMsg2:'{n} invited you to One Match. In about 7 minutes, see your emotional IQ, grounded in trusted psychological and personality research, and how it interacts with {n}\'s. Find out if you are a true match, or what to work on together.',
+shareMsg2:'{n} invited you to One Match. In about 7 minutes, see your emotional IQ, grounded in trusted psychological and personality research, and how it interacts with {n}\'s. Find out if you are a true personality match, or what to work on together.',shareMsg3:'{n} invited you to One Match. In about 7 minutes, see your emotional IQ, grounded in trusted psychological and personality research, and how it interacts with {n}\'s. Find out if you are a true personality match with your {r}, or what to work on together.',
 tzT:'Your results are ready',tzS:'We scored your answers and added what we learned about how you show up with people. Create a free profile to see your results.'});
 Object.assign(T.es,{rvT:'Revisa tu pedido',rvTotal:'Total hoy',rvPerMonth:'/ mes',rvGetSub:'Tu coach recuerda tus registros y te aconseja según tu propia historia.',rvGetUnlock:'Desbloquea esta comparación y el informe para los dos.',rvGetPack:'{n} crédito(s) de comparación. Paga uno y los dos lo ven.',rvTermsOne:'Pago único. Los créditos no vencen. Si no se puede generar una comparación, la reembolsamos.',rvTermsSub:'Se te cobra {p} hoy y cada 30 días hasta que canceles. Cancela cuando quieras en Ajustes; conservas el acceso hasta que termine el mes pagado.',rvPay:'Pagar {p}',
 memPrice:'$2.99 al mes',inviteSub:'Enviar es gratis e ilimitado. Comparar resultados cuesta $2.99 por uno, o menos en un paquete. Paga uno de los dos y ambos lo ven.',
@@ -1182,7 +1183,7 @@ kindAs_partner:'pareja',kindAs_parent:'hijo/a',kindAs_child:'madre/padre',kindAs
 invRel:'¿Para quién es?',invName:'Su nombre',invNeed:'Escribe un nombre',
 whyTrust:'Basado en las evaluaciones psicológicas, de relaciones y de personalidad más reconocidas y confiables, reunidas en un solo lugar. Es una herramienta de coaching, no un estudio clínico ni consejo médico.',
 shareMsg:'Hice una evaluación de relaciones que creo que vale tu tiempo. Mira qué quiere cada uno, qué aporta y qué tan bien encajan nuestras expectativas. Cada uno responde por separado y luego comparamos. Unos 10 minutos: {u}',
-shareMsg2:'{n} te invitó a One Match. En unos 7 minutos, descubre tu IQ emocional, basado en investigación psicológica y de personalidad confiable, y cómo interactúa con el de {n}. Averigua si son una pareja ideal, o qué pueden trabajar juntos.',
+shareMsg2:'{n} te invitó a One Match. En unos 7 minutos, descubre tu IQ emocional, basado en investigación psicológica y de personalidad confiable, y cómo interactúa con el de {n}. Averigua si son una verdadera compatibilidad de personalidad, o qué pueden trabajar juntos.',shareMsg3:'{n} te invitó a One Match. En unos 7 minutos, descubre tu IQ emocional, basado en investigación psicológica y de personalidad confiable, y cómo interactúa con el de {n}. Averigua si tienes una verdadera compatibilidad de personalidad con tu {r}, o qué pueden trabajar juntos.',
 tzT:'Tus resultados están listos',tzS:'Calificamos tus respuestas y sumamos lo que aprendimos de cómo eres con la gente. Crea un perfil gratis para ver tus resultados.'});
 
 Object.assign(T.en,{lvNone:'Not selected',slideHint:'Slide to rate each one that applies. Leave the rest alone.',next:'Next',savedDev:'Progress saved on this device'});
@@ -1783,7 +1784,8 @@ function renderSettings(){const P=S.me;const dark=document.documentElement.getAt
 
 const BASE_PREVIEW='https://www.oneworldlabs.ai/match-preview/';
 const shortUrl=code=>{const v=db.invites[code]||{},o=db.profiles[v.owner]||S.me||{};const x=encodeURIComponent((o.name||'').slice(0,30))+'~'+(v.kind||'partner');return (PREVIEW?BASE_PREVIEW:'https://go.oneworldlabs.ai/m/')+(PREVIEW?'#i-'+code+'~'+x:code+'?r='+x)};
-const shareText=code=>t('shareMsg2',{n:(S.me&&S.me.name)||'A friend'});
+const INVK={parent:'child',child:'parent'};
+const shareText=code=>{const k=(db.invites[code]||{}).kind||'partner',n=(S.me&&S.me.name)||'A friend';if(k==='other')return t('shareMsg2',{n});return t('shareMsg3',{n,r:(S.lang==='es'&&k==='friend')?'amigo/a':t('kind_'+(INVK[k]||k)).toLowerCase()})};
 function shareSheet(){const c=S.share;if(!c)return '';const u=shortUrl(c),m=shareText(c)+' '+u;
   const T=[['wa','WhatsApp','#25D366','W'],['sms',t('shMsgs'),'#34C759','✉'],['ig','Instagram','#E1306C','◎'],['fb','Facebook','#1877F2','f'],['em','Email','#6B7280','@'],['cp',S.copied===c?t('copied'):t('copy'),'#5B21B6','⧉'],['more',t('shMore'),'#2C2622','···']];
   return `<div class="drawerbg center" data-a="shx"><div class="gpop shsheet"><div class="gt">${t('shareBtn')}</div><div class="shprev"><div class="shw">${wordmark(34)}</div><div><small>${esc(shareText(c))}</small><em>${esc(u.replace(/^https?:\/\//,''))}</em></div></div><div class="shgrid">${T.map(x=>`<button data-a="sh" data-t="${x[0]}" data-code="${c}"><i style="background:${x[2]}">${x[3]}</i><span>${x[1]}</span></button>`).join('')}</div></div></div>`}
