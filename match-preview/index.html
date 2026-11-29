@@ -629,6 +629,11 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .coachrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.mtog{width:100%;margin:4px 0 10px}.mdet[hidden]{display:none}
 
 .evm{display:flex;align-items:center;gap:8px}.pend{font-size:11px;color:var(--mut)}.evsay{margin:4px 0 0;font-size:13px}.evsay .ok{color:var(--ok);font-weight:600}.evsay .bad{color:#D93A3A;font-weight:700}.evsay .mid{color:var(--mut)}
+
+.offer h3{margin:0 0 4px}.offr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.offon{color:var(--ok);font-weight:700;font-size:13px}
+.cpl{margin:6px 0 0;padding-left:18px}.cpl li{margin:4px 0;font-size:14px}.cpcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cpc h3{margin:0 0 4px;font-size:15px}.cpc.on{border-left:2px solid var(--teal);padding-left:12px}
+.pickrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:10px;margin:8px 0 0;color:inherit;cursor:pointer}.pickrow.on{border-color:#7C3AED;background:rgba(124,58,237,.1)}.pickrow .pwn{flex:1}.rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none}.pickrow.on .rad{border-color:#7C3AED;background:radial-gradient(#7C3AED 45%,transparent 50%)}
+.pickrow .rad{display:block!important;width:20px!important;height:20px!important;min-width:20px;flex:none;position:static;transform:none}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1550,6 +1555,23 @@ Object.assign(T.es,{phAdd:'Agrega tu foto',phChange:'Tu foto',phAddBtn:'Agregar 
 
 Object.assign(T.en,{scRarely:'Rarely',scSome:'Sometimes',scOften:'Often',youSaid:'You said:',rs_ok2:'a strength',rs_bad2:'works against you',rs_mid2:'neutral'});
 Object.assign(T.es,{scRarely:'Casi nunca',scSome:'A veces',scOften:'A menudo',youSaid:'Dijiste:',rs_ok2:'una fortaleza',rs_bad2:'va en tu contra',rs_mid2:'neutral'});
+
+Object.assign(T.en,{memT:'Personal coach',memPrice:'2.99 a month',getStarted:'Get started',offManage:'Manage',offActive:'Active',memShort:'A coach that knows your history and walks you through a full 15-day plan.',pairT:'Coach together',pairShort:'You and one partner grow side by side, with check-ins that keep you both on track.',
+memWhat:'Your own coach for the long run. It remembers your ups and downs and builds your growth plan around you.',pairWhat:'Two people, one practice. You and a partner who finished the test grow together, and each of you sees how the other is doing.',
+memHow:['Walks you through a full 15-exercise plan built from your own weak spots.','Gives you a new exercise every day.','Remembers your check-ins and advises from your own history.','Earns you a free retake each time you finish a plan, so you can see your progress.'],
+pairHow:['Everything in Personal coach, for both of you.','Each of you sees what the other has done, like "Sam did the exercise today, you have not yet".','Nudges you both to check in so neither carries it alone.','Shows you both how you are doing as a pair.'],
+cpFree:'Free',cpFreeL:['3-day starter plan','Today\'s exercise for 3 days','Daily check-in'],memGets:['Full 15-exercise plan','A new exercise every day','Coach remembers your history','Free retake when you finish'],pairGets:['Everything in Personal coach','For you and a partner','Shared progress and nudges','Check-ins you both see'],cpHow:'What you get',cpContinue:'Continue to payment',
+pairWho:'Choose your partner',pairPick:'Only people who finished the test can be chosen.',pairNone:'This option is not available until you have a partner who has completed the assessment.',pairInvite:'Invite someone',pairNeed:'Choose a partner to continue.',rvGetPair:'Coaching for you and your partner. Renews monthly until you cancel.',
+freeStarter:'Free starter',plFreeT:'Your starter plan',plFreeSub:'Try 3 days of exercises, free.',plFreeDone:'You finished your 3 free days. Get the personal coach to continue the full plan.',plUnlockBtn:'Unlock the full plan',exLocked:'Today\'s exercise is locked',exLockedS:'Your 3 free days are done. The personal coach gives you a new exercise every day.'});
+Object.assign(T.es,{memT:'Coach personal',memPrice:'2.99 al mes',getStarted:'Empezar',offManage:'Administrar',offActive:'Activo',memShort:'Un coach que conoce tu historial y te guía en un plan completo de 15 días.',pairT:'Coaching en pareja',pairShort:'Tú y una persona crecen juntos, con revisiones que los mantienen en el camino.',
+memWhat:'Tu propio coach a largo plazo. Recuerda tus altibajos y arma tu plan de crecimiento a tu medida.',pairWhat:'Dos personas, una práctica. Tú y alguien que terminó la prueba crecen juntos y cada uno ve cómo va el otro.',
+memHow:['Te guía en un plan completo de 15 ejercicios según tus puntos débiles.','Te da un ejercicio nuevo cada día.','Recuerda tus revisiones y te aconseja según tu historial.','Te gana una repetición gratis cada vez que terminas un plan, para ver tu avance.'],
+pairHow:['Todo lo del coach personal, para los dos.','Cada uno ve lo que hizo el otro, como "Sam hizo el ejercicio hoy, tú aún no".','Los invita a revisar el avance para que ninguno cargue solo.','Muestra cómo van como pareja.'],
+cpFree:'Gratis',cpFreeL:['Plan de inicio de 3 días','El ejercicio de hoy por 3 días','Revisión diaria'],memGets:['Plan completo de 15 ejercicios','Un ejercicio nuevo cada día','El coach recuerda tu historial','Repetición gratis al terminar'],pairGets:['Todo lo del coach personal','Para ti y una pareja','Progreso compartido y avisos','Revisiones que ven los dos'],cpHow:'Qué obtienes',cpContinue:'Continuar al pago',
+pairWho:'Elige a tu pareja',pairPick:'Solo puedes elegir a personas que terminaron la prueba.',pairNone:'Esta opción no está disponible hasta que tengas una pareja que haya completado la evaluación.',pairInvite:'Invitar a alguien',pairNeed:'Elige una pareja para continuar.',rvGetPair:'Coaching para ti y tu pareja. Se renueva cada mes hasta que canceles.',
+freeStarter:'Inicio gratis',plFreeT:'Tu plan de inicio',plFreeSub:'Prueba 3 días de ejercicios, gratis.',plFreeDone:'Terminaste tus 3 días gratis. Obtén el coach personal para seguir con el plan completo.',plUnlockBtn:'Desbloquear el plan completo',exLocked:'El ejercicio de hoy está bloqueado',exLockedS:'Se acabaron tus 3 días gratis. El coach personal te da un ejercicio nuevo cada día.'});
+
+Object.assign(T.en,{plProgN:'{n} of {m} done'});Object.assign(T.es,{plProgN:'{n} de {m} hechos'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1919,7 +1941,7 @@ const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
 const canPay=P=>!!(P&&P.acct&&(P.acct.cc==='US'||P.acct.cc==='CO'));
 const provOf=()=>S.prov||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'wompi':'stripe');
-const COPP={one:11900,three:31900,five:51900,ten:79900,sub:23900};
+const COPP={one:11900,three:31900,five:51900,ten:79900,sub:11900,pair:23900};
 const copFmt=n=>'$'+n.toLocaleString(S.lang==='es'?'es-CO':'en-US')+' COP';
 const FX={t:null,l:0};
 function fxLoad(){if(FX.t||FX.l)return;try{const c=JSON.parse(localStorage.getItem('om_fx')||'null');if(c&&Date.now()-c.at<6e5){FX.t=c.r;return}}catch(e){}FX.l=1;fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.COP){FX.t=j.rates;try{localStorage.setItem('om_fx',JSON.stringify({at:Date.now(),r:j.rates}))}catch(e){}if(S.ccy&&S.ccy!=='USD'||(S.me&&S.me.acct&&S.me.acct.cc==='CO'))render()}}).catch(()=>{FX.l=0})}
@@ -1927,25 +1949,37 @@ const CCYS=[['USD','us','US dollar'],['COP','co','Peso colombiano'],['EUR','eu',
 const ccyOf=()=>S.ccy||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'COP':'USD');
 function money(usd,c){c=c||ccyOf();if(c==='USD'||!FX.t||!FX.t[c])return '$'+usd.toFixed(2);let n=usd*FX.t[c];if(c==='COP')n=Math.round(n/100)*100;return new Intl.NumberFormat(S.lang==='es'?'es-CO':'en-US',{style:'currency',currency:c,maximumFractionDigits:c==='COP'?0:2}).format(n)}
 const PAY_ON=false; // flip to true when go.oneworldlabs.ai/pay is live; preview always shows the buttons
-const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&canPay(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'?t('subBtn'):pack==='retake'?t('rtBuy',{p:money(PRICES.retake)}):t('buyBtn')}</button>`:'';
+const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&canPay(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'||pack==='pair'?t('subBtn'):pack==='retake'?t('rtBuy',{p:money(PRICES.retake)}):t('buyBtn')}</button>`:'';
 const payInfo=(sub)=>canPay(S.me)?`<p class="sm paynote">${sub?t(provOf()==='wompi'?'payNoteSubW':'payNoteSub')+' ':''}${t(provOf()==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p>`:`<p class="sm paynote">${t('payRegion')}</p>`;
 const dFmt=ts=>new Date(ts).toLocaleDateString(S.lang==='es'?'es-CO':'en-US',{day:'numeric',month:'short',year:'numeric'});
-function memCard(P){const m=P.mem;let body;
-  if(m&&m.start){const end=m.start+30*864e5;body=`<p class="sm"><b>${m.cancelled?t('memEnds',{d:dFmt(end)}):t('memActive',{d:dFmt(end)})}</b></p>${m.cancelled?'':`<button class="btn ghost sm2" data-a="memcancel">${t('memCancel')}</button>`}`}
-  else body=`${buyBtn('sub')}${payInfo(true)}`;
-  return `<div class="card memcard"><div class="iqpill">${t('memPrice')}</div><h3>${t('memT')}</h3><p class="sm">${t('memSub')}</p>${body}</div>`}
+const subOn=m=>!!(m&&m.start&&(!m.cancelled||Date.now()<m.start+30*864e5));
+const coachOn=P=>subOn(P.mem)||subOn(P.pair);
+const FREE_DAYS=3;
+function offerCard(k,P){const m=k==='pair'?P.pair:P.mem,on=subOn(m);return `<div class="card offer"><h3>${t(k==='pair'?'pairT':'memT')}</h3><p class="sm">${t(k==='pair'?'pairShort':'memShort')}</p><div class="offr">${on?`<span class="offon">✓ ${t('offActive')}</span>`:'<span></span>'}<button class="btn sm2" data-a="sub" data-v="${k==='pair'?'cpair':'csub'}">${t(on?'offManage':'getStarted')}</button></div></div>`}
+function manageBlock(m,cancelA){const end=m.start+30*864e5;return `<div class="card"><p class="sm"><b>${m.cancelled?t('memEnds',{d:dFmt(end)}):t('memActive',{d:dFmt(end)})}</b></p>${m.cancelled?'':`<button class="btn ghost sm2" data-a="${cancelA}">${t('memCancel')}</button>`}</div>`}
+function renderCoachInfo(k){const P=S.me,pair=k==='cpair',m=pair?P.pair:P.mem,on=subOn(m);const L=(a)=>a.map(x=>`<li>${x}</li>`).join('');const pre=pair?'pair':'mem';
+  const price=pair?5.99:2.99,pesos=pair?23900:11900;const pr=provOf()==='wompi'?copFmt(pesos):'$'+price.toFixed(2);
+  let pick='';
+  if(pair&&!on){const rows=connRows(P).filter(r=>r.done&&!r.recv||r.done&&r.recv);
+    if(!rows.length)pick=`<div class="card"><h3>${t('pairWho')}</h3><p class="sm">${t('pairNone')}</p><button class="btn ghost sm2" data-a="tab" data-v="conn">${t('pairInvite')}</button></div>`;
+    else{if(!rows.find(r=>r.code===S.cpSel))S.cpSel=null;pick=`<div class="card"><h3>${t('pairWho')}</h3><p class="sm">${t('pairPick')}</p>${rows.map(r=>`<button class="pickrow ${S.cpSel===r.code?'on':''}" data-a="cppick" data-code="${r.code}" role="radio" aria-checked="${S.cpSel===r.code}">${avatar({photo:r.photo,name:r.name},'sm')}<span class="pwn"><b>${esc(r.name)}</b><small>${t('kind_'+r.kind)}</small></span><i class="rad"></i></button>`).join('')}</div>`}}
+  const act=on?manageBlock(m,pair?'paircancel':'memcancel'):`<div class="card"><div class="rvline"><span>${t(pair?'pairT':'memT')}</span><b>${pr} <small>${t(provOf()==='wompi'?'rvPer30':'rvPerMonth')}</small></b></div>${canPay(P)?`<button class="btn" style="width:100%;margin-top:10px" data-a="buy" data-pack="${pair?'pair':'sub'}" data-code="${pair?(S.cpSel||''):''}" ${pair&&!S.cpSel?'disabled':''}>${t('cpContinue')}</button>`:''}${pair&&!S.cpSel&&canPay(P)?`<p class="sm">${t('pairNeed')}</p>`:''}${payInfo(true)}</div>`;
+  return head()+`<h2>${t(pair?'pairT':'memT')}</h2><p class="lead sm">${t(pair?'pairWhat':'memWhat')}</p>
+  <div class="card"><h3>${t('cpHow')}</h3><ul class="cpl">${L(T[S.lang][pre+'How'])}</ul></div>
+  <div class="card cpcmp"><div class="cpc"><h3>${t('cpFree')}</h3><ul class="cpl">${L(T[S.lang].cpFreeL)}</ul></div><div class="cpc on"><h3>${t(pair?'pairT':'memT')}</h3><ul class="cpl">${L(T[S.lang][pre+'Gets'])}</ul></div></div>
+  ${pick}${act}<div class="bar"><div><button class="btn ghost" data-a="subx">${t('back')}</button></div></div>`}
 function fulfil(id){const o=(db.wallet.pending||{})[id];if(!o||o.done)return null;o.done=true;const w=db.wallet;w.credits=w.credits||{};const P=db.profiles[o.uid]||S.me;
-  if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
+  if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false}}else if(o.pack==='pair'){P.pair={start:Date.now(),code:o.code,cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
   save();persist();return o}
-function reviewItem(r){const sub=r.pack==='sub';if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?5.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
+function reviewItem(r){const sub=r.pack==='sub'||r.pack==='pair';if(r.pack==='pair')return {sub,price:5.99,name:t('pairT'),get:t('rvGetPair')};if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?2.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
 function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pv=provOf(),W=pv==='wompi'&&COPP[r.pack],pr=W?copFmt(COPP[r.pack]):money(it.price,'USD'),usd='$'+it.price.toFixed(2);const provSel=`<div class="card prov"><p class="sm" style="margin:0 0 8px"><b>${t('provT')}</b></p><div class="provrow"><button class="pv ${pv==='stripe'?'on':''}" data-a="prov" data-v="stripe"><b>${t('provS')}</b><small>${t('provSd')}</small></button><button class="pv ${pv==='wompi'?'on':''}" data-a="prov" data-v="wompi"><b>${t('provW')}</b><small>${t('provWd')}</small></button></div></div>`;
   return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${pr}${it.sub?' <small>'+t(W?'rvPer30':'rvPerMonth')+'</small>':''}</b></div><p class="sm" style="margin:8px 0 0">${it.get}</p>${W||pv==='wompi'&&r.pack==='retake'?'':''}</div>${provSel}
   <div class="card"><p class="sm" style="margin:0">${it.sub?t(W?'rvTermsSubW':'rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t(pv==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
   <div class="bar"><div><button class="btn ghost" data-a="revcancel">${t('payCancel')}</button><button class="btn" data-a="revpay">${t('rvPay',{p:pr})}</button></div></div>`+foot()}
 function renderPay(){return head()+`<div class="card" style="text-align:center"><div class="spin"></div><h2>${t('payWaitT')}</h2><p>${t('payWaitS')}</p></div>`+(PREVIEW?`<p class="sm" style="text-align:center"><a href="#" data-a="paidtest" style="color:var(--mut)">${t('payTest')}</a></p>`:'')+`<div class="bar"><div><button class="btn ghost" data-a="paycancel">${t('payCancel')}</button></div></div>`+foot()}
-function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};const sub=o.pack==='sub',n=PACKS[o.pack]||0,now=o.t||Date.now(),w=o.prov==='wompi';
+function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};const sub=o.pack==='sub'||o.pack==='pair',n=PACKS[o.pack]||0,now=o.t||Date.now(),w=o.prov==='wompi';
   const row=(a,b)=>`<div class="rcrow"><span>${a}</span><b>${b}</b></div>`;
-  const item=sub?t('memT'):o.pack==='retake'?t('rtItem'):(n===1?t('buy1'):t('buy'+n));
+  const item=o.pack==='pair'?t('pairT'):sub?t('memT'):o.pack==='retake'?t('rtItem'):(n===1?t('buy1'):t('buy'+n));
   const rows=row(t('rcItem'),esc(item))+row(t('rcPaid'),esc(o.amt||''))+row(t('rcDate'),dFmt(now))+(sub?row(t('rcStarts'),dFmt(now))+row(w?t('rcEnds'):t('rcNext'),dFmt(now+30*864e5)):(o.code?'':row(t('rcAdded'),t('rcCr',{n}))));
   const note=sub?(w?t('rcSubW'):t('rcSub')):t('rcPack');
   return head()+`<div class="card rc"><div class="rcok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${t('paidT')}</h2><p class="sm">${t('rcThanks')}</p><div class="rcbox">${rows}</div><p class="sm rcnote">${note}</p><p class="sm rcnote">${t('rcMail',{p:w?'Wompi':'Stripe'})}</p></div>
@@ -1964,7 +1998,7 @@ function renderSettings(){const P=S.me;const dark=document.documentElement.getAt
   return `<div class="card"><h3>${t('langT')}</h3><div class="mood"><button data-a="lang" data-v="en" class="${S.lang==='en'?'on':''}">English</button><button data-a="lang" data-v="es" class="${S.lang==='es'?'on':''}">Español</button></div></div>
   <div class="card"><h3>${t('themeT')}</h3><div class="mood"><button data-a="setTheme" data-v="light" class="${dark?'':'on'}">${t('lightMode')}</button><button data-a="setTheme" data-v="dark" class="${dark?'on':''}">${t('darkMode')}</button></div></div>
   <div class="card"><h3>${t('alertsT')}</h3><p class="sm">${t('alertN'+(A.n||0))}</p><button class="btn ghost sm2" data-a="bell">${t('change')}</button></div>
-  ${memCard(P)}
+  ${offerCard('mem',P)}
   <div class="card"><h3>${t('privT')}</h3><p class="sm">${t('privSub')}</p>${PREVIEW?`<p class="sm"><a href="#" data-a="resetAll" style="color:var(--mut)">${t('eraseAll')}</a></p>`:''}</div>
   <p class="sm">${t('disc')}</p>`}
 
@@ -2002,13 +2036,14 @@ function renderMatchesTab(){const P=S.me;const base=BASE_PREVIEW;const invs=invi
    ${left>0?`<label>${t('invRel')}</label><div class="kinds">${gsel('invk',t('invRel'),KINDS.map(k=>[k,t('kind_'+k)]),S.invKind||'partner','invk')}</div><div class="addrow"><input id="invn" maxlength="30" placeholder="${t('invName')}"><button class="btn sm2" data-a="mkinv">${t('create')}</button></div>`:''}</div>`}
 function chatHtml(){return S.chat.map(m=>`<div class="msg ${m.r}">${esc(m.c||t('thinking'))}</div>`).join('')}
 function alertsCard(P){const A=P.alerts||(P.alerts={n:1,t1:'08:00',t2:'19:00'});return `<div class="card" id="alertsbox"><h3>${t('alertsT')}</h3><p class="sm">${t('alertsSub')}</p><div class="mood">${[0,1,2].map(n=>`<button data-a="alertn" data-v="${n}" class="${A.n===n?'on':''}">${t('alertN'+n)}</button>`).join('')}</div>${A.n>0?`<div class="alrow"><input type="time" id="alt1" value="${A.t1}" data-a="alerttime" data-k="t1">${A.n>1?`<input type="time" id="alt2" value="${A.t2}" data-a="alerttime" data-k="t2">`:''}</div><p class="sm">${t('alertsNote')}</p>`:''}</div>`}
-function renderToday(){const P=S.me;const ex=todayEx();const pl=planOf(P),nd=Object.keys(pl.done).length,allD=nd>=PLEN,dT=pl.last===dayKey();const st=coachStats(P);const k=dayKey();const ci=S.ci||(S.ci=Object.assign({mood:null,done:null,note:''},P.coach.log[k]||{}));
+function renderToday(){const P=S.me;if(S.sub==='csub'||S.sub==='cpair')return renderCoachInfo(S.sub);const ex=todayEx();const pl=planOf(P),nd=Object.keys(pl.done).length,allD=nd>=PLEN,dT=pl.last===dayKey();const st=coachStats(P);const k=dayKey();const ci=S.ci||(S.ci=Object.assign({mood:null,done:null,note:''},P.coach.log[k]||{}));
   const mood=['good','ok','hard'],done=['yes','part','no'];
-  const planCard=`<div class="card plan"><div class="iqpill">${allD?t('plDone'):t('plDay',{n:nd+(dT?0:1)})}</div><h3>${t('plT')}</h3><p class="sm">${allD?t('plAll'):t('plSub')}</p><div class="plbar"><i style="width:${Math.round(nd/PLEN*100)}%"></i></div><div class="plrow"><b>${t('plProg',{n:nd,m:PLEN})}</b><span>${allD?t('plUnlocked'):t('plToGo',{n:PLEN-nd})}</span></div>${allD&&rtOK(P)?`<button class="btn sm2" data-a="retake" style="margin-top:10px">${t('retakeBtn')}</button>`:''}</div>`;
-  const doBtn=allD?'':dT?`<p class="ciok">✓ ${t('plDoneToday')}</p>`:`<button class="btn" data-a="exdone" style="margin-top:6px">${t('plMark')}</button>`;
+  const cOn=coachOn(P),lim=cOn?PLEN:FREE_DAYS,locked=!cOn&&nd>=FREE_DAYS;
+  const planCard=`<div class="card plan"><div class="iqpill">${cOn?(allD?t('plDone'):t('plDay',{n:nd+(dT?0:1)})):t('freeStarter')}</div><h3>${t(cOn?'plT':'plFreeT')}</h3><p class="sm">${cOn?(allD?t('plAll'):t('plSub')):(locked?t('plFreeDone'):t('plFreeSub'))}</p><div class="plbar"><i style="width:${Math.min(100,Math.round(nd/lim*100))}%"></i></div><div class="plrow"><b>${t('plProgN',{n:Math.min(nd,lim),m:lim})}</b><span>${cOn?(allD?t('plUnlocked'):t('plToGo',{n:PLEN-nd})):(locked?'':t('plToGo',{n:FREE_DAYS-nd}))}</span></div>${locked?`<button class="btn sm2" data-a="sub" data-v="csub" style="margin-top:10px">${t('plUnlockBtn')}</button>`:''}${allD&&rtOK(P)?`<button class="btn sm2" data-a="retake" style="margin-top:10px">${t('retakeBtn')}</button>`:''}</div>`;
+  const doBtn=allD||locked?'':dT?`<p class="ciok">✓ ${t('plDoneToday')}</p>`:`<button class="btn" data-a="exdone" style="margin-top:6px">${t('plMark')}</button>`;
   return `<div class="stat"><div class="card"><small>${t('practice')}</small><div class="big">${st.pts}</div></div><div class="card"><small>${t('streak')}</small><div class="big">${st.streak}</div></div></div>${planCard}
-  <div class="card"><div class="iqpill">${t('minShort',{n:ex[2]})}</div><small>${dT&&!allD?t('plTomorrow'):t('plTodayEx')}</small><h3 style="margin-top:4px">${esc(exName(ex))}</h3><p class="sm plwhy">${t('plWhy',{a:t('ar_'+ex[1])})}</p><ol class="steps">${exSteps(ex).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${doBtn}</div>
-  ${alertsCard(P)}<div class="card"><div class="iqpill">${t('togetherSoon')}</div><h3>${t('togetherT')}</h3><p class="sm">${t('togetherSub')}</p></div>${memCard(P)}<div class="card"><h3>${t('checkT')}</h3><label>${t('howDay')}</label><div class="mood">${mood.map(m=>`<button data-a="mood" data-v="${m}" class="${ci.mood===m?'on':''}">${t('m_'+m)}</button>`).join('')}</div>
+  ${locked?`<div class="card"><small>${t('plTodayEx')}</small><h3 style="margin-top:4px">🔒 ${t('exLocked')}</h3><p class="sm">${t('exLockedS')}</p><button class="btn sm2" data-a="sub" data-v="csub">${t('getStarted')}</button></div>`:`<div class="card"><div class="iqpill">${t('minShort',{n:ex[2]})}</div><small>${dT&&!allD?t('plTomorrow'):t('plTodayEx')}</small><h3 style="margin-top:4px">${esc(exName(ex))}</h3><p class="sm plwhy">${t('plWhy',{a:t('ar_'+ex[1])})}</p><ol class="steps">${exSteps(ex).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${doBtn}</div>`}
+  ${alertsCard(P)}${offerCard('mem',P)}${offerCard('pair',P)}<div class="card"><h3>${t('checkT')}</h3><label>${t('howDay')}</label><div class="mood">${mood.map(m=>`<button data-a="mood" data-v="${m}" class="${ci.mood===m?'on':''}">${t('m_'+m)}</button>`).join('')}</div>
    <label>${t('didIt')}</label><div class="mood">${done.map(m=>`<button data-a="didit" data-v="${m}" class="${ci.done===m?'on':''}">${t('d_'+m)}</button>`).join('')}</div>
    <label>${t('note')}</label><div class="voicebox"><textarea id="cnote" maxlength="240" placeholder="${t(MICOK?'notePh':'notePhType')}">${esc(ci.note||'')}</textarea>${micBtn('cnote')}</div><p class="sm" id="micerr" style="color:var(--warn)">${S.micErr||''}</p>
    <div style="margin-top:10px">${P.coach.log[k]?`<p class="ciok">✓ ${t('ciSaved')}</p>`:''}<button class="btn" data-a="savecheck" ${ci.mood&&ci.done?'':'disabled'}>${P.coach.log[k]?t('updCheck'):t('saveCheck')}</button></div></div>
@@ -2173,7 +2208,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='tipok'){S.me.tips[S.tip]=1;closeGrade(true);return}
   if(a==='tipback'){closeGrade(false);return}
   if(a==='acc'){S.open[d.k]=!S.open[d.k]||!!d.jump;S.keepScroll=true;render();if(d.jump){const el=document.querySelector('.acch[data-k="'+d.k+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}return}
-  if(a==='sub'){S.sub=d.v;if(d.v==='shape'){S.shTab='str';S.shSel=null}render();window.scrollTo(0,0);return}
+  if(a==='sub'){S.sub=d.v;if(d.v==='csub'||d.v==='cpair'){S.tab='today';S.screen='done'}if(d.v==='shape'){S.shTab='str';S.shSel=null}render();window.scrollTo(0,0);return}
   if(a==='xp'){S.xp=!S.xp;S.keepScroll=true;render();return}
   if(a==='ccy'){S.ccy=d.v;S.flagMenu=false;ls.set('om_ccy',d.v);fxLoad();render();return}
   if(a==='subx'){S.sub=null;render();window.scrollTo(0,0);return}
@@ -2272,7 +2307,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='packs'){S.back='done';S.screen='packs';S.pk=S.pk||'one';render();window.scrollTo(0,0);return}
   if(a==='packsback'){S.screen='done';S.tab='conn';render();return}
   if(a==='revcancel'){S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
-  if(a==='exdone'){const P=S.me,pl=planOf(P),ex=todayEx();if(pl.last===dayKey()||pl.done[ex[0]])return;pl.done[ex[0]]=Date.now();pl.last=dayKey();if(Object.keys(pl.done).length>=PLEN&&!pl.earned){pl.earned=true;P.rtCredit=(P.rtCredit||0)+1;toast(t('plEarnedToast'))}persist();S.keepScroll=true;render();return}
+  if(a==='exdone'){const P=S.me,pl=planOf(P),ex=todayEx();if(!coachOn(P)&&Object.keys(pl.done).length>=FREE_DAYS)return;if(pl.last===dayKey()||pl.done[ex[0]])return;pl.done[ex[0]]=Date.now();pl.last=dayKey();if(Object.keys(pl.done).length>=PLEN&&!pl.earned){pl.earned=true;P.rtCredit=(P.rtCredit||0)+1;toast(t('plEarnedToast'))}persist();S.keepScroll=true;render();return}
   if(a==='prov'){S.prov=d.v==='wompi'?'wompi':'stripe';render();return}
   if(a==='revpay'){const P=S.me;if(!canPay(P)||!S.rev||S.payBusy)return;const pk=S.rev.pack,cd=S.rev.code||'',pv=provOf();
     const go=tok=>{S.payBusy=true;render();const ret=location.origin+location.pathname;
@@ -2286,6 +2321,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='paidtest'){if(fulfil(S.order)){S.screen='paid';render()}return}
   if(a==='paycancel'){S.screen=S.back&&S.back!=='pay'?S.back:'done';render();return}
   if(a==='paidgo'){const o=(db.wallet.pending||{})[S.order]||{};S.screen=S.back==='match'?'match':'done';if(S.back==='packs')S.tab='conn';if(o.pack==='retake')S.tab='me';render();return}
+  if(a==='cppick'){S.cpSel=d.code;S.keepScroll=true;render();return}
+  if(a==='paircancel'){const m=S.me.pair;if(m){m.cancelled=true;persist()}S.keepScroll=true;render();return}
   if(a==='memcancel'){const m=S.me.mem;if(m){m.cancelled=true;persist()}S.keepScroll=true;render();return}
   if(a==='terms'){S.termsBack=S.screen;S.screen='terms';render();return}
   if(a==='termsback'){S.screen=S.termsBack||'done';render();return}
