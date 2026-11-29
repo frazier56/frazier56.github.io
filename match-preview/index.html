@@ -583,6 +583,7 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .odds .cb b{font-size:20px;white-space:nowrap}.odds .cb.up b{font-size:23px}
 .odds .cb span{font-size:11.5px}
 .shprev .wmk img{width:auto;height:34px}
+.prov .provrow{display:flex;gap:8px}.prov .pv{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line,#cfd6dc);background:transparent;color:inherit;font:inherit;cursor:pointer}.prov .pv b{font-size:13px;line-height:1.25}.prov .pv small{opacity:.65;font-size:11px}.prov .pv.on{border-color:#14B8A6;background:rgba(20,184,166,.12)}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1381,6 +1382,8 @@ mkx_kids:'Los hijos son una decisión de etapa de vida, y un punto válido para 
 mkx_life:'Estilo de vida cubre hábitos como fumar o drogas. Es un tema real de compatibilidad para muchos.',
 mkx_support:'Apoyo es una pareja que te anima activamente. Importa, y va en los dos sentidos.',
 mkx_peace:'Paz es cuánto drama y conflicto trae alguien. Es una de las palancas más fuertes sobre tu grupo, y conviene contrastarla con tu propia estabilidad.'});
+Object.assign(T.en,{provT:'Pay with',provS:'Card (US dollars)',provSd:'Stripe',provW:'Nequi, PSE or card (pesos)',provWd:'Wompi · Colombia',payNoteW:'Secure checkout opens in your browser, run by Wompi. You come right back.',payNoteSubW:'Paid for 30 days. It does not renew by itself.',rvTermsSubW:'You pay {p} once for 30 days of Coach Memory. It does not renew by itself; buy again when you want more.',rvPer30:'/ 30 days'});
+Object.assign(T.es,{provT:'Pagar con',provS:'Tarjeta (dólares)',provSd:'Stripe',provW:'Nequi, PSE o tarjeta (pesos)',provWd:'Wompi · Colombia',payNoteW:'El pago seguro se abre en tu navegador, a cargo de Wompi. Vuelves enseguida.',payNoteSubW:'Pagado por 30 días. No se renueva solo.',rvTermsSubW:'Pagas {p} una sola vez por 30 días de Memoria del coach. No se renueva solo; vuelve a comprar cuando quieras más.',rvPer30:'/ 30 días'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1740,14 +1743,18 @@ function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub=
   return `${mine}${cmp}${retake}`+(PREVIEW?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
 const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:10,retake:0};
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
+const canPay=P=>!!(P&&P.acct&&(P.acct.cc==='US'||P.acct.cc==='CO'));
+const provOf=()=>S.prov||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'wompi':'stripe');
+const COPP={one:11900,three:31900,five:51900,ten:79900,sub:11900};
+const copFmt=n=>'$'+n.toLocaleString(S.lang==='es'?'es-CO':'en-US')+' COP';
 const FX={t:null,l:0};
 function fxLoad(){if(FX.t||FX.l)return;try{const c=JSON.parse(localStorage.getItem('om_fx')||'null');if(c&&Date.now()-c.at<6e5){FX.t=c.r;return}}catch(e){}FX.l=1;fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.COP){FX.t=j.rates;try{localStorage.setItem('om_fx',JSON.stringify({at:Date.now(),r:j.rates}))}catch(e){}if(S.ccy&&S.ccy!=='USD'||(S.me&&S.me.acct&&S.me.acct.cc==='CO'))render()}}).catch(()=>{FX.l=0})}
 const CCYS=[['USD','us','US dollar'],['COP','co','Peso colombiano'],['EUR','eu','Euro'],['MXN','mx','Peso mexicano'],['GBP','gb','Pound']];
 const ccyOf=()=>S.ccy||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'COP':'USD');
 function money(usd,c){c=c||ccyOf();if(c==='USD'||!FX.t||!FX.t[c])return '$'+usd.toFixed(2);let n=usd*FX.t[c];if(c==='COP')n=Math.round(n/100)*100;return new Intl.NumberFormat(S.lang==='es'?'es-CO':'en-US',{style:'currency',currency:c,maximumFractionDigits:c==='COP'?0:2}).format(n)}
 const PAY_ON=false; // flip to true when go.oneworldlabs.ai/pay is live; preview always shows the buttons
-const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'?t('subBtn'):pack==='retake'?t('rtBuy',{p:money(PRICES.retake)}):t('buyBtn')}</button>`:'';
-const payInfo=(sub)=>isUS(S.me)?`<p class="sm paynote">${sub?t('payNoteSub')+' ':''}${t('payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p>`:`<p class="sm paynote">${t('payRegion')}</p>`;
+const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&canPay(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'?t('subBtn'):pack==='retake'?t('rtBuy',{p:money(PRICES.retake)}):t('buyBtn')}</button>`:'';
+const payInfo=(sub)=>canPay(S.me)?`<p class="sm paynote">${sub?t(provOf()==='wompi'?'payNoteSubW':'payNoteSub')+' ':''}${t(provOf()==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p>`:`<p class="sm paynote">${t('payRegion')}</p>`;
 const dFmt=ts=>new Date(ts).toLocaleDateString(S.lang==='es'?'es-CO':'en-US',{day:'numeric',month:'short',year:'numeric'});
 function memCard(P){const m=P.mem;let body;
   if(m&&m.start){const end=m.start+30*864e5;body=`<p class="sm"><b>${m.cancelled?t('memEnds',{d:dFmt(end)}):t('memActive',{d:dFmt(end)})}</b></p>${m.cancelled?'':`<button class="btn ghost sm2" data-a="memcancel">${t('memCancel')}</button>`}`}
@@ -1757,9 +1764,9 @@ function fulfil(id){const o=(db.wallet.pending||{})[id];if(!o||o.done)return nul
   if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
   save();persist();return o}
 function reviewItem(r){const sub=r.pack==='sub';if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?2.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
-function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pr=money(it.price),usd='$'+it.price.toFixed(2);
-  return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${pr}${it.sub?' <small>'+t('rvPerMonth')+'</small>':''}</b></div><p class="sm" style="margin:8px 0 0">${it.get}</p>${ccyOf()!=='USD'?`<p class="sm" style="margin:8px 0 0">${t('rvCcyNote',{u:usd,c:ccyOf()})}</p>`:''}</div>
-  <div class="card"><p class="sm" style="margin:0">${it.sub?t('rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t('payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
+function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pv=provOf(),W=pv==='wompi'&&COPP[r.pack],pr=W?copFmt(COPP[r.pack]):money(it.price,'USD'),usd='$'+it.price.toFixed(2);const provSel=`<div class="card prov"><p class="sm" style="margin:0 0 8px"><b>${t('provT')}</b></p><div class="provrow"><button class="pv ${pv==='stripe'?'on':''}" data-a="prov" data-v="stripe"><b>${t('provS')}</b><small>${t('provSd')}</small></button><button class="pv ${pv==='wompi'?'on':''}" data-a="prov" data-v="wompi"><b>${t('provW')}</b><small>${t('provWd')}</small></button></div></div>`;
+  return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${pr}${it.sub?' <small>'+t(W?'rvPer30':'rvPerMonth')+'</small>':''}</b></div><p class="sm" style="margin:8px 0 0">${it.get}</p>${W||pv==='wompi'&&r.pack==='retake'?'':''}</div>${provSel}
+  <div class="card"><p class="sm" style="margin:0">${it.sub?t(W?'rvTermsSubW':'rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t(pv==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
   <div class="bar"><div><button class="btn ghost" data-a="revcancel">${t('payCancel')}</button><button class="btn" data-a="revpay">${t('rvPay',{p:pr})}</button></div></div>`+foot()}
 function renderPay(){return head()+`<div class="card" style="text-align:center"><div class="spin"></div><h2>${t('payWaitT')}</h2><p>${t('payWaitS')}</p></div>`+(PREVIEW?`<p class="sm" style="text-align:center"><a href="#" data-a="paidtest" style="color:var(--mut)">${t('payTest')}</a></p>`:'')+`<div class="bar"><div><button class="btn ghost" data-a="paycancel">${t('payCancel')}</button></div></div>`+foot()}
 function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};
@@ -1792,7 +1799,7 @@ function shareSheet(){const c=S.share;if(!c)return '';const u=shortUrl(c),m=shar
 function packPicker(code){const sel=S.pk||'one';const main=['one','five','ten'];
   const tile=k=>`<button class="pkt ${sel===k?'on':''}" data-a="pksel" data-v="${k}" role="radio" aria-checked="${sel===k}"><b>${PACKS[k]}</b><small>${PACKS[k]===1?t('pkOne'):t('pkMany')}</small><em>${money(PRICES[k])}</em><span>${k==='one'?'&nbsp;':t('perMatch',{p:money(PRICES[k]/PACKS[k])})}</span></button>`;
   const more=gsel('pk3',t('pkMore'),[['x',t('pkMore')],['three',t('buy3')+' · '+money(PRICES.three)]],sel==='three'?'three':'x','pk');
-  const go=(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn" style="width:100%" data-a="buy" data-pack="${sel}" data-code="${code||''}">${t('pkGo',{p:money(PRICES[sel])})}</button>`:'';
+  const go=(PREVIEW||PAY_ON)&&canPay(S.me)?`<button class="btn" style="width:100%" data-a="buy" data-pack="${sel}" data-code="${code||''}">${t('pkGo',{p:money(PRICES[sel])})}</button>`:'';
   return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div><div class="pkmore">${sel==='three'?`<div class="pkt3"><b>${t('buy3')}</b> · ${money(PRICES.three)}</div>`:''}${more}</div>${go}${payInfo(false)}`}
 function renderPacks(){return head()+`<div class="card"><h3>${t('pkT')}</h3><p class="sm">${t('pkSub')}</p>${packPicker(null)}</div><div class="bar"><div><button class="btn ghost" data-a="packsback">${t('back')}</button></div></div>`+foot()}
 function renderConn(){const P=S.me;const ms=matchesOf(P);const cr=(db.wallet.credits||{})[P.id]||0;
@@ -2051,14 +2058,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='demo'){demoPartner(d.code);S.keepScroll=true;render();return}
   if(a==='match'){S.matchCode=d.code;S.promoMsg=null;S.screen='match';render();return}
   if(a==='done'){S.screen='done';render();return}
-  if(a==='buy'){if(!isUS(S.me))return;S.rev={pack:d.pack,code:d.code||null};S.back=S.screen;S.screen='review';render();window.scrollTo(0,0);return}
+  if(a==='buy'){if(!canPay(S.me))return;S.rev={pack:d.pack,code:d.code||null};S.back=S.screen;S.screen='review';render();window.scrollTo(0,0);return}
   if(a==='pksel'){S.pk=d.v;S.keepScroll=true;render();return}
   if(a==='packs'){S.back='done';S.screen='packs';S.pk=S.pk||'one';render();window.scrollTo(0,0);return}
   if(a==='packsback'){S.screen='done';S.tab='conn';render();return}
   if(a==='revcancel'){S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
-  if(a==='revpay'){const P=S.me;if(!isUS(P)||!S.rev||S.payBusy)return;const pk=S.rev.pack,cd=S.rev.code||'';
+  if(a==='prov'){S.prov=d.v==='wompi'?'wompi':'stripe';render();return}
+  if(a==='revpay'){const P=S.me;if(!canPay(P)||!S.rev||S.payBusy)return;const pk=S.rev.pack,cd=S.rev.code||'',pv=provOf();
     const go=tok=>{S.payBusy=true;render();const ret=location.origin+location.pathname;
-      fetch(ONEID+'/functions/v1/match-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({pack:pk,code:cd,returnUrl:ret})}).then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&j.url){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now()};save();ls.set('om_pend',id);location.href=j.url;return}S.payBusy=false;render();toast(t('payFail'))}).catch(()=>{S.payBusy=false;render();toast(t('payFail'))})};
+      fetch(ONEID+'/functions/v1/'+(pv==='wompi'?'match-wompi-checkout':'match-checkout'),{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({pack:pk,code:cd,returnUrl:ret})}).then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&j.url){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now()};save();ls.set('om_pend',id);location.href=j.url;return}S.payBusy=false;render();toast(t('payFail'))}).catch(()=>{S.payBusy=false;render();toast(t('payFail'))})};
     const A=db.auth;
     if(A&&A.a&&Date.now()<A.exp){go(A.a);return}
     if(A&&A.r){fetch(ONEID+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify({refresh_token:A.r})}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(x.ok&&x.j.access_token){db.auth={a:x.j.access_token,r:x.j.refresh_token,exp:Date.now()+(x.j.expires_in||3600)*1000-60000};save();go(db.auth.a)}else{reauth()}}).catch(reauth);return}
