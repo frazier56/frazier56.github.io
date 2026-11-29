@@ -640,6 +640,8 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .trlist li:before{content:'';position:absolute;left:4px;top:11px;width:13px;height:7px;border-left:2.5px solid var(--hue);border-bottom:2.5px solid var(--hue);transform:rotate(-45deg)}
 .trprice{margin:12px 0;padding:12px;border-radius:14px;background:var(--glass2);text-align:center}.trprice b{display:block;font-size:20px}.trprice span{font-size:13px;opacity:.85}
 .trlist,.trlist li{white-space:normal!important}.trlist li{display:block;overflow:visible}
+
+.embed .top,.embed .tabs,.embed .ow-reveal,.embed .ow-reveal-space{display:none!important}.embed body{padding-top:0}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -924,7 +926,24 @@ function matchScore(A,B,kind){const partner=!kind||kind==='partner';
 const IQ_MAX=160;
 function iqChoices(P){return Math.round(100*iqRaw(P)/IQ_MAX)}
 // Emotional IQ: answers' realism blended with the Everyday You score once answered (early estimate before)
-function iqExact(P){const c=100*iqRaw(P)/IQ_MAX,sp=socialProfile(P.soc);const ch=sp?(sp.integrity!=null?(sp.goodwill+sp.integrity)/2:sp.goodwill):0;const v=sp?0.4*c+0.35*sp.eqF+0.25*ch:c;return Math.round(Math.min(100,Math.max(0,v))*10)/10}
+// v2 (29 Nov): stricter. Weakest-link penalty, hard caps, quiet consistency check.
+const IQ_CUT=[35,60,80];
+function iqFlags(P){const s=P.soc||{},f=[],h=(k)=>s[k]!=null;
+  const both=(a,b,fn)=>{if(h(a)&&h(b)&&fn(s[a],s[b]))f.push(a+b)};
+  both('s16','s19',(a,b)=>a>=4&&b>=4);both('s12','s6',(a,b)=>a>=4&&b>=4);both('s4','s6',(a,b)=>a>=4&&b>=4);
+  both('s5','s20',(a,b)=>a>=4&&b<=2);both('s17','s20',(a,b)=>a>=4&&b>=4);both('s17','s22',(a,b)=>a>=4&&b>=4);both('s14','s2',(a,b)=>a>=4&&b<=2);both('s16','s18',(a,b)=>a>=4&&b<=2);
+  const vals=Object.keys(s).filter(k=>/^s\d+$/.test(k)&&k!=='s10').map(k=>s[k]);if(vals.length>=12&&vals.every(v=>v>=5))f.push('flat');
+  const must=(P.must||[]),bring=P.bring||{};if(must.filter(id=>bring[id]===1).length>=2)f.push('asksmore');
+  if((P.deal||[]).some(id=>(P.imp||[]).includes(id)))f.push('hypocrite');
+  return f}
+function iqPenalty(P){return Math.min(14,3.5*iqFlags(P).length)}
+function iqMin(sp){if(!sp)return null;const a=[sp.eq,sp.goodwill,sp.steady];if(sp.integrity!=null)a.push(sp.integrity);return Math.min(...a)}
+function iqExact(P){const c=100*iqRaw(P)/IQ_MAX,sp=socialProfile(P.soc);let v;
+  if(!sp)v=c-iqPenalty(P);
+  else{const hasI=sp.integrity!=null,g=sp.goodwill;v=hasI?0.30*c+0.25*sp.eqF+0.15*g+0.20*sp.integrity+0.10*sp.steady:0.40*c+0.30*sp.eqF+0.20*g+0.10*sp.steady;
+    const m=iqMin(sp);if(m<60)v-=0.12*(60-m);v=100*Math.pow(Math.max(0,v)/100,1.06)-iqPenalty(P);
+    if(m<60||iqFlags(P).length)v=Math.min(v,79);if(m<=10)v=Math.min(v,69)}
+  return Math.round(Math.min(100,Math.max(0,v))*10)/10}
 function iq(P){return Math.round(iqExact(P))}
 function iqFinal(P){return !!socialProfile(P.soc)}
 function iqRaw(P){let n=0;try{
@@ -936,7 +955,7 @@ function iqRaw(P){let n=0;try{
   n+=(P.imp||[]).slice(0,8).reduce((s,id)=>{const v=(P.impLv||{})[id]||3,w=(P.impWork||{})[id];return s+4-(v-1)*1.5+(w?3:0)},0);
   {const mk=P.mk||{};if(Object.keys(mk).some(k=>k!=='single'&&mk[k]>=0)){const f=funnel(P.seek,mk).slice(-1)[0],pc=Math.max(.03,f.rem/10);n+=Math.round(20*Math.max(0,Math.min(1,(Math.log10(pc)+1.5)/2.5)))}}
   n+=5*Object.keys(P.dil||{}).length;}catch(e){}return Math.max(0,n)}
-function iqTitle(n){return n>=65?'strategist':n>=40?'grounded':'explorer'}
+function iqTitle(n){return n>=80?'expert':n>=60?'strategist':n>=35?'grounded':'explorer'}
 // Give & take balance for a profile
 function balance(P){const a=asks(P),g=gives(P);const r=g/Math.max(a,1);return {asks:a,gives:g,r,label:r<.7?'asking':r<=1.25?'balanced':'giving'}}
 // Market funnel: returns steps [{label,rate,remaining}], from 1000
@@ -959,7 +978,7 @@ function socialProfile(s){if(!s||!['s1','s2','s4','s5','s6','s7','s8','s9','s11'
     eq:pct(eqA),eqF:100*(eqA-1)/4,goodwill:pct(avg([s.s14,s.s15,s.s1,s.s2])),
     steady,steadyBand:steady>=75?'steady':steady>=50?'mostly':'reactive',
     weak:[['stress',(s.s6>=4?0:5)+Math.min(s.s4==null?s.s12:s.s4,s.s12)],['apology',s.s5],['strangers',(s.s1+s.s2)/2],['fear',s.s8],['listen',s.s7],['tone',5-Math.max(0,outer-inner)],['aware',s.s11],['goodwill',(s.s14+s.s15)/2]].concat(hasI?[['integrity',integrityRaw(s)]]:[]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}}
-if(false)module.exports={iqExact,iqFinal,socialProfile,matchScore,iq,iqTitle,balance,funnel,marketNote,dirScore,TRAITS,NEGS,DILEMMAS,MARKET,FOUNDATION};
+if(false)module.exports={iqFlags,iqExact,iqFinal,socialProfile,matchScore,iq,iqTitle,balance,funnel,marketNote,dirScore,TRAITS,NEGS,DILEMMAS,MARKET,FOUNDATION};
 const T={en:{
 tagline:'Nobody is perfect. Can you decide what matters most to you?',sub:'Everything of value has a cost, and not only in money. Every quality you ask for in a partner leaves fewer people who fit. In eight quick rounds, you choose what matters most, see what each choice costs you, and find where you can bend to open the door to more people. Then see how well you fit with someone.',
 start:'Start',resume:'Resume',minutes:'About 7 minutes · Private · No account to start',invitedBy:'{n} invited you to play',invitedSub:'You each answer privately. Nobody sees anything until you both finish.',
@@ -1587,6 +1606,8 @@ Object.assign(T.en,{trialStartShort:'Start free trial'});Object.assign(T.es,{tri
 Object.assign(T.en,{trBadge:'7-day money-back guarantee',trS:'Unlock your results and your Personal coach. Not for you? Cancel within 7 days and get every cent back.',trFree:'$2.99 today',trThen:'Then $2.99 a month. Cancel anytime.',trFine:'Everything is open the moment you pay. Extra comparisons are sold in packs.',trialStartBtn:'Unlock my results',trialStartShort:'Pay $2.99',tr7:'One free comparison with a partner.',rvTermsSub:'You are charged {p} today and every month until you cancel. Cancel within 7 days for a full refund. Cancel later and your plan ends at the end of the month you paid for.',rcSub:'Your plan renews every month until you cancel. Cancel within 7 days for a full refund.',refundLeft:'Cancel by {d} for a full refund.',memCancelRf:'Cancel and get a refund',cxRefunded:'Cancelled. Your refund is on its way.',cxDone:'Cancelled. Your plan stays open until the end of the month you paid for.',offIncl:'Included',lpT:'Your plan has ended',lpT0:'Your results are locked',lpS:'Renew to unlock everything again.',lp1:'Your score and full report',lp2:'Your dashboard and progress',lp3:'Daily coach, tips and exercises',lpRenew:'Renew'});
 Object.assign(T.es,{trBadge:'Garantía de 7 días',trS:'Desbloquea tus resultados y tu coach personal. ¿No es para ti? Cancela en 7 días y te devolvemos todo.',trFree:'$2.99 hoy',trThen:'Luego $2.99 al mes. Cancela cuando quieras.',trFine:'Todo se abre en cuanto pagas. Las comparaciones extra se venden en paquetes.',trialStartBtn:'Desbloquear mis resultados',trialStartShort:'Pagar $2.99',tr7:'Una comparación gratis con una pareja.',rvTermsSub:'Se te cobra {p} hoy y cada mes hasta que canceles. Cancela en 7 días y te devolvemos todo. Si cancelas después, tu plan termina al final del mes que pagaste.',rcSub:'Tu plan se renueva cada mes hasta que canceles. Cancela en 7 días y te devolvemos todo.',refundLeft:'Cancela antes del {d} y te devolvemos todo.',memCancelRf:'Cancelar y pedir reembolso',cxRefunded:'Cancelado. Tu reembolso va en camino.',cxDone:'Cancelado. Tu plan sigue abierto hasta el final del mes que pagaste.',offIncl:'Incluido',lpT:'Tu plan terminó',lpT0:'Tus resultados están bloqueados',lpS:'Renueva para desbloquear todo otra vez.',lp1:'Tu puntaje y tu informe completo',lp2:'Tu panel y tu progreso',lp3:'Coach diario, consejos y ejercicios',lpRenew:'Renovar'});
 Object.assign(T.en,{tr1:'Your Emotional IQ score and full report.',tr5:'A coach that remembers you. A life coach, not just a score.'});Object.assign(T.es,{tr1:'Tu puntaje de Inteligencia Emocional y tu informe completo.'});
+Object.assign(T.en,{iq_expert:'Expert',t_iq_expert:'Strong in every area, and consistent.',iqScale:'Out of 100. Explorer under 35, Grounded 35 to 59, Strategist 60 to 79, Expert 80 and up. To reach Expert you need to be strong in every area, not just on average, and your answers need to agree with each other. A very low area holds your score down. It is a coaching measure, not a clinical IQ.',rs_next1:'{n} more points to reach Grounded.',rs_next2:'{n} more points to reach Strategist.',rs_next3b:'{n} more points to reach Expert. It takes strength in every area and answers that agree.',rs_next4:'You are Expert. Keep it by staying steady and honest when you are tired or stressed.'});
+Object.assign(T.es,{iq_expert:'Experto',t_iq_expert:'Fuerte en todas las áreas y coherente.',iqScale:'Sobre 100. Explorador menos de 35, Con los pies en la tierra 35 a 59, Estratega 60 a 79, Experto 80 o más. Para llegar a Experto debes ser fuerte en todas las áreas, no solo en promedio, y tus respuestas deben ser coherentes entre sí. Un área muy baja frena tu puntaje. Es una medida de coaching, no un IQ clínico.',rs_next1:'Te faltan {n} puntos para llegar a Con los pies en la tierra.',rs_next2:'Te faltan {n} puntos para llegar a Estratega.',rs_next3b:'Te faltan {n} puntos para llegar a Experto. Exige fuerza en todas las áreas y respuestas coherentes.',rs_next4:'Eres Experto. Mantenlo siendo estable y honesto cuando estés cansado o estresado.'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1610,7 +1631,10 @@ function poolItems(p){
   const f=p==='deal'?ok:p==='tol'?n=>ok(n)&&(n[5]==='beh'||n[5]==='fact'):n=>ok(n)&&n[5]==='beh';
   return NEGS.filter(f).map(r=>({id:r[0],n:S.lang==='es'?r[3]:r[1],d:S.lang==='es'?r[4]:r[2],safety:r[5]==='safety'}))}
 const newProfile=o=>Object.assign({id:uid(),name:'',lang:S.lang,gender:'woman',seek:'man',kids:0,wantsKids:'open',must:[],nice:[],deal:[],tol:[],bring:{},imp:[],points:{},pointsDone:false,dil:{},scen:[],custom:{},mk:{single:0},soc:{},coach:{log:{},points:0},step:0,complete:false,history:[]},o||{});
-const me=()=>S.me;const persist=()=>{db.profiles[S.me.id]=S.me;save()};
+const EMBED=/[?&]embed=1/.test(location.search);let SES=null;
+const embAcct=()=>{if(!(EMBED&&SES&&S.me&&!S.me.acct))return;const u=SES.user||{},ph=u.phone?('+'+String(u.phone).replace(/\D/g,'')):'',nm=(u.name||S.me.name||'').trim().split(/\s+/);S.me.acct={first:nm[0]||'',last:nm.slice(1).join(' '),phone:ph,email:u.email||'',via:ph?'phone':'email',uid:u.id||'',loc:'',cc:/^\+57/.test(ph)?'CO':'US',at:Date.now()}};
+let stT=null;const stUp=()=>{if(!(EMBED&&db.auth&&db.auth.a&&S.me))return;clearTimeout(stT);stT=setTimeout(()=>{const b={me:S.me,wallet:db.wallet,profiles:Object.fromEntries(Object.entries(db.profiles).slice(0,40)),invites:db.invites};fetch(ONEID+'/rest/v1/rpc/match_state_put',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+db.auth.a},body:JSON.stringify({b})}).catch(()=>{})},1200)};
+const me=()=>S.me;const persist=()=>{embAcct();db.profiles[S.me.id]=S.me;save();stUp()};
 const flex=P=>{const g=gives(P),a=asks(P);return Math.round(100*g/Math.max(g+a,1))};
 function snapshot(P){const f=flex(P),p=funnel(P.seek,P.mk||{}).slice(-1)[0].rem;P.history.push({t:Date.now(),flex:f,iq:iq(P),pool:p});if(P.history.length>20)P.history.shift()}
 const isOpen=(P,code)=>{const inv=db.invites[code];if(!inv)return false;const U=db.wallet.unlocked;return !!((U[P.id]||{})[code]||(U[inv.owner]||{})[code]||(inv.invitee&&(U[inv.invitee]||{})[code]))};
@@ -1841,7 +1865,7 @@ const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const acc=(k,title,sum,body)=>`<section class="acc ${S.open[k]?'open':''}"><button class="acch" data-a="acc" data-k="${k}" aria-expanded="${!!S.open[k]}"><span><b>${title}</b>${sum?`<small>${sum}</small>`:''}</span>${chev}</button>${S.open[k]?`<div class="accb">${body}</div>`:''}</section>`;
 const tile=(k,l,v,sub,tone)=>`<button class="tile ${tone||''}" data-a="acc" data-k="${k}" data-jump="1"><small>${l}</small><div class="dnw">${donut(v,84)}</div>${sub?`<small class="ts">${sub}</small>`:''}</button>`;
 const srow=(title,v,label,desc,more,k)=>`<div class="srow"><div class="dnw">${donut(v,76)}</div><div class="stx"><b>${title}</b>${label?`<em>${label}</em>`:''}<p>${desc}</p>${more?`<button class="lnk" data-a="acc" data-k="${k}" aria-expanded="${!!S.open[k]}">${S.open[k]?t('hideB'):t('howBuilt')}</button>`:''}</div></div>${more&&S.open[k]?`<div class="srmore">${more}</div>`:''}`;
-const ladder=(q)=>{const L=[['explorer','0–39'],['grounded','40–64'],['strategist','65–100']],cur=iqTitle(q);return `<div class="ldr">${L.map(x=>`<span class="${x[0]===cur?'on':''}"><b>${t('iq_'+x[0])}</b><small>${x[1]}</small></span>`).join('')}</div>`};
+const ladder=(q)=>{const L=[['explorer','0–34'],['grounded','35–59'],['strategist','60–79'],['expert','80–100']],cur=iqTitle(q);return `<div class="ldr">${L.map(x=>`<span class="${x[0]===cur?'on':''}"><b>${t('iq_'+x[0])}</b><small>${x[1]}</small></span>`).join('')}</div>`};
 const sc=(title,v,def,body)=>`<div class="srow"><div class="dnw">${donut(v,76)}</div><div class="stx"><b>${title}</b><p>${def}</p></div></div>${body||''}`;
 const DIMS=['outer','inner','steady','eq','goodwill','integrity'];
 const BOT=`<img class="botimg" src="${ROBOTIMG}" alt="">`;
@@ -1935,7 +1959,7 @@ function renderOdds(){const P=S.me,back=`<div class="subbar"><button class="btn 
 function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub==='shape'&&socialProfile(P.soc))return renderShape();
   const b=balance(P);const f=funnel(P.seek,P.mk).slice(-1)[0];const cur=flex(P);const sp=socialProfile(P.soc);const q=iq(P);
   const wish=Math.max(0,Math.min(100,Math.round(100*iqRaw(P)/IQ_MAX)));
-  const nxt=q>=65?t('rs_next3'):q>=40?t('rs_next2',{n:65-q}):t('rs_next1',{n:40-q});
+  const nxt=q>=80?t('rs_next4'):q>=60?t('rs_next3b',{n:80-q}):q>=35?t('rs_next2',{n:60-q}):t('rs_next1',{n:35-q});
   const who=P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople');
   const verdict=f.rem>=100?t('rs_vWide'):f.rem>=20?t('rs_vMid'):t('rs_vNarrow');
   const pool=`<p class="sm" style="margin:0 0 4px"><b>${t('rs_poolLine',{p:pctOnly(f.rem)})}</b>${f.rem<900?' '+t('rs_poolWho',{n:oneN(f.rem),w:who}):''}</p><p class="sm" style="margin:0">${verdict}</p>`;
@@ -2374,6 +2398,16 @@ document.addEventListener('dragstart',e=>{const x=e.target.closest&&e.target.clo
 document.addEventListener('dragover',e=>{if(dragId&&e.target.closest&&e.target.closest('[data-drop]'))e.preventDefault()});
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(!z||!dragId)return;e.preventDefault();const id=dragId;dragId=null;sortMove(STEPS[S.me.step].k,id,z.dataset.drop||null);S.keepScroll=true;render()});
 window.addEventListener('hashchange',boot);
+if(EMBED){document.documentElement.classList.add('embed');
+ const toTab=tb=>{if(!tb)return;if(tb==='settings'||tb==='me'||tb==='today'||tb==='matches'||tb==='conn'){if(S.me&&S.me.complete&&(S.screen==='done'||S.screen==='home')){S.tab=tb==='settings'?'settings':tb;S.screen='done';render()}}};
+ window.addEventListener('message',ev=>{const m=ev.data;if(!m||m.om!==true)return;
+  if(m.type==='tab')toTab(m.tab);
+  if(m.type==='session'&&m.access_token){SES=m;db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang&&!S.me)S.lang=m.lang;save();
+   fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
+    if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=S.me.lang||S.lang}
+    if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.tab==='me'?'today':S.tab;S.screen=needTrial(S.me)?'trial':'done'}}
+    SES.ready=1;render()}).catch(()=>{SES.ready=1;render()})}});
+ try{window.parent.postMessage({om:true,type:'ready'},'*')}catch(e){}}
 boot();
 
 let lastY=0;window.addEventListener('scroll',()=>{const y=window.scrollY;if(Math.abs(y-lastY)<8)return;const nb=window.innerHeight+y>=document.documentElement.scrollHeight-6;document.body.classList.toggle('hidebars',y>lastY&&y>80&&!nb);lastY=y;clearTimeout(window.__hb);window.__hb=setTimeout(()=>document.body.classList.remove('hidebars'),1200)},{passive:true});
