@@ -570,6 +570,18 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .odds .concl{margin:20px 0 14px;padding:14px;border-radius:14px;background:rgba(20,184,166,.10);line-height:1.5;font-weight:600}
 .odds .cb b{font-size:22px;white-space:nowrap}
 .shprev{flex-direction:column;align-items:flex-start}.shw{margin-bottom:4px}
+
+.odds .cmp{justify-content:center;align-items:center;gap:6px;margin:8px auto 18px;max-width:340px}
+.odds .cb{flex:1 1 0;min-height:112px;justify-content:center;align-items:center;border-radius:18px;padding:14px 8px;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);box-shadow:0 2px 8px rgba(0,0,0,.06);opacity:.78;transform:scale(.94)}
+.odds .cb.up{opacity:1;transform:scale(1.04) translateY(-3px);background:linear-gradient(160deg,rgba(20,184,166,.28),rgba(255,255,255,.34));border:1px solid rgba(20,184,166,.7);box-shadow:0 10px 24px rgba(20,184,166,.28),0 0 0 1px rgba(20,184,166,.15)}
+.odds .cb b{font-size:24px}.odds .cb.up b{font-size:28px}
+.odds .cmp .ar{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,184,166,.16);color:var(--teal,#14b8a6);font-style:normal;z-index:1}
+[data-theme=dark] .odds .cb{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+[data-theme=dark] .odds .cb.up{background:linear-gradient(160deg,rgba(20,184,166,.3),rgba(255,255,255,.08))}
+.odds .why i b,.odds .why b i{font-weight:700}
+.odds .cb{flex:0 0 132px;width:132px;box-sizing:border-box;overflow:hidden}
+.odds .cb b{font-size:20px;white-space:nowrap}.odds .cb.up b{font-size:23px}
+.odds .cb span{font-size:11.5px}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1312,7 +1324,7 @@ rvCcyNote:'Se te cobra en dólares: {u}. Se muestra en {c} al cambio de hoy.',cc
 
 Object.assign(T.en,{rvTermsRt:'One-time payment. Your earlier results stay in your history.'});Object.assign(T.es,{rvTermsRt:'Pago único. Tus resultados anteriores quedan en tu historial.'});
 
-Object.assign(T.en,{oi:'1 in {n}',pl_now:'Now',pl_pot:'Possible',pl_poolCap:'{w} fit your pool of options',pl_l1:'Widen your pool of options',pl_l2:'Raise what you bring',
+Object.assign(T.en,{oi:'1 in {n}',pl_now:'Now',pl_pot:'Possible',pl_poolCap:'{w} fit your pool',pl_l1:'Widen your pool of options',pl_l2:'Raise what you bring',
 rs_impSub:'Two things move your odds: widening your pool of options, and raising what you bring. Each point below comes from your own answers.',
 pl_req:'You set {k} to "{req}". Only about {s}% of {w} meet that.',
 pl_peaceMis:'Your own answers put you at {n} out of 100 on staying steady when things get tense. Requiring a calm, low-drama partner while you are not consistently steady yourself shrinks your pool without giving anything back.',
@@ -1320,14 +1332,14 @@ pl_supMis:'You require a supportive partner but did not list encouragement as so
 pl_surf:'You filter on {k}, but you chose only {n} foundation qualities (like respect, honesty, consistency) as must-haves. A looks-or-status filter without a character foundation behind it is the weakest predictor of a lasting match, so loosening it costs you very little.',
 pl_loose:'Loosen it to "{lo}" ({s}% of them qualify) and you go from 1 in {a} to 1 in {b}.',
 pl_drop:'Make it a nice-to-have and you go from 1 in {a} to 1 in {b}.',
-pl_overlap:'"{x}" is something you said you struggle with, and also a deal-breaker you set for your partner. Asking for a standard you do not meet yourself costs you credibility, and it removes people from your pool of options.',
+pl_overlap:'{x} is on your own list of downsides, and also a deal-breaker you set for your partner. Asking for a standard you do not meet yourself costs you credibility, and it removes people from your pool of options.',
 pl_asking:'Your answers lean toward asking more than giving. The people you want will notice that, and fewer will say yes.',
 pl_consT:'Realism check',
 pl_poolLift:'Widening your pool of options also lifts your score by about {g} points, because pool size is part of Relationship expectations.',
-pl_safety:'Add "{x}" as a deal-breaker. Protecting your safety is the one standard everyone respects: about +{g}.',
-pl_work:'Mark "{x}" as something you are working on. Owning a flaw you named is worth about +{g}.',
+pl_safety:'Add {x} as a deal-breaker. Protecting your safety is the one standard everyone respects: about +{g}.',
+pl_work:'You listed {x} as your own downsides. Switch on "working on" for them: owning a flaw you named is worth about +{g}.',
 pl_must:'Add {x} to your foundation must-haves: about +{g}.',
-pl_tol:'Name one behavior you can live with, such as "{x}". It shows you are realistic: about +{g}.',
+pl_tol:'You named {x} as your own downside. Listing it as something you can live with in a partner is consistent, and it shows you are realistic: about +{g}.',
 pl_bring:'Raise how much {x} you bring by one level, only if it is true: about +{g}.',
 pl_weak:'Your lowest everyday area is {d}, at {n} out of 100. That is the first place to put real effort.',
 pl_l1ok:'Your pool of options is already wide, about 1 in {n}. Nothing here is holding it back.',
@@ -1340,7 +1352,7 @@ mkx_kids:'Children is a life-stage choice, and a legitimate dealbreaker for many
 mkx_life:'Lifestyle covers habits like smoking and drugs. It is a real compatibility issue for many people.',
 mkx_support:'Support means a partner who actively encourages you. It matters, and it works both ways.',
 mkx_peace:'Peace means how much drama and conflict someone brings. It is one of the strongest levers on your pool, and one to check against your own steadiness.'});
-Object.assign(T.es,{oi:'1 de {n}',pl_now:'Ahora',pl_pot:'Posible',pl_poolCap:'{w} encajan en tu grupo de opciones',pl_l1:'Amplía tu grupo de opciones',pl_l2:'Sube lo que aportas',
+Object.assign(T.es,{oi:'1 de {n}',pl_now:'Ahora',pl_pot:'Posible',pl_poolCap:'{w} caben en tu grupo',pl_l1:'Amplía tu grupo de opciones',pl_l2:'Sube lo que aportas',
 rs_impSub:'Dos cosas mueven tus probabilidades: ampliar tu grupo de opciones y subir lo que aportas. Cada punto viene de tus propias respuestas.',
 pl_req:'Elegiste {k}: "{req}". Solo cerca del {s}% de los {w} cumple eso.',
 pl_peaceMis:'Tus respuestas te dan {n} de 100 en mantener la calma cuando hay tensión. Exigir una pareja tranquila y sin drama sin ser constante tú mismo/a reduce tu grupo sin ofrecer nada a cambio.',
@@ -1348,14 +1360,14 @@ pl_supMis:'Exiges una pareja que te apoye, pero no marcaste el ánimo como algo 
 pl_surf:'Filtras por {k}, pero solo elegiste {n} cualidades base (como respeto, honestidad, constancia) como imprescindibles. Un filtro de apariencia o estatus sin base de carácter es el peor predictor de una relación duradera, así que flexibilizarlo te cuesta muy poco.',
 pl_loose:'Flexibilízalo a "{lo}" ({s}% cumple) y pasas de 1 de cada {a} a 1 de cada {b}.',
 pl_drop:'Hazlo deseable en lugar de imprescindible y pasas de 1 de cada {a} a 1 de cada {b}.',
-pl_overlap:'"{x}" es algo con lo que dijiste que luchas, y también un punto que descarta a tu pareja. Pedir un estándar que tú no cumples te quita credibilidad y saca gente de tu grupo de opciones.',
+pl_overlap:'{x} está en tu propia lista de defectos, y también es un punto que descarta a tu pareja. Pedir un estándar que tú no cumples te quita credibilidad y saca gente de tu grupo de opciones.',
 pl_asking:'Tus respuestas piden más de lo que ofrecen. Las personas que quieres lo notarán y menos dirán que sí.',
 pl_consT:'Chequeo de realismo',
 pl_poolLift:'Ampliar tu grupo de opciones también sube tu puntaje unos {g} puntos, porque el tamaño del grupo forma parte de las expectativas de relación.',
-pl_safety:'Agrega "{x}" como punto que descarta. Proteger tu seguridad es el estándar que todos respetan: unos +{g}.',
-pl_work:'Marca "{x}" como algo en lo que trabajas. Asumir un defecto que nombraste vale unos +{g}.',
+pl_safety:'Agrega {x} como punto que descarta. Proteger tu seguridad es el estándar que todos respetan: unos +{g}.',
+pl_work:'Listaste {x} como tus propios puntos débiles. Activa "trabajando en ello" para cada uno: asumir un defecto que nombraste vale unos +{g}.',
 pl_must:'Agrega {x} a tus imprescindibles de base: unos +{g}.',
-pl_tol:'Nombra una conducta que puedes tolerar, como "{x}". Muestra realismo: unos +{g}.',
+pl_tol:'Nombraste {x} como tu propio punto débil. Aceptarlo en tu pareja es coherente y muestra realismo: unos +{g}.',
 pl_bring:'Sube un nivel lo que aportas en {x}, solo si es verdad: unos +{g}.',
 pl_weak:'Tu área cotidiana más baja es {d}, con {n} de 100. Ahí es donde primero conviene esforzarte.',
 pl_l1ok:'Tu grupo de opciones ya es amplio, cerca de 1 de cada {n}. Nada lo está frenando.',
@@ -1664,30 +1676,32 @@ function renderShape(){const P=S.me,sp=socialProfile(P.soc);if(!sp)return '';con
   const evh=ev.map(x=>{const cls=x.eff>=4?'ok':x.eff<=2?'bad':'mid';return `<div class="evr"><p>${esc(SOC[S.lang][Number(x.id.slice(1))-1])}</p><div class="evm">${pips(x.r,cls)}<small class="${cls}">${t(cls==='ok'?'rs_helps':cls==='bad'?'rs_hurts':'rs_mixed')}</small></div></div>`}).join('');
   const type=`<div class="shtype"><small>${t('rs_yourType')}</small><b>${t('q_'+sp.q)}</b><span>${t('qt_'+sp.q)}</span></div>`;
   return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div><div class="card scores shp"><div class="bothead">${BOT}<div class="bubble">${t('rs_botSay')}</div></div><h3>${t('rs_shape')}</h3><p class="sm">${t('rs_shapeSub')}</p>${radar(P,sp,sel)}${type}<div class="seg" style="--n:2;--i:${tab==='str'?0:1};margin:6px 0 10px"><button class="${tab==='str'?'on':''}" data-a="shtab" data-v="str">${t('rs_strengths')}</button><button class="${tab==='gro'?'on':''}" data-a="shtab" data-v="gro">${t('rs_growth')}</button></div><div class="shcs">${list.map(chip).join('')}</div><div class="shd ${grow?'g':'s'}"><div class="shdh"><b>${esc(t('dm_'+sel))}</b><em>${v[sel]}/100</em></div><div class="b"><i class="gr" style="width:${v[sel]}%;background-size:${v[sel]>0?10000/v[sel]:100}% 100%"></i></div><p class="sm">${t('dd_'+sel)}</p><h4 class="rsh">${t('rs_yourAns')}</h4>${evh}${grow?`<div class="tip2"><b>${t('rs_tryThis')}</b> ${t('dt_'+sel)}</div>`:''}</div><p class="sm" style="margin:10px 0 0">${t('rs_evid')} ${t('blind')}</p></div>`}
+const bi=x=>`<b><i>${x}</i></b>`;
+const listAnd=arr=>arr.length<2?(arr[0]||''):arr.slice(0,-1).join(', ')+' '+t('and')+' '+arr[arr.length-1];
 const SURF_MK=['height','income','build','edu'];
 function oddsPlan(P){const o={pool:[],gain:[]};const M=MARKET[P.seek]||{},mk=P.mk||{},es=S.lang==='es'?1:0;
   const f=funnel(P.seek,mk),last=f[f.length-1];o.rem=last.rem;
   const found=(P.must||[]).filter(x=>FOUNDATION.includes(x)).length;let sp=null;try{sp=socialProfile(P.soc)}catch(e){}
   const cand=f.filter(x=>x.key!=='all'&&x.key!=='single'&&M[x.key]&&M[x.key][x.idx]).map(x=>{const row=M[x.key][x.idx],lo=x.idx>0?M[x.key][x.idx-1]:null,nr=lo?lo[2]:1;return {key:x.key,idx:x.idx,label:row[es],rate:x.rate,lo:lo?lo[es]:null,loRate:nr,gain:nr/x.rate}}).filter(c=>c.gain>1.25).sort((x,y)=>y.gain-x.gain).slice(0,3);
   let rem=o.rem;cand.forEach(c=>{c.soloRem=Math.min(1000,o.rem*c.gain);rem=Math.min(1000,rem*c.gain);c.why=[];
-    c.why.push(t('pl_req',{k:t('mk_'+c.key),req:c.label,s:Math.round(c.rate*100),w:P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople')}));
+    c.why.push(t('pl_req',{k:t('mk_'+c.key),req:bi(c.label),s:Math.round(c.rate*100),w:P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople')}));
     if(c.key==='peace'&&sp&&sp.steady<60&&c.idx>=1)c.why.push(t('pl_peaceMis',{n:Math.round(sp.steady)}));
     if(c.key==='support'&&c.idx>=1&&((P.bring||{}).encouragement||0)<2)c.why.push(t('pl_supMis'));
     if(SURF_MK.includes(c.key)&&found<3&&!cand.some(z=>z!==c&&z.surfShown)){c.surfShown=1;c.why.push(t('pl_surf',{k:t('mk_'+c.key),n:found}))}
-    c.fix=c.lo?t('pl_loose',{lo:c.lo,s:Math.round(c.loRate*100),a:oneN(o.rem),b:oneN(c.soloRem)}):t('pl_drop',{a:oneN(o.rem),b:oneN(c.soloRem)})});
+    c.fix=c.lo?t('pl_loose',{lo:bi(c.lo),s:Math.round(c.loRate*100),a:oneN(o.rem),b:oneN(c.soloRem)}):t('pl_drop',{a:oneN(o.rem),b:oneN(c.soloRem)})});
   o.pool=cand;o.rem2=rem;
-  o.cons=[];const ov=(P.imp||[]).filter(id=>(P.deal||[]).includes(id));ov.slice(0,2).forEach(id=>o.cons.push(t('pl_overlap',{x:nm(NEGS,id)})));
+  o.cons=[];const ov=(P.imp||[]).filter(id=>(P.deal||[]).includes(id));ov.slice(0,2).forEach(id=>o.cons.push(t('pl_overlap',{x:bi(nm(NEGS,id))})));
   if(balance(P).label==='asking')o.cons.push(t('pl_asking'));
   // pool-only score effect
   try{const Q=JSON.parse(JSON.stringify(P));Q.mk=Q.mk||{};cand.forEach(c=>{Q.mk[c.key]=c.idx>0?c.idx-1:-1});o.iqPool=iq(Q)}catch(e){o.iqPool=iq(P)}
   // score levers, each simulated for real
   o.iq=iq(P);const acts=[];const clone=()=>{const Q=JSON.parse(JSON.stringify(P));Q.impLv=Q.impLv||{};Q.impWork=Q.impWork||{};Q.bring=Q.bring||{};Q.deal=Q.deal||[];Q.must=Q.must||[];Q.tol=Q.tol||[];return Q};
   const test=(fn,txt,k)=>{const Q=clone();fn(Q);const g=iqExact(Q)-iqExact(P);if(g>0.2)acts.push({g,fn,txt:txt(Math.round(g*10)/10),k})};
-  if(!(P.deal||[]).some(i=>negById[i]&&negById[i][5]==='safety')){const sf=NEGS.find(n=>n[5]==='safety');if(sf)test(Q=>Q.deal.push(sf[0]),g=>t('pl_safety',{x:nm(NEGS,sf[0]),g}),'safety')}
-  (P.imp||[]).filter(id=>!(P.impWork||{})[id]).forEach(id=>test(Q=>{Q.impWork[id]=true},g=>t('pl_work',{x:nm(NEGS,id),g}),'work'));
-  if((P.must||[]).length<7){const id=FOUNDATION.find(x=>!(P.must||[]).includes(x));if(id)test(Q=>Q.must.push(id),g=>t('pl_must',{x:traitName(id),g}),'must')}
-  if((P.tol||[]).length<8){const n=NEGS.find(n=>n[5]==='beh'&&!(P.deal||[]).includes(n[0])&&!(P.tol||[]).includes(n[0])&&!(P.imp||[]).includes(n[0]));if(n)test(Q=>Q.tol.push(n[0]),g=>t('pl_tol',{x:nm(NEGS,n[0]),g}),'tol')}
-  Object.keys(P.bring||{}).filter(id=>P.bring[id]<3).sort((x,y)=>P.bring[x]-P.bring[y]).slice(0,2).forEach(id=>test(Q=>{Q.bring[id]=Math.min(3,Q.bring[id]+1)},g=>t('pl_bring',{x:traitName(id),g}),'bring'));
+  if(!(P.deal||[]).some(i=>negById[i]&&negById[i][5]==='safety')){const sf=NEGS.find(n=>n[5]==='safety');if(sf)test(Q=>Q.deal.push(sf[0]),g=>t('pl_safety',{x:bi(nm(NEGS,sf[0])),g}),'safety')}
+  {const ids=(P.imp||[]).filter(id=>!(P.impWork||{})[id]);if(ids.length)test(Q=>{ids.forEach(id=>Q.impWork[id]=true)},g=>t('pl_work',{x:listAnd(ids.map(id=>bi(nm(NEGS,id)))),g}),'work')}
+  if((P.must||[]).length<7){const id=FOUNDATION.find(x=>!(P.must||[]).includes(x));if(id)test(Q=>Q.must.push(id),g=>t('pl_must',{x:bi(traitName(id)),g}),'must')}
+  if((P.tol||[]).length<8){const id=(P.imp||[]).find(i=>!(P.deal||[]).includes(i)&&!(P.tol||[]).includes(i)&&negById[i]&&negById[i][5]==='beh');if(id)test(Q=>Q.tol.push(id),g=>t('pl_tol',{x:bi(nm(NEGS,id)),g}),'tol')}
+  Object.keys(P.bring||{}).filter(id=>P.bring[id]<3).sort((x,y)=>P.bring[x]-P.bring[y]).slice(0,2).forEach(id=>test(Q=>{Q.bring[id]=Math.min(3,Q.bring[id]+1)},g=>t('pl_bring',{x:bi(traitName(id)),g}),'bring'));
   acts.sort((x,y)=>y.g-x.g);o.gain=acts.slice(0,3);
   const Q2=clone();o.gain.forEach(x=>x.fn(Q2));o.iqUp=Math.max(o.iq,iq(Q2));
   const Q3=JSON.parse(JSON.stringify(Q2));Q3.mk=Q3.mk||{};cand.forEach(c=>{Q3.mk[c.key]=c.idx>0?c.idx-1:-1});o.iqBoth=Math.max(o.iqUp,iq(Q3));
@@ -1696,7 +1710,7 @@ function oddsPlan(P){const o={pool:[],gain:[]};const M=MARKET[P.seek]||{},mk=P.m
 function renderOdds(){const P=S.me,back=`<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div>`;let o;try{o=oddsPlan(P)}catch(e){return back+impCard(P)}
   const who=P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople');
   const box=(cls,lab,big,cap)=>`<div class="cb ${cls}"><small>${lab}</small><b>${big}</b><span>${cap}</span></div>`;
-  const cmp=(a,b,ca,cb)=>`<div class="cmp">${box('',t('pl_now'),a,ca)}<em>→</em>${box('up',t('pl_pot'),b,cb)}</div>`;
+  const cmp=(a,b,ca,cb)=>`<div class="cmp">${box('',t('pl_now'),a,ca)}<i class="ar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i>${box('up',t('pl_pot'),b,cb)}</div>`;
   const oi=n=>t('oi',{n:oneN(n)});
   const poolCap=t('pl_poolCap',{w:who});
   const l1=o.pool.length?`<div class="lv"><div class="lvh"><i>1</i><b>${t('pl_l1')}</b></div>${cmp(oi(o.rem),oi(o.rem2),poolCap,poolCap)}${o.pool.map(c=>`<div class="why"><h5>${t('mk_'+c.key)}</h5><p class="mean">${t('mkx_'+c.key)}</p>${c.why.map(w=>`<p>${w}</p>`).join('')}<p class="fx">${c.fix}</p></div>`).join('')}${o.iqPool>o.iq?`<p class="sm">${t('pl_poolLift',{g:Math.round((o.iqPool-o.iq)*10)/10})}</p>`:''}</div>`:`<div class="lv"><div class="lvh"><i>1</i><b>${t('pl_l1')}</b></div><p>${t('pl_l1ok',{n:oneN(o.rem)})}</p></div>`;
