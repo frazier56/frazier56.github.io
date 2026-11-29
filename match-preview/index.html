@@ -547,6 +547,15 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .evr{padding:10px 0;border-top:1px solid var(--line)}.evr p{margin:0 0 6px;font-size:14px;line-height:1.4}.evm{display:flex;align-items:center;gap:8px}.evm small{font-size:12px;font-weight:700}.evm small.ok{color:#1E8A5A}.evm small.bad{color:#B7791F}.evm small.mid{opacity:.7}
 .pp{display:inline-flex;gap:4px}.pp i{width:18px;height:8px;border-radius:99px;background:var(--line)}.pp.ok i.f{background:#22A06B}.pp.bad i.f{background:#E5A100}.pp.mid i.f{background:#8A8FA3}
 .tip2{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(91,33,182,.08);font-size:14px;line-height:1.4}
+
+.xpw{margin:2px 0 12px}.xpb{margin:8px 0 0}.xpd{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(91,33,182,.07);border:1px solid rgba(91,33,182,.22)}
+.fcap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 14px 2px}
+.odds .lv{margin:12px 0;padding:14px 16px;border-radius:18px;border:1.5px solid rgba(91,33,182,.28);background:linear-gradient(135deg,rgba(91,33,182,.08),rgba(20,184,166,.07))}
+.odds .lv.both{border-color:#5B21B6;background:linear-gradient(135deg,rgba(91,33,182,.16),rgba(20,184,166,.12))}
+.odds .lvh{display:flex;align-items:center;gap:10px}.odds .lvh i{flex:none;width:30px;height:30px;border-radius:50%;background:#5B21B6;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+.odds .lvh b{font-size:17px}
+.odds .lvn{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:10px 0 4px;font-size:24px;font-weight:800}.odds .lvn em{font-style:normal;color:var(--mut)}.odds .lvn .up{color:#0f9d58}.odds .lvn small{flex-basis:100%;font-size:13px;font-weight:500;color:var(--mut)}
+.odds .lv p{margin:6px 0 0}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1156,8 +1165,8 @@ Object.assign(T.es,{lvNone:'Sin elegir',slideHint:'Desliza para calificar las qu
 Object.assign(T.en,{bin_single0:'Any status',bin_single1:'Single',bin_kids0:'Has children',bin_kids1:'No children',bin_life0:'Smoking or drugs',bin_life1:'No smoking or drugs'});
 Object.assign(T.es,{bin_single0:'Cualquier estado',bin_single1:'Soltero/a',bin_kids0:'Tiene hijos',bin_kids1:'Sin hijos',bin_life0:'Tabaco o drogas',bin_life1:'Sin tabaco ni drogas'});
 
-Object.assign(T.en,{rvT:'All sorted',rvB:'Want to change one? Touch and hold any item, then drag it to another box.'});
-Object.assign(T.es,{rvT:'Todo ordenado',rvB:'¿Quieres cambiar alguno? Mantén presionado cualquier elemento y arrástralo a otra caja.'});
+Object.assign(T.en,{rvsT:'All sorted',rvsB:'Want to change one? Touch and hold any item, then drag it to another box.'});
+Object.assign(T.es,{rvsT:'Todo ordenado',rvsB:'¿Quieres cambiar alguno? Mantén presionado cualquier elemento y arrástralo a otra caja.'});
 
 Object.assign(T.en,{gVia:'Send my code to',gSending:'Sending…',gResend:'Resend code',gErrSend:'We could not send the code. Check the details and try again.',gErrRate:'Too many tries. Wait a minute and try again.',gErrBad:'That code is not right or has expired.'});
 Object.assign(T.es,{gVia:'Enviar mi código a',gSending:'Enviando…',gResend:'Reenviar código',gErrSend:'No pudimos enviar el código. Revisa los datos e inténtalo de nuevo.',gErrRate:'Demasiados intentos. Espera un minuto e inténtalo de nuevo.',gErrBad:'Ese código no es correcto o venció.'});
@@ -1273,6 +1282,21 @@ integSub:'Honesto, justo y fiel a tu palabra, aunque nadie mire. Autoevaluado.',
 rs_charNote:'Cómo tratas a los desconocidos no se queda afuera. Si le gritas al carnicero por demorarse, ese ánimo llega a casa y los más cercanos lo sienten. La buena voluntad y la integridad son tus hábitos de afuera, y moldean tus relaciones de adentro. Por eso cuentan en este único puntaje.',
 dd_goodwill:'Paciencia y amabilidad con gente que encuentras de paso. Esos hábitos viajan contigo a casa, así que la buena voluntad afuera moldea cómo eres con los más cercanos.',
 dd_integrity:'Decir la verdad y cumplir tu palabra cuando nadie lo notaría. Los más cercanos descubren rápido si tu palabra vale, así que la honestidad afuera se vuelve confianza adentro.'});
+
+Object.assign(T.en,{xpShow:'View details',xpHide:'Hide details',rs_poolLine:'Your pool of options: {p} fit.',
+cmpS:'Send the test to a partner, friend or family member. When they finish, they show up in your dashboard. You will see how each of you treats people, how you two get along, and how you can improve together.',
+rtBuy:'Retake now · {p}',rtWhy:'Want to retake sooner? One extra retake is {p}.',rvGetRt:'Retake the test, available right now. Your earlier results stay in your history.',
+rs_oddsSay:'Two levers move your odds. Here is how much each one is worth.',rs_oddsUnit:'people who fit, one in',rs_iqUnit:'Emotional IQ',
+rs_lev1c:'Be more open on {a} and more people fit you.',rs_lev2c:'Work on {a} and your score rises.',rs_lev3c:'Do both and you are the most visible and the most chosen.',
+rvCcyNote:'You are charged in US dollars: {u}. Shown in {c} at today\'s rate.',ccyT:'Currency',payFail:'Checkout could not open. Please try again.',payNoSess:'Verify your sign-in once more, then you can pay.'});
+Object.assign(T.es,{xpShow:'Ver detalles',xpHide:'Ocultar detalles',rs_poolLine:'Tu grupo de opciones: {p} encajan.',
+cmpS:'Envía la prueba a tu pareja, un amigo o un familiar. Cuando terminen, aparecerán en tu panel. Verás cómo trata cada uno a la gente, cómo se llevan ustedes dos y cómo pueden mejorar juntos.',
+rtBuy:'Repetir ahora · {p}',rtWhy:'¿Quieres repetirla antes? Una repetición extra cuesta {p}.',rvGetRt:'Repite la prueba, disponible ahora mismo. Tus resultados anteriores quedan en tu historial.',
+rs_oddsSay:'Dos palancas mueven tus probabilidades. Mira cuánto vale cada una.',rs_oddsUnit:'personas que encajan, una de cada',rs_iqUnit:'IQ emocional',
+rs_lev1c:'Sé más abierto en {a} y encajarán más personas contigo.',rs_lev2c:'Trabaja {a} y tu puntaje sube.',rs_lev3c:'Haz las dos y serás el más visible y el más elegido.',
+rvCcyNote:'Se te cobra en dólares: {u}. Se muestra en {c} al cambio de hoy.',ccyT:'Moneda',payFail:'No se pudo abrir el pago. Inténtalo de nuevo.',payNoSess:'Verifica tu inicio de sesión una vez más y luego podrás pagar.'});
+
+Object.assign(T.en,{rvTermsRt:'One-time payment. Your earlier results stay in your history.'});Object.assign(T.es,{rvTermsRt:'Pago único. Tus resultados anteriores quedan en tu historial.'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1308,8 +1332,12 @@ function attach(code,P){const inv=db.invites[code];if(inv&&!inv.invitee&&inv.own
 function boot(){applyTheme();
   const h=(location.hash||'').replace('#','');const q=new URLSearchParams(location.search).get('i');
   const m=/^i-([A-Z0-9]{6})(?:~([^~]*)~([a-z]+))?$/i.exec(h);S.invite=(m&&m[1].toUpperCase())||(q&&q.toUpperCase())||null;if(m&&m[2]){try{S.inviter={n:decodeURIComponent(m[2]),k:m[3].toLowerCase()}}catch(e){}}
+  S.ccy=ls.get('om_ccy')||undefined;fxLoad();
   const id=ls.get('om_me');if(id&&db.profiles[id]){S.me=db.profiles[id];S.lang=S.me.lang||S.lang;
     if(S.invite&&S.me.complete)attach(S.invite,S.me);S.screen=S.me.complete?'done':'home';if(S.me.complete)S.tab='today'}
+  const qp=new URLSearchParams(location.search),pid=ls.get('om_pend');
+  if(S.me&&qp.get('paid')==='1'&&pid&&(db.wallet.pending||{})[pid]){S.order=pid;S.back='done';if(fulfil(pid)){ls.del('om_pend');S.screen='paid'}}
+  if(qp.get('paid')||qp.get('checkout')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
   render()}
 // ---------- coach ----------
 function coach(key,v){S.coach={msg:t(key,v),k:Date.now()}}
@@ -1361,7 +1389,7 @@ const head=()=>{const dark=document.documentElement.getAttribute('data-theme')==
   const rtk=S.rtk?`<div class="drawerbg center" data-a="rtkx"><div class="gpop cfm"><div class="gt">${t('rtkT')}</div><p class="sm">${t('rtkB')}</p><div class="cfmb"><button class="btn ghost" data-a="rtkx">${t('rtkNo')}</button><button class="btn" data-a="rtkyes">${t('rtkYes')}</button></div></div></div>`:'';
   const cf=S.cfm?`<div class="drawerbg center" data-a="cfmx"><div class="gpop cfm"><div class="gt">${t('cfmT')}</div><p class="sm">${t('cfmB')}</p><div class="cfmb"><button class="btn ghost" data-a="cfmx">${t('cfmNo')}</button><button class="btn danger" data-a="cfmyes">${t('cfmYes')}</button></div></div></div>`:'';
   const gp=S.gs?(()=>{const g=S.gs;return `<div class="drawerbg center" data-a="gsx"><div class="gpop" role="listbox"><div class="gt">${esc(g.title)}</div>${g.opts.map(o=>`<button class="gopt ${String(o[0])===g.cur?'on':''}" data-a="gspick" data-v="${esc(String(o[0]))}" role="option"><i></i>${o[2]?ccFlag(o[2]):''}<span>${esc(o[1])}</span></button>`).join('')}</div></div>`})():'';
-  const fm=S.flagMenu?`<div class="drawerbg clear" data-a="flagx"><div class="ow-sheet fmenu" role="listbox" translate="no">${LANGS2.map(l=>l[3]?`<button class="frow ${fl===l[0]?'on':''}" data-a="lang" data-v="${l[0]}"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span></button>`:`<div class="frow soon"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span><em>${S.lang==='es'?'pronto':'soon'}</em></div>`).join('')}</div></div>`:'';
+  const fm=S.flagMenu?`<div class="drawerbg clear" data-a="flagx"><div class="ow-sheet fmenu" role="listbox" translate="no">${LANGS2.map(l=>l[3]?`<button class="frow ${fl===l[0]?'on':''}" data-a="lang" data-v="${l[0]}"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span></button>`:`<div class="frow soon"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span><em>${S.lang==='es'?'pronto':'soon'}</em></div>`).join('')}<div class="fcap">${t('ccyT')}</div>${CCYS.map(c=>`<button class="frow ${ccyOf()===c[0]?'on':''}" data-a="ccy" data-v="${c[0]}">${ccFlag(c[1].toUpperCase())}<span>${c[0]} · ${c[2]}</span></button>`).join('')}</div></div>`:'';
   return `<div class="ow-reveal-space"></div><header class="ow-reveal is-static has-glass"><a class="ow-reveal-logo" data-a="home" href="#"><span class="ow-reveal-wordmark">${wordmark(38)}</span></a><div class="ow-reveal-controls">${done&&S.me.acct?`<button class="ow-tap owbell" data-a="bell" aria-label="${t('alertsT')}">${NI('bell',20,'op70')}</button>`:''}<button class="ow-tap owflag" data-a="flagmenu" aria-label="Language"><span class="flgbox"><img src="${FLAGIMG[FKEY[fl]||'us']}" alt=""></span></button><button class="ow-tap ow-reveal-menu" data-a="drawer" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>`+fm+gp+cf+rtk+shareSheet()+(S.drawer?`<div class="drawerbg" data-a="drawerx"><div class="drawer"><button class="ibtn x" data-a="drawerx" aria-label="Close">×</button><h3>One Match</h3><button class="drow" data-a="theme">${dark?SUN:MOON}<span>${t(dark?'lightMode':'darkMode')}</span></button>${done?`<button class="drow" data-a="tab" data-v="settings"><span>${t('tab_settings')}</span></button>`:''}</div></div>`:'')};
 const foot=()=>`<div class="foot">${t('foot')}${PREVIEW&&/debug/.test(location.href)?`<br>${t('previewNote')}<br><a href="#" data-a="resetAll" style="color:var(--mut)">${t('resetAll')}</a>`:''}</div>`;
 const pctStr=r=>{const p=r/10;const n=p>=10?Math.round(p):p>=1?p.toFixed(1):p>=0.01?p.toFixed(2):'0.01';return (S.lang==='es'?n.toString().replace('.',','):n)+'%'};
@@ -1565,18 +1593,27 @@ function renderShape(){const P=S.me,sp=socialProfile(P.soc);if(!sp)return '';con
   const evh=ev.map(x=>{const cls=x.eff>=4?'ok':x.eff<=2?'bad':'mid';return `<div class="evr"><p>${esc(SOC[S.lang][Number(x.id.slice(1))-1])}</p><div class="evm">${pips(x.r,cls)}<small class="${cls}">${t(cls==='ok'?'rs_helps':cls==='bad'?'rs_hurts':'rs_mixed')}</small></div></div>`}).join('');
   const type=`<div class="shtype"><small>${t('rs_yourType')}</small><b>${t('q_'+sp.q)}</b><span>${t('qt_'+sp.q)}</span></div>`;
   return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div><div class="card scores shp"><div class="bothead">${BOT}<div class="bubble">${t('rs_botSay')}</div></div><h3>${t('rs_shape')}</h3><p class="sm">${t('rs_shapeSub')}</p>${radar(P,sp,sel)}${type}<div class="seg" style="--n:2;--i:${tab==='str'?0:1};margin:6px 0 10px"><button class="${tab==='str'?'on':''}" data-a="shtab" data-v="str">${t('rs_strengths')}</button><button class="${tab==='gro'?'on':''}" data-a="shtab" data-v="gro">${t('rs_growth')}</button></div><div class="shcs">${list.map(chip).join('')}</div><div class="shd ${grow?'g':'s'}"><div class="shdh"><b>${esc(t('dm_'+sel))}</b><em>${v[sel]}/100</em></div><div class="b"><i class="gr" style="width:${v[sel]}%;background-size:${v[sel]>0?10000/v[sel]:100}% 100%"></i></div><p class="sm">${t('dd_'+sel)}</p><h4 class="rsh">${t('rs_yourAns')}</h4>${evh}${grow?`<div class="tip2"><b>${t('rs_tryThis')}</b> ${t('dt_'+sel)}</div>`:''}</div><p class="sm" style="margin:10px 0 0">${t('rs_evid')} ${t('blind')}</p></div>`}
-function renderOdds(){return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div>`+impCard(S.me)}
+function renderOdds(){const P=S.me,s=sim(P);if(s.rem==null)return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div>`;
+  const nm1=k=>t('mk_'+k);const n1=oneN(s.rem),n2=oneN(Math.max(s.rem,s.rem2)),n3=oneN(Math.max(s.rem,s.rem2));
+  const widen=s.relax&&s.relax.length&&s.rem2>s.rem*1.05,up=s.iqUp>s.iq,both=s.iqBoth>s.iq||s.rem2>s.rem*1.05;
+  const nums=(x,y,u)=>`<div class="lvn"><span>${x}</span><em>→</em><span class="up">${y}</span><small>${u}</small></div>`;
+  const l1=`<div class="lv"><div class="lvh"><i>1</i><b>${t('rs_lev1').replace(/^\d\.\s*/,'')}</b></div>${widen?nums('1 : '+n1,'1 : '+n2,t('rs_oddsUnit'))+`<p>${t('rs_lev1c',{a:nm1(s.relax[0])+(s.relax[1]?' '+t('and')+' '+nm1(s.relax[1]):'')})}</p>`:`<p>${t('rs_lev1ok')}</p>`}</div>`;
+  const l2=`<div class="lv"><div class="lvh"><i>2</i><b>${t('rs_lev2').replace(/^\d\.\s*/,'')}</b></div>${up?nums(s.iq,s.iqUp,t('rs_iqUnit'))+`<p>${t('rs_lev2c',{a:(s.flaws||[]).map(id=>nm(NEGS,id)).concat((s.bring||[]).map(id=>nm(TRAITS,id))).join(', ')||'—'})}</p>`:`<p>${t('rs_lev2ok')}</p>`}</div>`;
+  const l3=both?`<div class="lv both"><div class="lvh"><i>★</i><b>${t('rs_lev3').replace(/^\d\.\s*/,'')}</b></div>${nums('1 : '+n1,'1 : '+n3,t('rs_oddsUnit'))}${nums(s.iq,Math.max(s.iqBoth,s.iq),t('rs_iqUnit'))}<p>${t('rs_lev3c')}</p></div>`:'';
+  return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div><div class="card scores shp odds"><div class="bothead">${BOT}<div class="bubble">${t('rs_oddsSay')}</div></div><h3>${t('rs_impT')}</h3><p class="sm">${t('rs_impSub')}</p>${l1}${l2}${l3}<button class="btn" style="width:100%;margin-top:6px" data-a="tab" data-v="today">${t('rs_impGo')}</button></div>`}
 function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub==='shape'&&socialProfile(P.soc))return renderShape();
   const b=balance(P);const f=funnel(P.seek,P.mk).slice(-1)[0];const cur=flex(P);const sp=socialProfile(P.soc);const q=iq(P);
   const wish=Math.max(0,Math.min(100,Math.round(100*iqRaw(P)/IQ_MAX)));
   const nxt=q>=65?t('rs_next3'):q>=40?t('rs_next2',{n:65-q}):t('rs_next1',{n:40-q});
   const who=P.seek==='man'?t('wMen'):P.seek==='woman'?t('wWomen'):t('wPeople');
   const verdict=f.rem>=100?t('rs_vWide'):f.rem>=20?t('rs_vMid'):t('rs_vNarrow');
-  const pool=`<div class="gtm"><p class="sm" style="margin:0 0 4px"><b>${t('rs_poolLine',{p:pctOnly(f.rem)})}</b>${f.rem<900?' '+t('rs_poolWho',{n:oneN(f.rem),w:who}):''}</p><p class="sm" style="margin:0">${verdict}</p></div>`;
-  const meter=`<div class="gtm"><div class="gtl"><b>${t('rs_gt')}</b></div><div class="balt"><i class="mid"></i><i class="dot" style="left:${cur}%"></i></div><div class="balL"><span>${t('rs_gtA')}</span><span>${t('rs_gtE')}</span><span>${t('rs_gtG')}</span></div><p class="sm">${t('bal_'+b.label)}</p></div>`;
-  const chr=sp?`<div class="gtm">${bar(t('goodT'),sp.goodwill,t('goodSub'))}${sp.integrity!=null?bar(t('integT'),sp.integrity,t('integSub')):''}<p class="sm">${t('rs_charNote')}</p></div>`:'';
+  const pool=`<p class="sm" style="margin:0 0 4px"><b>${t('rs_poolLine',{p:pctOnly(f.rem)})}</b>${f.rem<900?' '+t('rs_poolWho',{n:oneN(f.rem),w:who}):''}</p><p class="sm" style="margin:0">${verdict}</p>`;
+  const meter=`<div class="gtl" style="margin-top:12px"><b>${t('rs_gt')}</b></div><div class="balt"><i class="mid"></i><i class="dot" style="left:${cur}%"></i></div><div class="balL"><span>${t('rs_gtA')}</span><span>${t('rs_gtE')}</span><span>${t('rs_gtG')}</span></div><p class="sm">${t('bal_'+b.label)}</p>`;
+  const xpd=S.xp?`<div class="xpd">${pool}${meter}</div>`:'';
+  const xpb=`<button class="btn ghost sm2 xpb" data-a="xp" aria-expanded="${S.xp?'true':'false'}">${t(S.xp?'xpHide':'xpShow')}</button>`;
+  const chr=sp?`${bar(t('goodT'),sp.goodwill,t('goodSub'))}${sp.integrity!=null?bar(t('integT'),sp.integrity,t('integSub')):''}<p class="sm">${t('rs_charNote')}</p>`:'';
   const btns=`<div class="dbtn"><button class="btn sm2" data-a="sub" data-v="odds">${t('rs_btnOdds')}</button>${sp?`<button class="btn ghost sm2" data-a="sub" data-v="shape">${t('rs_btnShape')}</button>`:''}</div>`;
-  const iqBody=`${ladder(q)}<div class="rsb"><p class="sm">${nxt}</p>${sp?bar(t('rs_skills'),sp.eq,t('rs_skillsSub')):''}${bar(t('rs_wish'),wish,t('rs_wishSub'))}${pool}${meter}${chr}</div>${btns}`;
+  const iqBody=`${ladder(q)}<div class="rsb"><p class="sm">${nxt}</p>${sp?bar(t('rs_skills'),sp.eq,t('rs_skillsSub')):''}${bar(t('rs_wish'),wish,t('rs_wishSub'))}<div class="xpw">${xpb}${xpd}</div>${chr}</div>${btns}`;
   const mine=`<div class="card scores"><h3>${t('yourScores')} <small class="priv">${t('rs_priv')}</small></h3>${sc(t('iqLabel'),q,t('rs_defIq'),iqBody)}</div>`;
   const left=rtDays(P),cred=P.rtCredit||0;
   const rtBody=rtOK(P)?`${cred>0&&left>0?`<p class="sm"><b>${t('rtHave')}</b></p>`:`<p class="sm">${t('retakeSub')}</p>`}<button class="btn ghost sm2" data-a="retake">${t('retakeBtn')}</button>`:`<p class="sm"><b>${t('rtWait',{d:left})}</b> ${t('rtWhy')}</p>${buyBtn('retake')}${isUS(P)?payInfo(false):`<p class="sm paynote">${t('payRegion')}</p>`}`;
@@ -1585,8 +1622,13 @@ function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub=
   return `${mine}${cmp}${retake}`+(PREVIEW?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
 const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:10,retake:0};
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
+const FX={t:null,l:0};
+function fxLoad(){if(FX.t||FX.l)return;try{const c=JSON.parse(localStorage.getItem('om_fx')||'null');if(c&&Date.now()-c.at<6e5){FX.t=c.r;return}}catch(e){}FX.l=1;fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.COP){FX.t=j.rates;try{localStorage.setItem('om_fx',JSON.stringify({at:Date.now(),r:j.rates}))}catch(e){}if(S.ccy&&S.ccy!=='USD'||(S.me&&S.me.acct&&S.me.acct.cc==='CO'))render()}}).catch(()=>{FX.l=0})}
+const CCYS=[['USD','us','US dollar'],['COP','co','Peso colombiano'],['EUR','eu','Euro'],['MXN','mx','Peso mexicano'],['GBP','gb','Pound']];
+const ccyOf=()=>S.ccy||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'COP':'USD');
+function money(usd,c){c=c||ccyOf();if(c==='USD'||!FX.t||!FX.t[c])return '$'+usd.toFixed(2);let n=usd*FX.t[c];if(c==='COP')n=Math.round(n/100)*100;return new Intl.NumberFormat(S.lang==='es'?'es-CO':'en-US',{style:'currency',currency:c,maximumFractionDigits:c==='COP'?0:2}).format(n)}
 const PAY_ON=false; // flip to true when go.oneworldlabs.ai/pay is live; preview always shows the buttons
-const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'?t('subBtn'):pack==='retake'?t('rtBuy'):t('buyBtn')}</button>`:'';
+const buyBtn=(pack,code)=>(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn sm2" data-a="buy" data-pack="${pack}" data-code="${code||''}">${pack==='sub'?t('subBtn'):pack==='retake'?t('rtBuy',{p:money(PRICES.retake)}):t('buyBtn')}</button>`:'';
 const payInfo=(sub)=>isUS(S.me)?`<p class="sm paynote">${sub?t('payNoteSub')+' ':''}${t('payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p>`:`<p class="sm paynote">${t('payRegion')}</p>`;
 const dFmt=ts=>new Date(ts).toLocaleDateString(S.lang==='es'?'es-CO':'en-US',{day:'numeric',month:'short',year:'numeric'});
 function memCard(P){const m=P.mem;let body;
@@ -1597,9 +1639,9 @@ function fulfil(id){const o=(db.wallet.pending||{})[id];if(!o||o.done)return nul
   if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
   save();persist();return o}
 function reviewItem(r){const sub=r.pack==='sub';if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?2.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
-function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pr='$'+it.price.toFixed(2);
-  return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${pr}${it.sub?' <small>'+t('rvPerMonth')+'</small>':''}</b></div><p class="sm" style="margin:8px 0 0">${it.get}</p><div class="rvline tot"><span>${t('rvTotal')}</span><b>${pr} USD</b></div></div>
-  <div class="card"><p class="sm" style="margin:0">${it.sub?t('rvTermsSub',{p:pr}):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t('payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
+function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pr=money(it.price),usd='$'+it.price.toFixed(2);
+  return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${pr}${it.sub?' <small>'+t('rvPerMonth')+'</small>':''}</b></div><p class="sm" style="margin:8px 0 0">${it.get}</p>${ccyOf()!=='USD'?`<p class="sm" style="margin:8px 0 0">${t('rvCcyNote',{u:usd,c:ccyOf()})}</p>`:''}</div>
+  <div class="card"><p class="sm" style="margin:0">${it.sub?t('rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t('payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
   <div class="bar"><div><button class="btn ghost" data-a="revcancel">${t('payCancel')}</button><button class="btn" data-a="revpay">${t('rvPay',{p:pr})}</button></div></div>`+foot()}
 function renderPay(){return head()+`<div class="card" style="text-align:center"><div class="spin"></div><h2>${t('payWaitT')}</h2><p>${t('payWaitS')}</p></div>`+(PREVIEW?`<p class="sm" style="text-align:center"><a href="#" data-a="paidtest" style="color:var(--mut)">${t('payTest')}</a></p>`:'')+`<div class="bar"><div><button class="btn ghost" data-a="paycancel">${t('payCancel')}</button></div></div>`+foot()}
 function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};
@@ -1629,10 +1671,10 @@ function shareSheet(){const c=S.share;if(!c)return '';const u=shortUrl(c),m=shar
   const T=[['wa','WhatsApp','#25D366','W'],['sms',t('shMsgs'),'#34C759','✉'],['ig','Instagram','#E1306C','◎'],['fb','Facebook','#1877F2','f'],['em','Email','#6B7280','@'],['cp',S.copied===c?t('copied'):t('copy'),'#5B21B6','⧉'],['more',t('shMore'),'#2C2622','···']];
   return `<div class="drawerbg center" data-a="shx"><div class="gpop shsheet"><div class="gt">${t('shareBtn')}</div><div class="shprev"><img src="${MARKIMG}" alt=""><div><b>One Match</b><small>${esc(shareText(c))}</small><em>${esc(u.replace(/^https?:\/\//,''))}</em></div></div><div class="shgrid">${T.map(x=>`<button data-a="sh" data-t="${x[0]}" data-code="${c}"><i style="background:${x[2]}">${x[3]}</i><span>${x[1]}</span></button>`).join('')}</div></div></div>`}
 function packPicker(code){const sel=S.pk||'one';const main=['one','five','ten'];
-  const tile=k=>`<button class="pkt ${sel===k?'on':''}" data-a="pksel" data-v="${k}" role="radio" aria-checked="${sel===k}"><b>${PACKS[k]}</b><small>${PACKS[k]===1?t('pkOne'):t('pkMany')}</small><em>$${PRICES[k].toFixed(2)}</em><span>${k==='one'?'&nbsp;':t('perMatch',{p:'$'+(PRICES[k]/PACKS[k]).toFixed(2)})}</span></button>`;
-  const more=gsel('pk3',t('pkMore'),[['x',t('pkMore')],['three',t('buy3')+' · $'+PRICES.three.toFixed(2)]],sel==='three'?'three':'x','pk');
-  const go=(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn" style="width:100%" data-a="buy" data-pack="${sel}" data-code="${code||''}">${t('pkGo',{p:'$'+PRICES[sel].toFixed(2)})}</button>`:'';
-  return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div><div class="pkmore">${sel==='three'?`<div class="pkt3"><b>${t('buy3')}</b> · $${PRICES.three.toFixed(2)}</div>`:''}${more}</div>${go}${payInfo(false)}`}
+  const tile=k=>`<button class="pkt ${sel===k?'on':''}" data-a="pksel" data-v="${k}" role="radio" aria-checked="${sel===k}"><b>${PACKS[k]}</b><small>${PACKS[k]===1?t('pkOne'):t('pkMany')}</small><em>${money(PRICES[k])}</em><span>${k==='one'?'&nbsp;':t('perMatch',{p:money(PRICES[k]/PACKS[k])})}</span></button>`;
+  const more=gsel('pk3',t('pkMore'),[['x',t('pkMore')],['three',t('buy3')+' · '+money(PRICES.three)]],sel==='three'?'three':'x','pk');
+  const go=(PREVIEW||PAY_ON)&&isUS(S.me)?`<button class="btn" style="width:100%" data-a="buy" data-pack="${sel}" data-code="${code||''}">${t('pkGo',{p:money(PRICES[sel])})}</button>`:'';
+  return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div><div class="pkmore">${sel==='three'?`<div class="pkt3"><b>${t('buy3')}</b> · ${money(PRICES.three)}</div>`:''}${more}</div>${go}${payInfo(false)}`}
 function renderPacks(){return head()+`<div class="card"><h3>${t('pkT')}</h3><p class="sm">${t('pkSub')}</p>${packPicker(null)}</div><div class="bar"><div><button class="btn ghost" data-a="packsback">${t('back')}</button></div></div>`+foot()}
 function renderConn(){const P=S.me;const ms=matchesOf(P);const cr=(db.wallet.credits||{})[P.id]||0;
   const top=`<div class="card"><div class="crrow"><div><small>${t('cnCredits')}</small><div class="big">${cr}</div></div><button class="btn sm2" data-a="packs">${t('cnGet')}</button></div><p class="sm" style="margin:8px 0 0">${t('cnSub')}</p></div>`;
@@ -1755,7 +1797,7 @@ function render(){document.body.classList.remove('hidebars');const y=window.scro
   root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'');window.scrollTo(0,S.keepScroll?y:0);S.keepScroll=false;document.title='One Match · '+t('tagline');if(S.screen==='gate')tsMount();mpAnim()}
 const TIPS=['must','market','deal','social'];
 const ROBOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="var(--hue)"/><rect x="10" y="14" width="44" height="36" rx="13" fill="var(--glass2)" stroke="var(--hue)" stroke-width="3"/><g class="eyes"><circle cx="24" cy="31" r="4.5" fill="var(--hue)"/><circle cx="40" cy="31" r="4.5" fill="var(--hue)"/></g><path d="M25 41q7 6 14 0" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="6" height="12" rx="3" fill="var(--hue)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="var(--hue)"/></svg>';
-function reviseHtml(){return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('rvT')}</div></div><p>${t('rvB')}</p><div class="tipbtns"><button class="btn" data-a="rvok">${t('tipOk')}</button></div></div></div>`}
+function reviseHtml(){return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('rvsT')}</div></div><p>${t('rvsB')}</p><div class="tipbtns"><button class="btn" data-a="rvok">${t('tipOk')}</button></div></div></div>`}
 function tipHtml(){const P=S.me,g=S.grade;if(!g||!g.tip)return '';const k=g.tip;const f=funnel(P.seek,P.mk).slice(-1)[0];
   const found=P.must.filter(x=>FOUNDATION.includes(x)).length;
   const v={n:P.must.length,pct:pctOnly(f.rem),one:oneN(f.rem),scope:t('sc_'+P.seek),flex:flex(P),char:found>=Math.ceil(P.must.length/2)?t('tip_char_yes'):t('tip_char_no')};
@@ -1804,6 +1846,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='tipback'){closeGrade(false);return}
   if(a==='acc'){S.open[d.k]=!S.open[d.k]||!!d.jump;S.keepScroll=true;render();if(d.jump){const el=document.querySelector('.acch[data-k="'+d.k+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}return}
   if(a==='sub'){S.sub=d.v;if(d.v==='shape'){S.shTab='str';S.shSel=null}render();window.scrollTo(0,0);return}
+  if(a==='xp'){S.xp=!S.xp;S.keepScroll=true;render();return}
+  if(a==='ccy'){S.ccy=d.v;S.flagMenu=false;ls.set('om_ccy',d.v);fxLoad();render();return}
   if(a==='subx'){S.sub=null;render();window.scrollTo(0,0);return}
   if(a==='shtab'){S.shTab=d.v;S.shSel=null;S.keepScroll=true;render();return}
   if(a==='shsel'){const sp=socialProfile(S.me.soc);if(sp){const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null).sort((x,y)=>v[y]-v[x]);S.shTab=ks.slice(0,3).includes(d.k)?'str':'gro';S.shSel=d.k}S.keepScroll=true;render();return}
@@ -1882,7 +1926,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     if(a==='gResend'){sendOtp();return}
     if(a==='gVerify'){const c=(document.getElementById('g-c')||{}).value||'';if(!/^\d{6}$/.test(c))return er(t('gErrCode'));if(!(document.getElementById('g-cap')||{}).checked)return er(t('gErrHuman'));G.busy=true;G.err='';render();
       const vb=G.m==='email'?{type:'email',email:G.em,token:c}:{type:'sms',phone:G.e164,token:c};
-      fetch(ONEID+'/auth/v1/verify',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(vb)}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(!x.ok||!x.j.access_token)return er(t('gErrBad'));G.uid=(x.j.user||{}).id||'';G.busy=false;G.err='';G.st=2;S.keepScroll=false;render()}).catch(()=>er(t('gErrSend')));return}
+      fetch(ONEID+'/auth/v1/verify',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify(vb)}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(!x.ok||!x.j.access_token)return er(t('gErrBad'));G.uid=(x.j.user||{}).id||'';db.auth={a:x.j.access_token,r:x.j.refresh_token,exp:Date.now()+(x.j.expires_in||3600)*1000-60000};save();if(S.reauth){S.reauth=false;S.gt=null;S.screen='review';render();return}G.busy=false;G.err='';G.st=2;S.keepScroll=false;render()}).catch(()=>er(t('gErrSend')));return}
     if(a==='gDone'){if(!G.loc)return er(t('gErrLoc'));const P=S.me;P.name=P.name||G.f;P.acct={first:G.f,last:G.l,phone:G.m==='phone'?G.e164:'',email:G.m==='email'?G.em:'',via:G.m||'phone',uid:G.uid||'',loc:G.loc,cc:G.cc,at:Date.now()};persist();S.gt=null;S.screen='think';render();setTimeout(()=>{if(S.screen==='think'){S.screen='reveal';render();runReveal()}},2600);return}}
   if(a==='copy'){try{navigator.clipboard.writeText(d.u).then(()=>{S.copied=d.code;S.keepScroll=true;render()}).catch(()=>{})}catch(err){}return}
   if(a==='demo'){demoPartner(d.code);S.keepScroll=true;render();return}
@@ -1893,7 +1937,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='packs'){S.back='done';S.screen='packs';S.pk=S.pk||'one';render();window.scrollTo(0,0);return}
   if(a==='packsback'){S.screen='done';S.tab='conn';render();return}
   if(a==='revcancel'){S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
-  if(a==='revpay'){const P=S.me;if(!isUS(P)||!S.rev)return;d.pack=S.rev.pack;d.code=S.rev.code;const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:d.pack,code:d.code||null,t:Date.now()};save();S.order=id;S.back='done';S.screen='pay';if(!PREVIEW)window.open(CHECKOUT+'?'+new URLSearchParams({app:'match',pack:d.pack,order:id,lang:S.lang}),'_blank','noopener');render();return}
+  if(a==='revpay'){const P=S.me;if(!isUS(P)||!S.rev||S.payBusy)return;const pk=S.rev.pack,cd=S.rev.code||'';
+    const go=tok=>{S.payBusy=true;render();const ret=location.origin+location.pathname;
+      fetch(ONEID+'/functions/v1/match-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({pack:pk,code:cd,returnUrl:ret})}).then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&j.url){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now()};save();ls.set('om_pend',id);location.href=j.url;return}S.payBusy=false;render();toast(t('payFail'))}).catch(()=>{S.payBusy=false;render();toast(t('payFail'))})};
+    const A=db.auth;
+    if(A&&A.a&&Date.now()<A.exp){go(A.a);return}
+    if(A&&A.r){fetch(ONEID+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify({refresh_token:A.r})}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(x.ok&&x.j.access_token){db.auth={a:x.j.access_token,r:x.j.refresh_token,exp:Date.now()+(x.j.expires_in||3600)*1000-60000};save();go(db.auth.a)}else{reauth()}}).catch(reauth);return}
+    reauth();
+    function reauth(){const ac=P.acct||{};S.reauth=true;S.gt={cc:ac.cc||'US',st:0,f:ac.first||'',l:ac.last||'',ph:'',em:ac.email||'',loc:ac.loc||'',err:'',m:ac.via||'phone'};S.screen='gate';render();toast(t('payNoSess'))}
+    return}
   if(a==='paidtest'){if(fulfil(S.order)){S.screen='paid';render()}return}
   if(a==='paycancel'){S.screen=S.back&&S.back!=='pay'?S.back:'done';render();return}
   if(a==='paidgo'){const o=(db.wallet.pending||{})[S.order]||{};S.screen=S.back==='match'?'match':'done';if(S.back==='packs')S.tab='conn';if(o.pack==='retake')S.tab='me';render();return}
