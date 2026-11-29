@@ -627,6 +627,8 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .mmid{display:flex;flex-direction:column;align-items:center;gap:6px}.mmid .ring{width:104px;height:104px}.mbt{margin:10px 0}
 .mqs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}.mqs small{display:block;color:var(--mut);margin-bottom:4px}
 .coachrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.mtog{width:100%;margin:4px 0 10px}.mdet[hidden]{display:none}
+
+.evm{display:flex;align-items:center;gap:8px}.pend{font-size:11px;color:var(--mut)}.evsay{margin:4px 0 0;font-size:13px}.evsay .ok{color:var(--ok);font-weight:600}.evsay .bad{color:#b97500;font-weight:600}.evsay .mid{color:var(--mut)}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1545,6 +1547,9 @@ Object.assign(T.es,{cnTableT:'Personas que invitaste',cnTableS:'Marca a alguien 
 
 Object.assign(T.en,{phAdd:'Add your photo',phChange:'Your photo',phAddBtn:'Add photo',phChangeBtn:'Change',phRemove:'Remove',phSub:'Shown next to your score when you compare with someone. Only people you compare with see it.',phSaved:'Photo saved',eqLbl:'Emotional IQ',qsStr:'Strengths',qsWk:'To work on',coachT:'Coach together',coachS:'Grow side by side. Your coach tracks what each of you has done and nudges you both to check in, so neither of you carries it alone.',coachOn:'Coaching together is on.',mShow:'See full analysis',mHide:'Hide full analysis'});
 Object.assign(T.es,{phAdd:'Agrega tu foto',phChange:'Tu foto',phAddBtn:'Agregar foto',phChangeBtn:'Cambiar',phRemove:'Quitar',phSub:'Se muestra junto a tu puntaje cuando te comparas con alguien. Solo la ven las personas con quienes te comparas.',phSaved:'Foto guardada',eqLbl:'IQ emocional',qsStr:'Fortalezas',qsWk:'Por trabajar',coachT:'Coaching en pareja',coachS:'Crezcan juntos. Tu coach lleva el registro de lo que ha hecho cada uno y los invita a revisar el avance, para que ninguno cargue solo.',coachOn:'El coaching juntos está activo.',mShow:'Ver análisis completo',mHide:'Ocultar análisis completo'});
+
+Object.assign(T.en,{scRarely:'Rarely',scSome:'Sometimes',scOften:'Often',youSaid:'You said:',rs_ok2:'a strength',rs_bad2:'works against you',rs_mid2:'neutral'});
+Object.assign(T.es,{scRarely:'Casi nunca',scSome:'A veces',scOften:'A menudo',youSaid:'Dijiste:',rs_ok2:'una fortaleza',rs_bad2:'va en tu contra',rs_mid2:'neutral'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1845,7 +1850,7 @@ function renderShape(){const P=S.me,sp=socialProfile(P.soc);if(!sp)return '';con
   let sel=S.shSel&&ks.includes(S.shSel)?S.shSel:list[0];if(!list.includes(sel))sel=list[0];
   const grow=tab==='gro';const ev=evidence(P,sel,grow);
   const chip=k=>`<button class="shc ${k===sel?'on':''}" data-a="shsel" data-k="${k}"><b>${v[k]}</b><span>${esc(t('dm_'+k))}</span></button>`;
-  const evh=ev.map(x=>{const cls=x.eff>=4?'ok':x.eff<=2?'bad':'mid';return `<div class="evr"><p>${esc(SOC[S.lang][Number(x.id.slice(1))-1])}</p><div class="evm">${pips(x.r,cls)}<small class="${cls}">${t(cls==='ok'?'rs_helps':cls==='bad'?'rs_hurts':'rs_mixed')}</small></div></div>`}).join('');
+  const evh=ev.map(x=>{const cls=x.eff>=4?'ok':x.eff<=2?'bad':'mid';return `<div class="evr"><p>${esc(SOC[S.lang][Number(x.id.slice(1))-1])}</p><div class="evm"><span class="pend">${t('scNever')}</span>${pips(x.r,cls)}<span class="pend">${t('scAlways')}</span></div><p class="evsay">${t('youSaid')} <b>${t(['','scNever','scRarely','scSome','scOften','scAlways'][x.r]||'scSome')}</b> <span class="${cls}">· ${t(cls==='ok'?'rs_ok2':cls==='bad'?'rs_bad2':'rs_mid2')}</span></p></div>`}).join('');
   const type=`<div class="shtype"><small>${t('rs_yourType')}</small><b>${t('q_'+sp.q)}</b><span>${t('qt_'+sp.q)}</span></div>`;
   return `<div class="subbar"><button class="btn ghost sm2" data-a="subx">${t('back')}</button></div><div class="card scores shp"><div class="bothead">${BOT}<div class="bubble">${t('rs_botSay')}</div></div><h3>${t('rs_shape')}</h3><p class="sm">${t('rs_shapeSub')}</p>${radar(P,sp,sel)}${type}<div class="seg" style="--n:2;--i:${tab==='str'?0:1};margin:6px 0 10px"><button class="${tab==='str'?'on':''}" data-a="shtab" data-v="str">${t('rs_strengths')}</button><button class="${tab==='gro'?'on':''}" data-a="shtab" data-v="gro">${t('rs_growth')}</button></div><div class="shcs">${list.map(chip).join('')}</div><div class="shd ${grow?'g':'s'}"><div class="shdh"><b>${esc(t('dm_'+sel))}</b><em>${v[sel]}/100</em></div><div class="b"><i class="gr" style="width:${v[sel]}%;background-size:${v[sel]>0?10000/v[sel]:100}% 100%"></i></div><p class="sm">${t('dd_'+sel)}</p><h4 class="rsh">${t('rs_yourAns')}</h4>${evh}${grow?`<div class="tip2"><b>${t('rs_tryThis')}</b> ${t('dt_'+sel)}</div>`:''}</div><p class="sm" style="margin:10px 0 0">${t('rs_evid')} ${t('blind')}</p></div>`}
 const bi=x=>`<b><i>${x}</i></b>`;
