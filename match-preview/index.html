@@ -583,7 +583,8 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 .odds .cb b{font-size:20px;white-space:nowrap}.odds .cb.up b{font-size:23px}
 .odds .cb span{font-size:11.5px}
 .shprev .wmk img{width:auto;height:34px}
-.prov .provrow{display:flex;gap:8px}.prov .pv{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line,#cfd6dc);background:transparent;color:inherit;font:inherit;cursor:pointer}.prov .pv b{font-size:13px;line-height:1.25}.prov .pv small{opacity:.65;font-size:11px}.prov .pv.on{border-color:#14B8A6;background:rgba(20,184,166,.12)}
+.prov .provrow{display:flex;flex-direction:column;gap:10px}.prov .pv{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;text-align:left;padding:12px 14px;border-radius:16px;border:1.5px solid rgba(120,130,145,.55);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}.prov .pv:active{transform:scale(.99)}.prov .pvi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(120,130,145,.16)}.prov .pvt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.prov .pv b{font-size:14px;line-height:1.25}.prov .pv small{opacity:.7;font-size:12px;line-height:1.25}.prov .pva{flex:none;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.prov .pvr{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(120,130,145,.7);box-sizing:border-box;position:relative}.prov .pv.on{border-color:#14B8A6;background:rgba(20,184,166,.13);box-shadow:0 0 0 3px rgba(20,184,166,.18)}.prov .pv.on .pvi{background:rgba(20,184,166,.22)}.prov .pv.on .pvr{border-color:#14B8A6;background:#14B8A6}.prov .pv.on .pvr::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media(max-width:340px){.prov .pva{display:none}}
 
 .rc{text-align:center}.rc .rcok{width:56px;height:56px;border-radius:50%;margin:2px auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#14B8A6,#0D9488);box-shadow:0 6px 18px rgba(20,184,166,.35)}.rc h2{margin:0 0 4px}.rcbox{margin:14px 0 4px;border:1px solid var(--line,rgba(120,120,140,.28));border-radius:16px;padding:4px 14px;text-align:left}.rcrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line,rgba(120,120,140,.18))}.rcrow:last-child{border-bottom:0}.rcrow span{opacity:.7}.rcrow b{text-align:right}.rcnote{margin:10px 0 0;text-align:left}.rchelp{text-align:center;margin:6px 8px 0}.rchelp a{color:inherit;font-weight:600;text-decoration:underline}
 .rchelp a{white-space:nowrap}
@@ -651,7 +652,7 @@ html.embed .tipbg,html.embed .drawerbg{top:var(--vt,0px);bottom:auto;height:var(
 /* Max 29 Nov: the Step 6 Got it / Entendido button sat below the iframe edge. The sheet scrolls and centres only when it fits, so a short iframe can never hide the button. (orchestrator b8f9241, kept verbatim) */
 html.embed .tipbg{overflow-y:auto;align-content:safe center;max-height:100%}
 html.embed .tipcard{max-height:none;margin:auto}
-html.embed .toast{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 215px)}
+html.embed .toast{bottom:auto;top:calc(var(--vt,0px) + 84px);max-width:calc(100% - 28px)}
 
 html.embed .setuph{display:none}
 
@@ -1701,7 +1702,8 @@ Object.assign(T.es,{wdLeft:'No se renueva. Dentro de los 5 días hábiles de la 
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
 const DEV=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname); // test shortcuts (free credit, reset) exist ONLY here, never on a public host
-const PAID_RET=new URLSearchParams(location.search).get('paid')==='1';
+const PQS=(()=>{try{if(window.parent!==window&&/[?&]embed=1/.test(location.search))return window.parent.location.search}catch(e){}return location.search})();
+const PAID_RET=new URLSearchParams(PQS).get('paid')==='1';
 const mem={};const ls={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
 let db=(()=>{try{return JSON.parse(ls.get('om_db'))}catch(e){return null}})()||{profiles:{},invites:{},wallet:{promo:{},unlocked:{}}};
 const save=()=>ls.set('om_db',JSON.stringify(db));
@@ -1740,9 +1742,9 @@ function boot(){applyTheme();
   S.ccy=ls.get('om_ccy')||undefined;fxLoad();
   const id=ls.get('om_me');if(id&&db.profiles[id]){S.me=db.profiles[id];S.lang=S.me.lang||S.lang;if(EMBED&&URLLANG){S.lang=normLang(URLLANG);S.me.lang=S.lang}
     if(S.invite&&S.me.complete)attach(S.invite,S.me);S.screen=S.me.complete?'done':'home';if(S.me.complete)S.tab='today';if(S.me.complete&&needTrial(S.me))S.screen='trial'}
-  const qp=new URLSearchParams(location.search),pid=ls.get('om_pend');
+  const qp=new URLSearchParams(PQS),pid=ls.get('om_pend');
   if(S.me&&PAID_RET&&pid&&(db.wallet.pending||{})[pid])settlePaid(pid);
-  if(qp.get('paid')||qp.get('checkout')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  if(qp.get('paid')||qp.get('checkout')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}try{if(PQS!==location.search)window.parent.history.replaceState(null,'',window.parent.location.pathname)}catch(e){}}
   render()}
 // ---------- payment settlement: the SERVER decides (match_claim_order), the ?paid=1 return only starts the check ----------
 function authTok(cb){const A=db.auth;if(A&&A.a&&Date.now()<A.exp){cb(A.a);return}if(A&&A.r){fetch(ONEID+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify({refresh_token:A.r})}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.access_token){db.auth={a:j.access_token,r:j.refresh_token||A.r,exp:Date.now()+(j.expires_in||3600)*1000-60000};save();cb(db.auth.a)}else cb(null)}).catch(()=>cb(null));return}cb(null)}
@@ -2087,7 +2089,7 @@ const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
 const canPay=P=>!!(P&&P.acct&&(P.acct.cc==='US'||P.acct.cc==='CO'));
 const provOf=()=>S.prov||(S.me&&S.me.acct&&S.me.acct.cc==='CO'?'wompi':'stripe');
-const COPP={one:11900,three:31900,five:51900,ten:79900,sub:11900,pair:23900};
+const COPP={retake:11900,one:11900,three:31900,five:51900,ten:79900,sub:11900,pair:23900};
 const copFmt=n=>'$'+n.toLocaleString(S.lang==='es'?'es-CO':'en-US')+' COP';
 const FX={t:null,l:0};
 function fxLoad(){if(FX.t||FX.l)return;try{const c=JSON.parse(localStorage.getItem('om_fx')||'null');if(c&&Date.now()-c.at<6e5){FX.t=c.r;return}}catch(e){}FX.l=1;fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(j=>{if(j&&j.rates&&j.rates.COP){FX.t=j.rates;try{localStorage.setItem('om_fx',JSON.stringify({at:Date.now(),r:j.rates}))}catch(e){}if(S.ccy&&S.ccy!=='USD'||(S.me&&S.me.acct&&S.me.acct.cc==='CO'))render()}}).catch(()=>{FX.l=0})}
@@ -2124,7 +2126,7 @@ function fulfil(id){const o=(db.wallet.pending||{})[id];if(!o||o.done)return nul
   if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false,prov:o.prov};P.pass=true;if(!P.freeCmp){P.freeCmp=1;w.credits[o.uid]=(w.credits[o.uid]||0)+1}}else if(o.pack==='pair'){P.pair={start:Date.now(),code:o.code,cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
   save();persist();return o}
 function reviewItem(r){const sub=r.pack==='sub'||r.pack==='pair';if(r.pack==='pair')return {sub,price:5.99,name:t('pairT'),get:t('rvGetPair')};if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?2.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
-function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pv=provOf(),W=pv==='wompi'&&COPP[r.pack],pr=W?copFmt(COPP[r.pack]):money(it.price,'USD'),usd='$'+it.price.toFixed(2),TR=!!it.trial;const provSel=`<div class="card prov"><p class="sm" style="margin:0 0 8px"><b>${t('provT')}</b></p><div class="provrow"><button class="pv ${pv==='stripe'?'on':''}" data-a="prov" data-v="stripe"><b>${t('provS')}</b><small>${t('provSd')}</small></button><button class="pv ${pv==='wompi'?'on':''}" data-a="prov" data-v="wompi"><b>${t('provW')}</b><small>${t('provWd')}</small></button></div></div>`;
+function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pv=provOf(),W=pv==='wompi'&&COPP[r.pack],pr=W?copFmt(COPP[r.pack]):money(it.price,'USD'),usd='$'+it.price.toFixed(2),TR=!!it.trial;const pvB=(k,ic,ti,su,am)=>`<button class="pv ${pv===k?'on':''}" role="radio" aria-checked="${pv===k}" data-a="prov" data-v="${k}"><span class="pvi" aria-hidden="true">${ic}</span><span class="pvt"><b>${ti}</b><small>${su}</small></span><span class="pva">${am}</span><i class="pvr" aria-hidden="true"></i></button>`;const provSel=`<div class="card prov"><p class="sm" style="margin:0 0 10px"><b>${t('provT')}</b></p><div class="provrow" role="radiogroup" aria-label="${esc(t('provT'))}">${pvB('stripe','💳',t('provS'),t('provSd'),usd)}${COPP[r.pack]?pvB('wompi','🏦',t('provW'),t('provWd'),copFmt(COPP[r.pack])):''}</div></div>`;
   return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${TR?'$0.00 <small>'+t('trialToday')+'</small>':pr+(it.sub?' <small>'+t(W?'rvPer30':'rvPerMonth')+'</small>':'')}</b></div>${TR?`<div class="rvline"><span class="sm">${t('trialThen')}</span><b>${pr} <small>${t('rvPerMonth')}</small></b></div>`:''}<p class="sm" style="margin:8px 0 0">${it.get}</p>${W||pv==='wompi'&&r.pack==='retake'?'':''}</div>${provSel}
   <div class="card"><p class="sm" style="margin:0">${TR?t('rvTermsTrial',{p:pr,d:dFmt(Date.now()+7*864e5)}):it.sub?t(W?'rvTermsSubW':'rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p><p class="sm" style="margin:8px 0 0">${t(pv==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
   ${(()=>{const key=r.pack+'|'+(r.code||'')+'|'+provOf();if(S.rvAgree&&S.rvAgree!==key)S.rvAgree=null;const on=S.rvAgree===key,k=W?'rvAgreeW':it.sub?'rvAgreeSub':'rvAgreeOne';return `<button class="rvagree ${on?'on':''} ${S.rvErr&&!on?'bad':''}" data-a="rvagree" role="checkbox" aria-checked="${on}"><span class="chk"></span><span>${t(k,{p:pr})} <a href="#" data-a="terms">${t('termsLink')}</a></span></button>${S.rvErr&&!on?`<p class="sm" style="color:#D93A3A;margin:6px 4px 0">${t('rvAgreeErr')}</p>`:''}`})()}
@@ -2471,7 +2473,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='prov'){S.prov=d.v==='wompi'?'wompi':'stripe';render();return}
   if(a==='rvagree'){const key=S.rev.pack+'|'+(S.rev.code||'')+'|'+provOf();S.rvAgree=S.rvAgree===key?null:key;if(S.rvAgree)S.rvErr=false;render();return}
   if(a==='revpay'){const P=S.me;if(!canPay(P)||!S.rev||S.payBusy)return;if(S.rvAgree!==S.rev.pack+'|'+(S.rev.code||'')+'|'+provOf()){S.rvErr=true;render();return}const pk=S.rev.pack,cd=S.rev.code||'',pv=provOf();
-    const go=tok=>{S.payBusy=true;render();const ret=location.origin+location.pathname;
+    const go=tok=>{S.payBusy=true;render();const ret=EMBED?location.origin+'/match':location.origin+location.pathname;
       fetch(ONEID+'/functions/v1/'+(pv==='wompi'?'match-wompi-checkout':'match-checkout'),{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({pack:pk,code:cd,returnUrl:ret,trial:false})}).then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&j.url){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now(),prov:pv,trial:false,gate:!!(S.rev&&S.rev.trial),amt:(pv==='wompi'&&COPP[pk]?copFmt(COPP[pk]):'$'+reviewItem(S.rev||{pack:pk}).price.toFixed(2))};save();ls.set('om_pend',id);location.href=j.url;return}S.payBusy=false;render();toast(t('payFail'))}).catch(()=>{S.payBusy=false;render();toast(t('payFail'))})};
     const A=db.auth;
     if(A&&A.a&&Date.now()<A.exp){go(A.a);return}
