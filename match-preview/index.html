@@ -715,6 +715,9 @@ html.embed .setuph{display:none}
 @media(max-width:340px){.card{padding-left:12px;padding-right:12px}}
 html.embed .ow-floating-tabs,html.embed nav.ow-floating-tabs{display:none!important}
 html.embed #app{padding-bottom:8px}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.btnrow .btn{flex:1 1 150px;min-width:0;white-space:normal;text-align:center;line-height:1.2}.btnrow.stack .btn{flex:1 1 100%}
+.cfmb{flex-wrap:wrap}.cfmb .btn{flex:1 1 130px;min-width:0;white-space:normal;line-height:1.2}.gpop.cfm{max-height:none;overflow:visible;width:min(340px,100%)}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1118,7 +1121,7 @@ q_gen:'What is one thing each of you would change this month for the other?',
 t_gap:'Agree on one specific, visible habit for {x}.',t_diff:'Decide the rule in advance, before it becomes a fight.',
 lv0:'not listed',complete:'Information completeness',disc:'This is a heuristic Relationship Alignment Score based on self-reported answers. It is not a clinical or scientifically validated prediction of relationship success.',
 youHere:'You',kidsDiff:'Children: you see this differently',
-foot:'OneSocial · The Relationship Puzzle · One World Labs',
+foot:'OneSocial · Social IQ · One World Labs',
 yourResults:'Your results',myMatches:'Your matches',noMatches:'No one has finished yet.',
 you:'You'
 },es:{
@@ -1188,7 +1191,7 @@ q_gen:'¿Qué cambiaría cada uno este mes por el otro?',
 t_gap:'Acuerden un hábito concreto y visible para {x}.',t_diff:'Definan la regla de antemano, antes de que se vuelva una pelea.',
 lv0:'no marcado',complete:'Información completa',disc:'Este es un Puntaje de Alineación de Pareja heurístico basado en respuestas autoinformadas. No es una predicción clínica ni científicamente validada del éxito de la relación.',
 youHere:'Tú',kidsDiff:'Hijos: lo ven distinto',
-foot:'OneSocial · El Rompecabezas de Pareja · One World Labs',
+foot:'OneSocial · IQ Social · One World Labs',
 yourResults:'Tus resultados',myMatches:'Tus compatibilidades',noMatches:'Nadie ha terminado todavía.',
 you:'Tú'}};
 Object.assign(T.en,{why_t:'Why play',
@@ -1429,7 +1432,7 @@ rs_impGo:'Start daily coaching',
 rs_botSay:'Here is what I noticed in your answers.',
 cmpT:'Compare with someone',cmpS:'Send the test to a partner, friend or family member. When they finish, see how you two fit. From $2.99.',cmpGo:'Invite someone',
 retakeSub:'Your answers are locked so your score stays honest. Your first test is free. After that you can retake it for free once every 3 days. Your earlier result stays in your history.',
-rtWait:'Next free retake in {d} day(s).',rtWhy:'Want to retake sooner? One extra retake is $2.99.',rtHave:'You have a paid retake ready. Use it any time.',rtBuy:'Retake now · $2.99',rtItem:'One extra retake',rvGetRt:'One extra retake of the test, available right now. Your earlier result stays in your history.',paidRt:'Your extra retake is ready. You can retake the test from your results.',
+rtWait:'Next free retake in {d} day(s).',rtWhy:'Want to retake sooner? One extra retake is $2.99.',rtHave:'You have a paid retake ready. Use it any time.',rtBuy:'Retake now',rtItem:'One extra retake',rvGetRt:'One extra retake of the test, available right now. Your earlier result stays in your history.',paidRt:'Your extra retake is ready. You can retake the test from your results.',
 cnCredits:'Analyses ready',cnGet:'Get analyses',cnSub:'Each analysis checks how you and one person fit, for the relationship you chose. One of you pays and you both see it.',cnEmpty:'People you invite show up here once they finish the test. Then you can check how you two fit.',cnInvite:'Invite someone',cnView:'View analysis',cnAnalyze:'Analyze compatibility',
 pkT:'Choose your analyses',pkSub:'Pick how many you want. Each one checks how you and one person fit.',pkOne:'analysis',pkMany:'analyses',pkMore:'More options',pkGo:'Continue · {p}'});
 Object.assign(T.es,{tab_conn:'Conexiones',and:'y',wMen:'hombres',wWomen:'mujeres',wPeople:'personas',
@@ -1448,7 +1451,7 @@ rs_impGo:'Empezar coaching diario',
 rs_botSay:'Esto es lo que noté en tus respuestas.',
 cmpT:'Compara con alguien',cmpS:'Envía la prueba a tu pareja, un amigo o familiar. Cuando terminen, mira cómo encajan. Desde $2.99.',cmpGo:'Invitar a alguien',
 retakeSub:'Tus respuestas están bloqueadas para que el puntaje sea honesto. La primera prueba es gratis. Después puedes repetirla gratis una vez cada 3 días. Tu resultado anterior queda en tu historial.',
-rtWait:'Próxima repetición gratis en {d} día(s).',rtWhy:'¿Quieres repetirla antes? Una repetición extra cuesta $2.99.',rtHave:'Tienes una repetición pagada lista. Úsala cuando quieras.',rtBuy:'Repetir ahora · $2.99',rtItem:'Una repetición extra',rvGetRt:'Una repetición extra de la prueba, disponible ahora mismo. Tu resultado anterior queda en tu historial.',paidRt:'Tu repetición extra está lista. Puedes repetir la prueba desde tus resultados.',
+rtWait:'Próxima repetición gratis en {d} día(s).',rtWhy:'¿Quieres repetirla antes? Una repetición extra cuesta $2.99.',rtHave:'Tienes una repetición pagada lista. Úsala cuando quieras.',rtBuy:'Repetir ahora',rtItem:'Una repetición extra',rvGetRt:'Una repetición extra de la prueba, disponible ahora mismo. Tu resultado anterior queda en tu historial.',paidRt:'Tu repetición extra está lista. Puedes repetir la prueba desde tus resultados.',
 cnCredits:'Análisis listos',cnGet:'Obtener análisis',cnSub:'Cada análisis revisa cómo encajan tú y una persona, según la relación que elegiste. Paga uno de los dos y ambos lo ven.',cnEmpty:'Las personas que invites aparecen aquí cuando terminen la prueba. Entonces puedes ver cómo encajan.',cnInvite:'Invitar a alguien',cnView:'Ver análisis',cnAnalyze:'Analizar compatibilidad',
 pkT:'Elige tus análisis',pkSub:'Elige cuántos quieres. Cada uno revisa cómo encajan tú y una persona.',pkOne:'análisis',pkMany:'análisis',pkMore:'Más opciones',pkGo:'Continuar · {p}'});
 
@@ -1700,6 +1703,8 @@ Object.assign(T.en,{wdLeft:'It does not renew. Within 5 business days of buying 
 Object.assign(T.es,{wdLeft:'No se renueva. Dentro de los 5 días hábiles de la compra puedes retractarte y te devolvemos todo: escríbenos a support@oneworldlabs.ai.'});
 
 Object.assign(T.en,{rvWdW:'Within 5 business days of buying you can withdraw and get everything back: write to support@oneworldlabs.ai.'});Object.assign(T.es,{rvWdW:'Dentro de los 5 días hábiles de la compra puedes retractarte y te devolvemos todo: escríbenos a support@oneworldlabs.ai.'});
+
+Object.assign(T.en,{rcRt:'1 retake'});Object.assign(T.es,{rcRt:'1 repetición'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1800,7 +1805,7 @@ const NI=(n,s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="non
 const LANGS2=[['en','United States','us',1],['es','España','es',1],['co','Colombia','co',1],['de','Deutschland','de',0],['ru','Россия','ru',0],['zh','中国','cn',0],['pt','Brasil','br',0]];
 const wordmark=(h)=>`<span class="wmk notranslate" translate="no" role="img" aria-label="OneSocial"><img src="${MARKIMG}" style="height:${h}px" alt=""><span class="wmc" style="margin-bottom:${h*.076}px"><span class="wmn" style="font-size:${h*.452}px;margin-left:${h*-.0298}px"><span class="wi">ne</span><span class="wb">Social</span></span><span class="wmt" style="font-size:${h*.145}px;margin-left:${h*.0035}px;margin-top:${h*.025}px">${t('tag2')}</span></span></span>`;
 const head=()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark';const done=S.me&&S.me.complete;const fl=S.flag||S.lang;
-  const rtk=S.rtk?`<div class="drawerbg center" data-a="rtkx"><div class="gpop cfm"><div class="gt">${t('rtkT')}</div><p class="sm">${t('rtkB')}</p><div class="cfmb"><button class="btn ghost" data-a="rtkx">${t('rtkNo')}</button><button class="btn" data-a="rtkyes">${t('rtkYes')}</button></div></div></div>`:'';
+  const rtk='';
   const cf=S.cfm?`<div class="drawerbg center" data-a="cfmx"><div class="gpop cfm"><div class="gt">${t('cfmT')}</div><p class="sm">${t('cfmB')}</p><div class="cfmb"><button class="btn ghost" data-a="cfmx">${t('cfmNo')}</button><button class="btn danger" data-a="cfmyes">${t('cfmYes')}</button></div></div></div>`:'';
   const gp=S.gs?(()=>{const g=S.gs;return `<div class="drawerbg center" data-a="gsx"><div class="gpop" role="listbox"><div class="gt">${esc(g.title)}</div>${g.opts.map(o=>`<button class="gopt ${String(o[0])===g.cur?'on':''}" data-a="gspick" data-v="${esc(String(o[0]))}" role="option"><i></i>${o[2]?ccFlag(o[2]):''}<span>${esc(o[1])}</span></button>`).join('')}</div></div>`})():'';
   const fm=S.flagMenu?`<div class="drawerbg clear" data-a="flagx"><div class="ow-sheet fmenu" role="listbox" translate="no">${LANGS2.map(l=>l[3]?`<button class="frow ${fl===l[0]?'on':''}" data-a="lang" data-v="${l[0]}"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span></button>`:`<div class="frow soon"><img class="flg" src="${FLAGIMG[l[2]]}" alt=""><span>${l[1]}</span><em>${S.lang==='es'?'pronto':'soon'}</em></div>`).join('')}<div class="fcap">${t('ccyT')}</div>${CCYS.map(c=>`<button class="frow ${ccyOf()===c[0]?'on':''}" data-a="ccy" data-v="${c[0]}">${ccFlag(c[1].toUpperCase())}<span>${c[0]} · ${c[2]}</span></button>`).join('')}</div></div>`:'';
@@ -2083,8 +2088,8 @@ function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub=
   const mine=`<div class="card scores"><h3>${t('yourScores')} <small class="priv">${t('rs_priv')}</small></h3>${sc(t('iqLabel'),q,t('rs_defIq'),iqBody)}</div>`;
   const left=rtDays(P),cred=P.rtCredit||0;
   const pl0=P.plan&&P.plan.items?P.plan:null,nd0=pl0?Object.keys(pl0.done).length:0;
-  const rtBody=rtOK(P)?`<p class="sm"><b>${t('rtEarned')}</b> ${t('rtKeep')}</p><button class="btn ghost sm2" data-a="retake">${t('retakeBtn')}</button>`:`<p class="sm"><b>${t('rtProg',{n:nd0,m:PLEN})}</b> ${t('rtUnlock')}</p><button class="btn ghost sm2" data-a="tab" data-v="today">${t('rtGoPlan')}</button>${buyBtn('retake')}`;
-  const retake=`<div class="card"><h3>${t('retakeT')}</h3>${rtBody}</div>`;
+  const rtBody=rtOK(P)?`<p class="sm"><b>${t('rtEarned')}</b> ${t('rtKeep')}</p><div class="btnrow"><button class="btn ghost sm2" data-a="retake">${t('retakeBtn')}</button></div>`:`<p class="sm"><b>${t('rtProg',{n:nd0,m:PLEN})}</b> ${t('rtUnlock')}</p><div class="btnrow"><button class="btn ghost sm2" data-a="tab" data-v="today">${t('rtGoPlan')}</button>${buyBtn('retake')}</div>`;
+  const retake=S.rtk&&rtOK(P)?`<div class="card rtconf"><h3>${t('rtkT')}</h3><p class="sm">${t('rtkB')}</p><div class="btnrow stack"><button class="btn sm2" data-a="rtkyes">${t('rtkYes')}</button><button class="btn ghost sm2" data-a="rtkx">${t('rtkNo')}</button></div></div>`:`<div class="card"><h3>${t('retakeT')}</h3>${rtBody}</div>`;
   const cmp=`<div class="card"><h3>${t('cmpT')}</h3><p class="sm">${t('cmpS')}</p><button class="btn sm2" data-a="tab" data-v="matches">${t('cmpGo')}</button></div>`;
   return `${photoCard(P)}${mine}${cmp}${retake}`+(DEV?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
 const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:10,retake:0};
@@ -2127,6 +2132,7 @@ function renderCoachInfo(k){const P=S.me,pair=k==='cpair',m=pair?P.pair:P.mem,on
 function fulfil(id){const o=(db.wallet.pending||{})[id];if(!o||o.done)return null;o.done=true;const w=db.wallet;w.credits=w.credits||{};const P=db.profiles[o.uid]||S.me;
   if(o.pack==='sub'){P.mem={start:Date.now(),cancelled:false,prov:o.prov};P.pass=true;if(!P.freeCmp){P.freeCmp=1;w.credits[o.uid]=(w.credits[o.uid]||0)+1}}else if(o.pack==='pair'){P.pair={start:Date.now(),code:o.code,cancelled:false}}else if(o.pack==='retake'){P.rtCredit=(P.rtCredit||0)+1}else{w.credits[o.uid]=(w.credits[o.uid]||0)+PACKS[o.pack];if(o.code&&w.credits[o.uid]>0){w.credits[o.uid]--;unlockFor(o.code)}}
   save();persist();return o}
+function loadAcct(){try{if(!SES||!SES.user||!SES.user.id||S.acct)return;fetch(ONEID+'/rest/v1/profiles?id=eq.'+SES.user.id+'&select=full_name,photo_url,location,category',{headers:{apikey:ONEID_KEY,Authorization:'Bearer '+SES.access_token}}).then(r=>r.ok?r.json():[]).then(x=>{if(x&&x[0]&&x[0].full_name){S.acct=x[0];if(S.me&&(!S.me.name||S.me.name==='Me'||S.me.name==='Yo')){S.me.name=firstName(x[0].full_name);persist()}render()}}).catch(()=>{})}catch(e){}}
 function reviewItem(r){const sub=r.pack==='sub'||r.pack==='pair';if(r.pack==='pair')return {sub,price:5.99,name:t('pairT'),get:t('rvGetPair')};if(r.pack==='retake')return {sub:false,price:PRICES.retake,name:t('rtItem'),get:t('rvGetRt')};const n=PACKS[r.pack];return {sub,price:sub?2.99:PRICES[r.pack],name:sub?t('memT'):(n===1?t('buy1'):t('buy'+n)),get:sub?t('rvGetSub'):(r.code?t('rvGetUnlock'):t('rvGetPack',{n}))}}
 function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewItem(r);const pv=provOf(),W=pv==='wompi'&&COPP[r.pack],pr=W?copFmt(COPP[r.pack]):money(it.price,'USD'),usd='$'+it.price.toFixed(2),TR=!!it.trial;const pvB=(k,ic,ti,su,am)=>`<button class="pv ${pv===k?'on':''}" role="radio" aria-checked="${pv===k}" data-a="prov" data-v="${k}"><span class="pvi" aria-hidden="true">${ic}</span><span class="pvt"><b>${ti}</b><small>${su}</small></span><span class="pva">${am}</span><i class="pvr" aria-hidden="true"></i></button>`;const provSel=`<div class="card prov"><p class="sm" style="margin:0 0 10px"><b>${t('provT')}</b></p><div class="provrow" role="radiogroup" aria-label="${esc(t('provT'))}">${pvB('stripe','💳',t('provS'),t('provSd'),usd)}${COPP[r.pack]?pvB('wompi','🏦',t('provW'),t('provWd'),copFmt(COPP[r.pack])):''}</div></div>`;
   return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${TR?'$0.00 <small>'+t('trialToday')+'</small>':pr+(it.sub?' <small>'+t(W?'rvPer30':'rvPerMonth')+'</small>':'')}</b></div>${TR?`<div class="rvline"><span class="sm">${t('trialThen')}</span><b>${pr} <small>${t('rvPerMonth')}</small></b></div>`:''}<p class="sm" style="margin:8px 0 0">${it.get}</p>${W||pv==='wompi'&&r.pack==='retake'?'':''}</div>${provSel}
@@ -2137,7 +2143,7 @@ function renderPay(){return head()+`<div class="card" style="text-align:center">
 function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};const sub=o.pack==='sub'||o.pack==='pair',n=PACKS[o.pack]||0,now=o.t||Date.now(),w=o.prov==='wompi';
   const row=(a,b)=>`<div class="rcrow"><span>${a}</span><b>${b}</b></div>`;
   const item=o.pack==='pair'?t('pairT'):sub?t('memT'):o.pack==='retake'?t('rtItem'):(n===1?t('buy1'):t('buy'+n));
-  const rows=o.trial?row(t('rcItem'),esc(t('trialItem')))+row(t('rcPaid'),'$0.00')+row(t('rcDate'),dFmt(now))+row(t('rcTrialEnds'),dFmt(now+7*864e5))+row(t('rcFirst'),'$2.99 · '+dFmt(now+7*864e5)):row(t('rcItem'),esc(item))+row(t('rcPaid'),esc(o.amt||''))+row(t('rcDate'),dFmt(now))+(sub?row(t('rcStarts'),dFmt(now))+row(w?t('rcEnds'):t('rcNext'),dFmt(now+30*864e5)):(o.code?'':row(t('rcAdded'),t('rcCr',{n}))));
+  const rows=o.trial?row(t('rcItem'),esc(t('trialItem')))+row(t('rcPaid'),'$0.00')+row(t('rcDate'),dFmt(now))+row(t('rcTrialEnds'),dFmt(now+7*864e5))+row(t('rcFirst'),'$2.99 · '+dFmt(now+7*864e5)):row(t('rcItem'),esc(item))+row(t('rcPaid'),esc(o.amt||''))+row(t('rcDate'),dFmt(now))+(sub?row(t('rcStarts'),dFmt(now))+row(w?t('rcEnds'):t('rcNext'),dFmt(now+30*864e5)):(o.code?'':row(t('rcAdded'),o.pack==='retake'?t('rcRt'):t('rcCr',{n}))));
   const note=o.trial?t('rcTrial'):sub?(w?t('rcSubW'):t('rcSub')):t('rcPack');
   return head()+`<div class="card rc"><div class="rcok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${t('paidT')}</h2><p class="sm">${t('rcThanks')}</p><div class="rcbox">${rows}</div><p class="sm rcnote">${note}</p><p class="sm rcnote">${t('rcMail',{p:w?'Wompi':'Stripe'})}</p></div>
   <p class="sm rchelp">${t('rcHelp')}<br><a href="tel:+18557700200">(855) 770-0200</a> · <a href="mailto:support@oneworldlabs.ai">support@oneworldlabs.ai</a></p><div class="bar"><div><button class="btn" data-a="paidgo">${t('paidGo')}</button></div></div>`+foot()}
@@ -2173,7 +2179,7 @@ function packPicker(code){const sel=S.pk||'one';const main=['one','three','five'
   return `<div class="pkw" role="radiogroup" aria-label="${esc(t('pkT'))}">${main.map(tile).join('')}</div>${go}${payInfo(false)}`}
 function renderPacks(){return head()+`<div class="card"><h3>${t('pkT')}</h3><p class="sm">${t('pkSub')}</p>${packPicker(null)}</div><div class="bar"><div><button class="btn ghost" data-a="packsback">${t('back')}</button></div></div>`+foot()}
 const avatar=(p,cls)=>p&&p.photo?`<img class="av ${cls||''}" src="${p.photo}" alt="">`:`<span class="av ${cls||''}">${esc(((p&&p.name)||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;
-function photoCard(P){return `<div class="card photoc">${avatar(P,'lg')}<div class="phtx"><h3>${t(P.photo?'phChange':'phAdd')}</h3><p class="sm">${t('phSub')}</p><label class="btn sm2 phbtn">${t(P.photo?'phChangeBtn':'phAddBtn')}<input type="file" id="phf" accept="image/*" hidden></label>${P.photo?`<button class="tlink" data-a="phdel">${t('phRemove')}</button>`:''}</div></div>`}
+function photoCard(P){const A=S.acct;if(A&&A.full_name){const ph=P.photo||A.photo_url,sb=[A.category?A.category.charAt(0).toUpperCase()+A.category.slice(1):'',A.location].filter(Boolean).map(esc).join(' · ');return `<div class="card photoc">${avatar({photo:ph,name:A.full_name},'lg')}<div class="phtx"><h3>${esc(A.full_name)}</h3>${sb?`<p class="sm">${sb}</p>`:''}${ph?'':`<label class="btn sm2 phbtn">${t('phAddBtn')}<input type="file" id="phf" accept="image/*" hidden></label>`}</div></div>`}return `<div class="card photoc">${avatar(P,'lg')}<div class="phtx"><h3>${t(P.photo?'phChange':'phAdd')}</h3><p class="sm">${t('phSub')}</p><label class="btn sm2 phbtn">${t(P.photo?'phChangeBtn':'phAddBtn')}<input type="file" id="phf" accept="image/*" hidden></label>${P.photo?`<button class="tlink" data-a="phdel">${t('phRemove')}</button>`:''}</div></div>`}
 function connRows(P){const rows=[];Object.values(db.invites).forEach(i=>{if(i.owner===P.id){const pr=i.invitee?db.profiles[i.invitee]:null;rows.push({photo:pr&&pr.photo,code:i.code,name:i.label||'—',kind:i.kind||'partner',sent:!!i.sent||!!i.invitee,started:!!i.invitee,done:!!(pr&&pr.complete)})}else if(i.invitee===P.id){const o=db.profiles[i.owner];rows.push({photo:o&&o.photo,code:i.code,name:(o&&o.name)||i.label||'—',kind:i.kind||'partner',sent:true,started:true,done:!!(o&&o.complete),recv:true})}});return rows.sort((x,y)=>(y.done-x.done))}
 function renderConn(){const P=S.me;const rows=connRows(P);const cr=(db.wallet.credits||{})[P.id]||0;S.cn=S.cn||{sel:null,stage:null};const C=S.cn;
   if(C.sel&&!rows.some(r=>r.code===C.sel&&r.done))C.sel=null;
@@ -2364,7 +2370,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gsopen'){if(d.id==='cc'&&S.gt)gateRead();const g=GS[d.id];if(g){S.gs=Object.assign({id:d.id},g);S.keepScroll=true;render()}return}
   if(a==='gsx'){if(e.target.closest('.gopt'))return;S.gs=null;S.keepScroll=true;render();return}
   if(a==='gspick'){const g=S.gs;S.gs=null;if(g){if(g.act==='mk'){S.me.mk[g.k]=Number(d.v);persist()}else if(g.act==='invk'){S.invKind=d.v}else if(g.act==='pk'){if(d.v==='three')S.pk='three';else if(S.pk==='three')S.pk='one'}else if(g.act==='cc'){gateRead();S.gt.cc=d.v}}S.keepScroll=true;render();return}
-  if(a==='start'){if(S.me){S.screen=S.me.complete?'done':'step'}else{const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name&&!S.setup.name)S.setup.name=firstName(SES.user.name);if(o){if(o.seek!=='any')S.setup.gender=o.seek;S.setup.seek=o.gender}S.screen='setup'}render();return}
+  if(a==='start'){if(S.me){if(S.me.complete)S.screen='done';else if(!S.me.step&&!(S.me.must||[]).length){S.setup=S.me;S.screen='setup'}else S.screen='step'}else{const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name&&!S.setup.name)S.setup.name=firstName(SES.user.name);if(o){if(o.seek!=='any')S.setup.gender=o.seek;S.setup.seek=o.gender}S.screen='setup'}render();return}
   if(a==='theme'){ls.set('om_theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();render();return}
   if(a==='mic'){startMic(d.t);return}
   if(a==='rvok'){S.me.rvTip=S.me.rvTip||{};S.me.rvTip[S.revise]=1;S.revise=null;persist();S.keepScroll=true;render();return}
@@ -2421,7 +2427,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='next'){nextStep();return}if(a==='prev'){S.goBack=1;if(S.dfin){S.dfin=0;S.dslide='inl';S.keepScroll=true;render();return}prevStep();return}
   if(a==='retake'){S.rtk=true;S.keepScroll=true;render();return}
   if(a==='rtkx'){if(e.target.closest('.cfm')&&!e.target.closest('[data-a=rtkx]'))return;S.rtk=false;S.keepScroll=true;render();return}
-  if(a==='rtkyes'){const P=S.me,fr=newProfile();if(!rtOK(P)){S.rtk=false;render();return}P.rtCredit=Math.max(0,(P.rtCredit||0)-1);P.past=(P.past||[]).concat({t:Date.now(),iq:iqExact(P)});['must','nice','deal','tol','bring','imp','points','pointsDone','dil','custom','mk','mkd','soc','step','complete'].forEach(k=>{P[k]=fr[k]});['neu','impLv','impWork','sortHist','tips','iqBank','plan'].forEach(k=>{delete P[k]});S.rtk=false;S.dq=0;S.coach=null;S.screen='step';persist();render();return}
+  if(a==='rtkyes'){const P=S.me,fr=newProfile();if(!rtOK(P)){S.rtk=false;render();return}P.rtCredit=Math.max(0,(P.rtCredit||0)-1);P.past=(P.past||[]).concat({t:Date.now(),iq:iqExact(P)});['must','nice','deal','tol','bring','imp','points','pointsDone','dil','custom','mk','mkd','soc','step','complete'].forEach(k=>{P[k]=fr[k]});['neu','impLv','impWork','sortHist','tips','iqBank','plan'].forEach(k=>{delete P[k]});S.rtk=false;S.dq=0;S.coach=null;S.setup=P;S.screen='setup';persist();render();return}
   if(a==='rvgo'){S.screen='done';S.tab='me';render();return}
   if(a==='editme'){S.setup=S.me;S.screen='setup';render();return}
   if(a==='restart'){e.preventDefault();if(!confirm(t('restartQ')))return;S.setup=S.me;S.screen='setup';render();return}
@@ -2519,7 +2525,7 @@ if(EMBED){document.documentElement.classList.add('embed');
  const toTab=tb=>{if(!tb)return;if(tb==='settings'||tb==='me'||tb==='today'||tb==='matches'||tb==='conn'){if(S.me&&S.me.complete&&(S.screen==='done'||S.screen==='home')){S.tab=tb==='settings'?'settings':tb;S.screen='done';render()}}};
  window.addEventListener('message',ev=>{const m=ev.data;if(!m||m.om!==true)return;
   if(m.type==='tab'){S.wantTab=m.tab;toTab(m.tab)}
-  if(m.type==='session'&&m.access_token){SES=m;db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang){S.lang=normLang(m.lang);if(S.me)S.me.lang=S.lang}save();
+  if(m.type==='session'&&m.access_token){SES=m;setTimeout(loadAcct,50);db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang){S.lang=normLang(m.lang);if(S.me)S.me.lang=S.lang}save();
    fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
     if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=m.lang?normLang(m.lang):(S.me.lang||S.lang);S.me.lang=S.lang;if(!S.me.complete&&(S.screen==='setup'||S.screen==='home'))S.screen='step'}
     if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.wantTab&&['settings','me','today','matches','conn'].includes(S.wantTab)?S.wantTab:(S.tab==='me'?'today':S.tab);S.screen=needTrial(S.me)?'trial':'done'}}
