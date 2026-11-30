@@ -648,7 +648,10 @@ a{color:var(--hue);text-decoration:underline;text-underline-offset:2px}
 html.embed body::before{display:none}
 html.embed #app{max-width:none;padding:0 0 8px}
 html.embed .tipbg,html.embed .drawerbg{top:var(--vt,0px);bottom:auto;height:var(--vh,100vh)}
-html.embed .toast{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 96px);transform:translate(-50%,-100%)}
+/* Max 29 Nov: the Step 6 Got it / Entendido button sat below the iframe edge. The sheet scrolls and centres only when it fits, so a short iframe can never hide the button. (orchestrator b8f9241, kept verbatim) */
+html.embed .tipbg{overflow-y:auto;align-content:safe center;max-height:100%}
+html.embed .tipcard{max-height:none;margin:auto}
+html.embed .toast{bottom:auto;top:calc(var(--vt,0px) + var(--vh,100vh) - 180px)}
 
 html.embed .setuph{display:none}
 
@@ -1648,7 +1651,7 @@ function poolItems(p){
   const f=p==='deal'?ok:p==='tol'?n=>ok(n)&&(n[5]==='beh'||n[5]==='fact'):n=>ok(n)&&n[5]==='beh';
   return NEGS.filter(f).map(r=>({id:r[0],n:S.lang==='es'?r[3]:r[1],d:S.lang==='es'?r[4]:r[2],safety:r[5]==='safety'}))}
 const newProfile=o=>Object.assign({id:uid(),name:'',lang:S.lang,gender:'woman',seek:'man',kids:0,wantsKids:'open',must:[],nice:[],deal:[],tol:[],bring:{},imp:[],points:{},pointsDone:false,dil:{},scen:[],custom:{},mk:{single:0},soc:{},coach:{log:{},points:0},step:0,complete:false,history:[]},o||{});
-const EMBED=/[?&]embed=1/.test(location.search);let SES=null;const normLang=l=>/^(es|co|mx|ar|cl|pe|ec|ve|uy|py|bo|cr|pa|do|gt|hn|ni|sv|cu|pr)(-|$)/i.test(String(l||''))?'es':'en';const URLLANG=(()=>{try{return new URLSearchParams(location.search).get('lang')}catch(e){return null}})();
+const EMBED=/[?&]embed=1/.test(location.search);let SES=null;const normLang=l=>/^(es|co|mx|ar|cl|pe|ec|ve|uy|py|bo|cr|pa|do|gt|hn|ni|sv|cu|pr)(-|$)/i.test(String(l||''))?'es':'en';const URLLANG=(()=>{try{return new URLSearchParams(location.search).get('lang')}catch(e){return null}})();if(EMBED&&URLLANG)S.lang=normLang(URLLANG);
 const embAcct=()=>{if(!(EMBED&&SES&&S.me&&!S.me.acct))return;const u=SES.user||{},ph=u.phone?('+'+String(u.phone).replace(/\D/g,'')):'',nm=(u.name||S.me.name||'').trim().split(/\s+/);S.me.acct={first:nm[0]||'',last:nm.slice(1).join(' '),phone:ph,email:u.email||'',via:ph?'phone':'email',uid:u.id||'',loc:'',cc:/^\+57/.test(ph)?'CO':'US',at:Date.now()}};
 let stT=null;const stUp=()=>{if(!(db.auth&&db.auth.a&&S.me))return;clearTimeout(stT);stT=setTimeout(()=>{const b={me:S.me,wallet:db.wallet,profiles:Object.fromEntries(Object.entries(db.profiles).slice(0,40)),invites:db.invites};fetch(ONEID+'/rest/v1/rpc/match_state_put',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+db.auth.a},body:JSON.stringify({b})}).catch(()=>{});try{if(iqFinal(S.me))fetch(ONEID+'/rest/v1/rpc/match_score_put',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+db.auth.a},body:JSON.stringify({p_score:iq(S.me)})}).catch(()=>{})}catch(e){}},1200)};
 const me=()=>S.me;const persist=()=>{embAcct();db.profiles[S.me.id]=S.me;save();stUp()};
@@ -1695,7 +1698,7 @@ function tog(k,id){const P=S.me,st=stOf(k),before=iq(P);
   if(k==='must'&&i>=0)delete P.points[id];P.pointsDone=false;persist()}
 // ---------- render helpers ----------
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
-try{S.flag=ls.get('om_flag')||null;if(S.flag&&(S.flag==='co'?'es':S.flag)!==S.lang)S.flag=null}catch(_){}
+try{S.flag=ls.get('om_flag')||null;if(EMBED&&URLLANG)S.flag=URLLANG;if(S.flag&&(S.flag==='co'?'es':S.flag)!==S.lang)S.flag=null}catch(_){}
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function parentDark(){try{return window.parent!==window&&window.parent.document.documentElement.classList.contains('dark')}catch(e){return false}}
 function applyTheme(){let v=ls.get('om_theme');if(v!=='light'&&v!=='dark')v='light';if(EMBED)v=parentDark()?'dark':'light';document.documentElement.setAttribute('data-theme',v);document.documentElement.style.colorScheme=v;return v}
@@ -2431,7 +2434,7 @@ if(EMBED){document.documentElement.classList.add('embed');
   if(m.type==='tab'){S.wantTab=m.tab;toTab(m.tab)}
   if(m.type==='session'&&m.access_token){SES=m;db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang){S.lang=normLang(m.lang);if(S.me)S.me.lang=S.lang}save();
    fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
-    if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=m.lang?normLang(m.lang):(S.me.lang||S.lang);S.me.lang=S.lang}
+    if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=m.lang?normLang(m.lang):(S.me.lang||S.lang);S.me.lang=S.lang;if(!S.me.complete&&(S.screen==='setup'||S.screen==='home'))S.screen='step'}
     if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.wantTab&&['settings','me','today','matches','conn'].includes(S.wantTab)?S.wantTab:(S.tab==='me'?'today':S.tab);S.screen=needTrial(S.me)?'trial':'done'}}
     SES.ready=1;fillName();render()}).catch(()=>{SES.ready=1;fillName();render()})}});
  const postT=()=>{try{window.parent.postMessage({om:true,type:'title',title:(S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'')},'*')}catch(e){}};let lastT=null;const postT2=()=>{const x=S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'';if(x!==lastT){lastT=x;postT()}};setInterval(postT2,400);
