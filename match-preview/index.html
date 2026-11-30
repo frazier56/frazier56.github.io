@@ -695,6 +695,12 @@ html.embed .setuph{display:none}
 .board.fin .swstage{margin:0}.board.fin .alldone p{line-height:1.35}.board.fin .alldone b{margin-bottom:2px}.board.fin .bn{margin-top:2px}
 @media(max-width:340px){html .board .zone .zh{letter-spacing:0;padding:6px 8px;gap:3px;font-size:10.5px}html .board .zone .zh em{font-size:10.5px}}
 @media(max-width:300px){html .board .zone .zh{padding:6px 6px;gap:2px;font-size:10px}html .board .zone .zh em{font-size:10px}}
+
+/* score row: ring beside title, description full width */
+.srow.srh{display:grid;grid-template-columns:68px 1fr;column-gap:12px;row-gap:2px;align-items:center;padding:8px 0}
+.srow.srh .dnw{grid-row:1;grid-column:1;margin:0}
+.srow.srh .stt{grid-row:1;grid-column:2;font-size:17px;color:var(--tx)}
+.srow.srh .sdef{grid-column:1/-1;grid-row:2;margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1948,7 +1954,7 @@ const acc=(k,title,sum,body)=>`<section class="acc ${S.open[k]?'open':''}"><butt
 const tile=(k,l,v,sub,tone)=>`<button class="tile ${tone||''}" data-a="acc" data-k="${k}" data-jump="1"><small>${l}</small><div class="dnw">${donut(v,84)}</div>${sub?`<small class="ts">${sub}</small>`:''}</button>`;
 const srow=(title,v,label,desc,more,k)=>`<div class="srow"><div class="dnw">${donut(v,76)}</div><div class="stx"><b>${title}</b>${label?`<em>${label}</em>`:''}<p>${desc}</p>${more?`<button class="lnk" data-a="acc" data-k="${k}" aria-expanded="${!!S.open[k]}">${S.open[k]?t('hideB'):t('howBuilt')}</button>`:''}</div></div>${more&&S.open[k]?`<div class="srmore">${more}</div>`:''}`;
 const ladder=(q)=>{const L=[['explorer','0–34'],['grounded','35–59'],['strategist','60–79'],['expert','80–100']],cur=iqTitle(q);return `<div class="ldr">${L.map(x=>`<span class="${x[0]===cur?'on':''}"><b>${t('iq_'+x[0])}</b><small>${x[1]}</small></span>`).join('')}</div>`};
-const sc=(title,v,def,body)=>`<div class="srow"><div class="dnw">${donut(v,76)}</div><div class="stx"><b>${title}</b><p>${def}</p></div></div>${body||''}`;
+const sc=(title,v,def,body)=>`<div class="srow srh"><div class="dnw">${donut(v,68)}</div><b class="stt">${title}</b><p class="sdef">${def}</p></div>${body||''}`;
 const DIMS=['outer','inner','steady','eq','goodwill','integrity'];
 const BOT=`<img class="botimg" src="${ROBOTIMG}" alt="">`;
 const tileH=(cls,txt)=>{const m=String(txt).match(/^(.+?[.!?])\s+(.+)$/);return `<div class="tl ${cls}"><b>${esc(m?m[1]:txt)}</b>${m?`<span>${esc(m[2])}</span>`:''}</div>`};
@@ -2278,10 +2284,11 @@ function renderGate(){const G=S.gt=S.gt||{cc:'US',st:0,f:'',l:'',ph:'',em:'',loc
 function gateRead(){const G=S.gt,v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
   if(G.st===0){G.f=v('g-f');G.l=v('g-l');if(document.getElementById('g-p'))G.ph=v('g-p');if(document.getElementById('g-e'))G.em=v('g-e')}if(G.st===2)G.loc=v('g-loc')}
 // ---------- main render ----------
-function render(){document.body.classList.remove('hidebars');try{document.documentElement.lang=S.lang==='es'?'es':'en'}catch(e){}if(EMBED&&LOADWAIT&&!S.me&&!(SES&&SES.ready)){document.getElementById('app').innerHTML='<div style="min-height:70vh" aria-busy="true"></div>';return}if(EMBED&&S.screen==='home'&&!S.invite){if(S.me){S.screen=S.me.complete?'done':'step'}else{S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name)S.setup.name=firstName(SES.user.name);S.screen='setup'}}const y=window.scrollY;const root=document.getElementById('app');let h='';
+const curY=()=>{try{if(EMBED&&window.frameElement)return Math.max(0,-window.frameElement.getBoundingClientRect().top+72)}catch(e){}return window.scrollY};const setY=v=>{window.scrollTo(0,v);if(!EMBED)return;if(v===0){try{window.parent.postMessage({om:true,type:'top'},'*')}catch(e){}}try{const fe=window.frameElement;if(fe){const r=fe.getBoundingClientRect().top;window.parent.scrollTo(0,Math.max(0,window.parent.scrollY+r+v-72));return}}catch(e){}try{window.parent.postMessage({om:true,type:'top'},'*')}catch(e){}};window.addEventListener('scroll',()=>{window.__sy=curY()},{passive:true});try{window.parent.addEventListener('scroll',()=>{window.__sy=curY()},{passive:true})}catch(e){}
+function render(){window.__sy=curY();document.body.classList.remove('hidebars');try{document.documentElement.lang=S.lang==='es'?'es':'en'}catch(e){}if(EMBED&&LOADWAIT&&!S.me&&!(SES&&SES.ready)){document.getElementById('app').innerHTML='<div style="min-height:70vh" aria-busy="true"></div>';return}if(EMBED&&S.screen==='home'&&!S.invite){if(S.me){S.screen=S.me.complete?'done':'step'}else{S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name)S.setup.name=firstName(SES.user.name);S.screen='setup'}}const y=window.scrollY;const root=document.getElementById('app');let h='';
   if(S.screen==='home')h=renderHome();else if(S.screen==='setup')h=renderSetup();else if(S.screen==='think')h=renderThink();else if(S.screen==='gate')h=renderGate();else if(S.screen==='done')h=renderDone();else if(S.screen==='trial')h=renderTrial();else if(S.screen==='match')h=renderMatch();else if(S.screen==='review')h=renderReview();else if(S.screen==='packs')h=renderPacks();else if(S.screen==='teaser')h=renderTeaser();else if(S.screen==='reveal')h=renderReveal();else if(S.screen==='pay')h=renderPay();else if(S.screen==='paid')h=renderPaid();else if(S.screen==='terms')h=renderTerms();
   else{const i=S.me.step,st=STEPS[i];h=st.kind==='pick'?(st.k==='imp'?renderTwo(i,'imp'):renderPick(i)):st.kind==='bring'?renderBring(i):st.kind==='market'?renderMarket(i):st.kind==='sort'?renderSort(i):st.kind==='social'?renderSocial(i):st.kind==='points'?renderPoints(i):renderDil(i)}
-  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'')+(S.nameQ?nameQHtml():'');{const sg=S.screen+'|'+(S.me?S.me.step:'')+'|'+(S.sub||'');const chg=window.__sg!==undefined&&window.__sg!==sg;window.__sg=sg;if(chg)S.keepScroll=false;window.scrollTo(0,S.keepScroll?y:0);if(chg&&EMBED){try{window.parent.postMessage({om:true,type:'top'},'*')}catch(e){}}}S.keepScroll=false;document.title='OneSocial · '+t('tagline');if(S.screen==='gate')tsMount();mpAnim()}
+  root.className=(S.screen==='done'?'wide':'');document.body.classList.toggle('tipopen',!!S.tip);root.innerHTML=h+(S.tip?tipHtml():'')+(S.revise?reviseHtml():'')+(S.nameQ?nameQHtml():'');{const sg=[S.screen,S.me?S.me.step:'',S.sub||'',S.tab||'',S.tph||'',S.rq||0,S.mq||0,S.sq||0,S.dq||0,S.dfin||0,S.mqd?1:0,S.sqd?1:0,S.cn&&S.cn.stage||'',S.order||''].join('|');const chg=window.__sg!==undefined&&window.__sg!==sg;if(chg)S.keepScroll=false;const mem=S.sm||(S.sm={});const tgt=(chg&&S.goBack&&mem[sg]!=null)?mem[sg]:0;if(window.__sg!==undefined&&window.__sg!==sg)mem[window.__sg]=window.__sy||0;window.__sg=sg;S.goBack=false;if(chg)setY(tgt);else window.scrollTo(0,S.keepScroll?y:0)}S.keepScroll=false;document.title='OneSocial · '+t('tagline');if(S.screen==='gate')tsMount();mpAnim()}
 const TIPS=['must','market','deal','bring','social'];
 const ROBOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.5" fill="var(--hue)"/><rect x="10" y="14" width="44" height="36" rx="13" fill="var(--glass2)" stroke="var(--hue)" stroke-width="3"/><g class="eyes"><circle cx="24" cy="31" r="4.5" fill="var(--hue)"/><circle cx="40" cy="31" r="4.5" fill="var(--hue)"/></g><path d="M25 41q7 6 14 0" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="6" height="12" rx="3" fill="var(--hue)"/><rect x="54" y="27" width="6" height="12" rx="3" fill="var(--hue)"/></svg>';
 function nameQHtml(){const q=S.nameQ;return `<div class="tipbg"><div class="tipcard gcard" role="dialog" aria-modal="true"><div class="tiphd"><img class="botimg" src="${ROBOTIMG}" alt=""><div class="bubble">${t('nqT')}</div></div><p>${t('nqB',{a:esc(q.b),b:esc(q.a)})}</p><div class="tipbtns nq"><button class="btn" data-a="nmq" data-v="acct">${t('nqUse',{n:esc(q.a)})}</button><button class="btn ghost" data-a="nmq" data-v="test">${t('nqUse',{n:esc(q.b)})}</button></div></div></div>`}
@@ -2318,7 +2325,7 @@ function nextStep(){const P=S.me;P.tips=P.tips||{};const cs=STEPS[P.step];P.iqBa
 function advance(){const P=S.me;let i=P.step+1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i++;S.coach=null;
   if(i>=STEPS.length){P.complete=true;snapshot(P);if(S.invite)attach(S.invite,P);S.tab='me';S.dfin=0;S.screen='think';persist();render();setTimeout(()=>{if(S.screen==='think'){if(!P.acct){S.screen='teaser';render();return}if(needTrial(P)){S.screen='trial';render();window.scrollTo(0,0);return}S.screen='reveal';render();runReveal()}},2900);return}
   P.step=i;S.dfin=0;S.dq=0;S.mq=0;S.sq=0;S.rq=0;S.mqd=undefined;S.sqd=undefined;S.tph='pick';persist();render()}
-function prevStep(){const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.setup=P;S.screen='setup'}else{P.step=i;S.mq=0;S.sq=0;S.rq=0;S.mqd=undefined;S.sqd=undefined;S.tph='pick'}persist();render()}
+function prevStep(){S.goBack=1;const P=S.me;let i=P.step-1;if(STEPS[i]&&STEPS[i].k==='points'&&!P.must.length)i--;S.coach=null;if(i<0){S.setup=P;S.screen='setup'}else{P.step=i;S.mq=0;S.sq=0;S.rq=0;S.mqd=undefined;S.sqd=undefined;S.tph='pick'}persist();render()}
 function demoPartner(code){const inv=db.invites[code];const o=db.profiles[inv.owner];const rr=a=>a[Math.floor(Math.random()*a.length)];
   const tr=TRAITS.map(x=>x[0]),beh=NEGS.filter(n=>n[5]==='beh').map(n=>n[0]);const sh=(a,n)=>a.slice().sort(()=>Math.random()-.5).slice(0,n);
   const must=sh(tr,6),bring={};sh(tr,8).forEach(i=>bring[i]=1+Math.floor(Math.random()*3));const dil={};o.scen.forEach(s=>dil[s]=Math.floor(Math.random()*3));
@@ -2344,11 +2351,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='sub'){S.sub=d.v;if(d.v==='csub'||d.v==='cpair'){S.tab='today';S.screen='done'}if(d.v==='shape'){S.shTab='str';S.shSel=null}render();window.scrollTo(0,0);return}
   if(a==='xp'){S.xp=!S.xp;S.keepScroll=true;render();return}
   if(a==='ccy'){S.ccy=d.v;S.flagMenu=false;ls.set('om_ccy',d.v);fxLoad();render();return}
-  if(a==='subx'){S.sub=null;render();window.scrollTo(0,0);return}
+  if(a==='subx'){S.goBack=1;S.sub=null;render();return}
   if(a==='shtab'){S.shTab=d.v;S.shSel=null;S.keepScroll=true;render();return}
   if(a==='shsel'){const sp=socialProfile(S.me.soc);if(sp){const v=dimVals(sp),ks=DIMS.filter(k=>v[k]!=null).sort((x,y)=>v[y]-v[x]);S.shTab=ks.slice(0,3).includes(d.k)?'str':'gro';S.shSel=d.k}S.keepScroll=true;render();return}
   if(a==='tab'){if(S.cn)S.cn.stage=null;S.sub=null;stopMic();S.tab=d.v;S.savedMsg=null;render();return}
-  if(a==='backm'){S.screen='done';S.tab='matches';render();return}
+  if(a==='backm'){S.goBack=1;S.screen='done';S.tab='matches';render();return}
   if(a==='soc'){S.me.soc[d.id]=Number(d.v);persist();S.keepScroll=true;render();return}
   if(a==='mood'){S.ci=S.ci||{};S.ci.mood=d.v;S.ci.note=document.getElementById('cnote').value;S.keepScroll=true;render();return}
   if(a==='didit'){S.ci=S.ci||{};S.ci.done=d.v;S.ci.note=document.getElementById('cnote').value;S.keepScroll=true;render();return}
@@ -2375,19 +2382,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='spread'){const P=S.me,n=P.must.length;const base=Math.floor(100/n/5)*5;P.must.forEach(id=>P.points[id]=base);let rem=100-base*n,j=0;while(rem>0){P.points[P.must[j%n]]+=5;rem-=5;j++}P.pointsDone=true;persist();S.keepScroll=true;render();return}
   if(a==='dil'){const P=S.me;P.dil[d.id]=Number(d.v);persist();S.keepScroll=true;render();const q=S.dq||0;
     if(q<P.scen.length-1){const c=document.getElementById('dqc');setTimeout(()=>{if(c)c.classList.add('outl');setTimeout(()=>{S.dq=q+1;S.dslide='inr';S.keepScroll=false;render()},230)},260)}else{const c=document.getElementById('dqc');setTimeout(()=>{if(c)c.classList.add('outl');setTimeout(()=>{S.dfin=1;S.keepScroll=true;render()},230)},260)}return}
-  if(a==='dprev'){S.dfin=0;S.dq=Math.max(0,(S.dq||0)-1);S.dslide='inl';S.keepScroll=true;render();return}
+  if(a==='dprev'){S.goBack=1;S.dfin=0;S.dq=Math.max(0,(S.dq||0)-1);S.dslide='inl';S.keepScroll=true;render();return}
   if(a==='teasergo'){S.screen='gate';S.gt=null;const nn=(S.me&&S.me.name||'').trim();if(nn&&!['Me','Yo'].includes(nn))S.gt={cc:'US',st:0,f:nn.split(/\s+/)[0],l:nn.split(/\s+/).slice(1).join(' '),ph:'',em:'',loc:'',err:''};render();return}
   if(a==='teaserback'){S.dfin=0;S.screen='step';S.me.complete=false;S.dq=S.me.scen.length-1;render();return}
   if(a==='mkans'){const P=S.me;P.mk[d.k]=Number(d.v);(P.mkd=P.mkd||{})[d.k]=1;persist();S.keepScroll=true;render();cqAdv('mq',mkOrd(P).length);return}
   if(a==='socans'){S.me.soc[d.id]=Number(d.v);persist();S.keepScroll=true;render();cqAdv('sq',SOCIAL_IDS.length);return}
   if(a==='cqedit'){const n=d.c==='mq'?mkOrd(S.me).length:SOCIAL_IDS.length;S[d.c+'d']=false;S[d.c]=n-1;S.dslide='inl';S.keepScroll=true;render();return}
-  if(a==='cqprev'){S[d.c]=Math.max(0,(S[d.c]||0)-1);S.dslide='inl';S.keepScroll=false;render();return}
+  if(a==='cqprev'){S.goBack=1;S[d.c]=Math.max(0,(S[d.c]||0)-1);S.dslide='inl';S.keepScroll=false;render();return}
   if(a==='cqnext'){S[d.c]=(S[d.c]||0)+1;S.dslide='inr';S.keepScroll=false;render();return}
   if(a==='tpnext'){const P=S.me,kind=STEPS[P.step].k,n=tpSel(P,kind).length;if(S.tph!=='rate'){if(!n){nextStep();return}S.tph='rate';S.rq=0;S.keepScroll=false;render();return}
     if((S.rq||0)<n-1){S.rq=(S.rq||0)+1;S.dslide='inr';S.keepScroll=false;render();return}nextStep();return}
-  if(a==='tpback'){if(S.tph==='rate'){if((S.rq||0)>0){S.rq--;S.dslide='inl'}else S.tph='pick';S.keepScroll=false;render();return}prevStep();return}
+  if(a==='tpback'){S.goBack=1;if(S.tph==='rate'){if((S.rq||0)>0){S.rq--;S.dslide='inl'}else S.tph='pick';S.keepScroll=false;render();return}prevStep();return}
   if(a==='nmq'){const q=S.nameQ,G=S.gt;if(q&&G){if(d.v==='acct'){S.me.name=q.a}else{G.f=q.b}G.nameOk=1;S.nameQ=null;S.keepScroll=true;render();const b=document.querySelector('[data-a=gSend]');if(b)b.click()}return}
-  if(a==='next'){nextStep();return}if(a==='prev'){if(S.dfin){S.dfin=0;S.dslide='inl';S.keepScroll=true;render();return}prevStep();return}
+  if(a==='next'){nextStep();return}if(a==='prev'){S.goBack=1;if(S.dfin){S.dfin=0;S.dslide='inl';S.keepScroll=true;render();return}prevStep();return}
   if(a==='retake'){S.rtk=true;S.keepScroll=true;render();return}
   if(a==='rtkx'){if(e.target.closest('.cfm')&&!e.target.closest('[data-a=rtkx]'))return;S.rtk=false;S.keepScroll=true;render();return}
   if(a==='rtkyes'){const P=S.me,fr=newProfile();if(!rtOK(P)){S.rtk=false;render();return}P.rtCredit=Math.max(0,(P.rtCredit||0)-1);P.past=(P.past||[]).concat({t:Date.now(),iq:iqExact(P)});['must','nice','deal','tol','bring','imp','points','pointsDone','dil','custom','mk','mkd','soc','step','complete'].forEach(k=>{P[k]=fr[k]});['neu','impLv','impWork','sortHist','tips','iqBank','plan'].forEach(k=>{delete P[k]});S.rtk=false;S.dq=0;S.coach=null;S.screen='step';persist();render();return}
@@ -2438,8 +2445,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='cnback'){S.cn.stage=null;render();return}
   if(a==='cnuse'){const w=db.wallet;w.credits=w.credits||{};if((w.credits[S.me.id]||0)>0){w.credits[S.me.id]--;unlockFor(d.code);save();S.cn.stage=null;S.matchCode=d.code;S.screen='match';render();window.scrollTo(0,0)}return}
   if(a==='packs'){S.back='done';S.screen='packs';S.pk=S.pk||'one';render();window.scrollTo(0,0);return}
-  if(a==='packsback'){S.screen='done';S.tab='conn';render();return}
-  if(a==='revcancel'){S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
+  if(a==='packsback'){S.goBack=1;S.screen='done';S.tab='conn';render();return}
+  if(a==='revcancel'){S.goBack=1;S.screen=S.back&&S.back!=='review'?S.back:'done';S.rev=null;render();return}
   if(a==='exdone'){const P=S.me,pl=planOf(P),ex=todayEx();if(!coachOn(P)&&Object.keys(pl.done).length>=FREE_DAYS)return;if(pl.last===dayKey()||pl.done[ex[0]])return;pl.done[ex[0]]=Date.now();pl.last=dayKey();if(Object.keys(pl.done).length>=PLEN&&!pl.earned){pl.earned=true;P.rtCredit=(P.rtCredit||0)+1;toast(t('plEarnedToast'))}persist();S.keepScroll=true;render();return}
   if(a==='prov'){S.prov=d.v==='wompi'?'wompi':'stripe';render();return}
   if(a==='rvagree'){const key=S.rev.pack+'|'+(S.rev.code||'')+'|'+provOf();S.rvAgree=S.rvAgree===key?null:key;if(S.rvAgree)S.rvErr=false;render();return}
@@ -2453,7 +2460,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     function reauth(){const ac=P.acct||{};S.reauth=true;S.gt={cc:ac.cc||'US',st:0,f:ac.first||'',l:ac.last||'',ph:'',em:ac.email||'',loc:ac.loc||'',err:'',m:ac.via||'phone'};S.screen='gate';render();toast(t('payNoSess'))}
     return}
   if(a==='paidtest'){if(DEV&&fulfil(S.order)){S.screen='paid';render()}return}
-  if(a==='paycancel'){S.screen=S.back&&S.back!=='pay'?S.back:'done';render();return}
+  if(a==='paycancel'){S.goBack=1;S.screen=S.back&&S.back!=='pay'?S.back:'done';render();return}
   if(a==='paidgo'){const o=(db.wallet.pending||{})[S.order]||{};if(o.gate){S.screen='reveal';render();runReveal();return}S.screen=S.back==='match'?'match':'done';if(S.back==='packs')S.tab='conn';if(o.pack==='retake')S.tab='me';render();return}
   if(a==='lprenew'){if(!canPay(S.me))return;S.rev={pack:'sub',code:null,trial:false};S.back='done';S.screen='review';render();window.scrollTo(0,0);return}
   if(a==='trialgo'){if(!canPay(S.me))return;S.rev={pack:'sub',code:null,trial:true};S.back='trial';S.screen='review';render();window.scrollTo(0,0);return}
@@ -2467,7 +2474,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     if(A.r){fetch(ONEID+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY},body:JSON.stringify({refresh_token:A.r})}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(x=>{if(x.ok&&x.j.access_token){db.auth={a:x.j.access_token,r:x.j.refresh_token,exp:Date.now()+(x.j.expires_in||3600)*1000-60000};save();go(db.auth.a)}else{S.cxBusy=false;toast(t('payNoSess'))}}).catch(()=>{S.cxBusy=false});return}
     S.cxBusy=false;toast(t('payNoSess'));return}
   if(a==='terms'){S.termsBack=S.screen;S.screen='terms';render();return}
-  if(a==='termsback'){S.screen=S.termsBack||'done';render();return}
+  if(a==='termsback'){S.goBack=1;S.screen=S.termsBack||'done';render();return}
   if(a==='usecredit'){const w=db.wallet;w.credits=w.credits||{};if((w.credits[S.me.id]||0)>0){w.credits[S.me.id]--;unlockFor(d.code);save();render()}return}
   if(a==='promo'){const v=(document.getElementById('promo').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
     if(v===PROMO_NORM){db.wallet.promo[S.me.id]=true;unlockFor(d.code);S.promoMsg='promoOk';save();render()}else{S.promoMsg='promoBad';render()}return}
