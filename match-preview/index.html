@@ -680,6 +680,13 @@ html.embed .setuph{display:none}
 .tray.open .trlist{max-height:1200px}
 .tray .chip.tr,.tray.open .chip.tr{touch-action:pan-y!important}
 .tray,.trh{touch-action:pan-y}
+/* narrow phones: later than the polish rule so it wins; keeps the count inside the header */
+@media(max-width:360px){.board .zone .zh{padding:6px 8px;font-size:12px;letter-spacing:.02em;gap:4px}.board .zone .zh em{font-size:12px}}
+@media(max-width:300px){.board .zone .zh{padding:6px 6px;font-size:11px;letter-spacing:0}.board .zone .zh em{font-size:11px}}
+@media(max-width:430px){.board .zone .zh{padding:6px 10px;font-size:12.5px;letter-spacing:.03em}.board .zone .zh em{font-size:12.5px}}
+@media(max-width:360px){.board .zone .zh{padding:6px 8px;font-size:11.5px;letter-spacing:.01em}.board .zone .zh em{font-size:11.5px}}
+@media(max-width:300px){.board .zone .zh{padding:6px 6px;font-size:10.5px;letter-spacing:0}.board .zone .zh em{font-size:10.5px}}
+@media(max-width:340px){.board .zone .zh{padding:6px 7px;font-size:11px;letter-spacing:0}.board .zone .zh em{font-size:11px}}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
