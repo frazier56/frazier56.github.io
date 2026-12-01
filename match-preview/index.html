@@ -727,6 +727,9 @@ html.embed #app{padding-bottom:8px}
 .g4p.lock{border-color:#C0262C;color:#C0262C}.g4redo{margin-top:6px;width:100%}
 
 .shrme .shrsc{display:flex;align-items:baseline;gap:4px;margin:4px 0 6px}.shrme .shrsc b{font-size:38px;line-height:1;color:var(--acc,#0F9D8A)}.shrme .shrsc span{color:var(--mut)}
+
+.mkc{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:10px 0}.mkc .mkl{flex:1;min-width:0}.mkc .mkrest{white-space:normal;margin:1px 0 0;font-size:12.5px}.mkc .mkcity{margin:2px 0 0;font-size:11.5px;color:var(--mut)}.mkc .mkp{text-align:right;flex:none;align-items:flex-end}.mkc .mkp b{font-size:20px!important;line-height:1}.mkc .mkp small{font-size:10.5px;color:var(--mut)}.mkc .mknote b{font-size:15px}
+.mkc .mknote b{white-space:nowrap}.mkc .mkrest .scope{display:inline;font:800 12px Inter,sans-serif;color:#6D28D9;white-space:normal}.dark .mkc .mkrest .scope{color:#C4B5FD}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1859,7 +1862,7 @@ function renderSetup(){const P=S.setup;const seg=(k,opts)=>`<div class="seg" sty
 function stepHead(i){const st=STEPS[i];const left=Math.max(1,Math.round((STEPS.length-i)*0.85));
   return head()+`<div class="meta"><span>${t('stepOf',{a:i+2,b:STEPS.length+1})}</span><span>${t('minLeft',{n:left})}</span></div><div class="prog"><i style="width:${Math.round(100*(i+2)/(STEPS.length+1))}%"></i></div>
   <h2 style="margin-top:12px">${t(st.k+'_t')}</h2><p class="stsub">${st.k==='market'?t('market_s'):t(st.k+'_s')}</p>
-  ${i===0||st.k==='points'||st.k==='dil'?'':meter()}`}
+  ${i===0||st.k==='points'||st.k==='dil'||st.k==='market'?'':meter()}`}
 const ivf=v=>{const r=Math.round(v*10)/10,i=Math.floor(r);return {i,d:r>=100?0:Math.round((r-i)*10),r}};
 const fmtIq=v=>{const o=ivf(v);return o.r>=100?'100':o.i+(S.lang==='es'?',':'.')+o.d};
 const dnText=v=>{const o=ivf(v);return `<tspan>${o.i}</tspan>`+(o.r>=100?'':`<tspan class="dc" font-size="8" dy="-4">${S.lang==='es'?',':'.'}${o.d}</tspan>`)};
@@ -1991,7 +1994,7 @@ const mkRows=(P)=>{const M=MARKET[P.seek];const ord=MARKET_ORDER.filter(k=>M[k].
 const mkCard=(P)=>{const f=funnel(P.seek,P.mk);const last=f[f.length-1];return `<div class="mkl"><span>${t('poolNow')}</span><b>${pctOnly(last.rem)}</b>${last.rem<500?`<em>${t('oneIn',{n:oneN(last.rem)})}</em>`:''}</div>`};
 const mkBars=P=>{const M=MARKET[P.seek];const f=funnel(P.seek,P.mk);return f.map(x=>`<div class="fun"><div class="r"><span>${x.key==='all'?t('mk_all'):x.key==='single'?esc(S.lang==='es'?M.single[x.idx][1]:M.single[x.idx][0]):t('mk_'+x.key)+' · '+esc(S.lang==='es'?M[x.key][x.idx][1]:M[x.key][x.idx][0])}</span><span>${fmtRem(x.rem)}</span></div><div class="b"><i style="width:${Math.max(.5,x.rem/10)}%"></i></div></div>`).join('')};
 const mkNoteHtml=P=>{const f=funnel(P.seek,P.mk);const last=f[f.length-1];const txt=t('mk_'+marketNote(last.rem));const j=txt.indexOf('. ');const h=j>0?txt.slice(0,j+1):txt,r=j>0?txt.slice(j+2):'';const city=Math.round(last.rem/1000*500000);
-  return `<div class="mknote"><b class="${last.rem<10?'red':''}">${h}</b><span class="scope">${t('scope_'+P.seek)}</span></div>${r?`<p class="mkrest">${r}</p>`:''}<p class="sm" style="margin:6px 0 0">${t('cityLine',{n:city.toLocaleString(S.lang==='es'?'es-CO':'en-US')})}</p>`};
+  return `<div class="mkl"><div class="mknote"><b class="${last.rem<10?'red':''}">${h}</b></div><p class="mkrest">${r?r+' ':''}<span class="scope">${t('scope_'+P.seek)}</span></p><p class="sm mkcity">${t('cityLine',{n:city.toLocaleString(S.lang==='es'?'es-CO':'en-US')})}</p></div><div class="mp mkp">${mpHtml(P)}</div>`};
 const mpHtml=P=>{const f=funnel(P.seek,P.mk).slice(-1)[0];return `<b class="${f.rem<10?'red':''}">${pctOnly(f.rem)}</b><small>${t('poolShort')}</small>${f.rem<500?`<small class="one">${t('oneIn',{n:oneN(f.rem)})}</small>`:''}`};
 function mkUpdate(){const P=S.me;if(!P)return;const n=document.getElementById('mknote');if(n)n.innerHTML=mkNoteHtml(P);const b=document.getElementById('mkbars');if(b)b.innerHTML=mkBars(P);const m=document.querySelector('.meter .mp');if(m)m.innerHTML=mpHtml(P);}
 const mkOrd=P=>{const M=MARKET[P.seek];const o=MARKET_ORDER.filter(k=>M[k].length);o.sort((x,y)=>(M[x].length===1?0:1)-(M[y].length===1?0:1));return o};
@@ -2003,7 +2006,7 @@ function renderMarket(i){const P=S.me,M=MARKET[P.seek],ord=mkOrd(P),n=ord.length
   const cur=(P.mkd&&P.mkd[k])?(P.mk[k]===undefined?-1:P.mk[k]):-2;const anim=S.dslide?' '+S.dslide:'';S.dslide='';
   const opts=M[k].length===1?[[t('bin_'+k+'0'),-1,''],[t('bin_'+k+'1'),0,pctT(M[k][0][2])]]:[[t('noPref'),-1,'']].concat(M[k].map((r,j)=>[es?r[1]:r[0],j,pctT(r[2])]));
   const done=S.mqd===undefined?ord.every(x=>P.mkd&&P.mkd[x]):S.mqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${t('mq_'+k)}</h3><div class="rads ${opts.length>5?'two':''}" role="radiogroup" aria-label="${esc(t('mq_'+k))}">${opts.map(o=>`<button class="rad ${cur===o[1]?'on':''}" role="radio" aria-checked="${cur===o[1]}" data-a="mkans" data-k="${k}" data-v="${o[1]}"><i></i><span>${esc(o[0])}</span>${o[2]?`<em>${o[2]}</em>`:''}</button>`).join('')}</div></div>`;
-  return stepHead(i)+`<div class="card" id="mknote">${mkNoteHtml(P)}</div>`+(done?cqDone('mq'):cqMeta('mq',n,q,cur!==-2)+`<div class="dqwrap">${card}</div>`)+`<p class="sm" style="margin-top:14px">${t('mkNote')}</p><div id="mkbars">${mkBars(P)}</div>`+navBar(i)+foot()}
+  return stepHead(i)+`<div class="card mkc mstick ${S.coach?'pop':''}" id="mknote">${mkNoteHtml(P)}</div>`+(done?cqDone('mq'):cqMeta('mq',n,q,cur!==-2)+`<div class="dqwrap">${card}</div>`)+`<p class="sm" style="margin-top:14px">${t('mkNote')}</p><div id="mkbars">${mkBars(P)}</div>`+navBar(i)+foot()}
 function renderPoints(i){const P=S.me;const tot=pointsTotal();
   return stepHead(i)+`<div class="card ptsleft"><span>${t('remaining')}</span><b style="color:${tot===100?'var(--ok)':'var(--tx)'}">${100-tot}</b></div>`+
    P.must.map(id=>`<div class="pt"><div><b>${esc(traitName(id))}</b></div><div class="st"><button data-a="pt" data-id="${id}" data-v="-5">−</button><span>${P.points[id]||0}</span><button data-a="pt" data-id="${id}" data-v="5">+</button></div></div>`).join('')+
