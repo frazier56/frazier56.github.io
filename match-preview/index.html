@@ -725,6 +725,8 @@ html.embed #app{padding-bottom:8px}
 .g4sh.red.g4s_a{border-color:var(--warn)}.g4s_a{border-color:var(--state)}.g4pl{display:flex;flex-wrap:wrap;gap:6px}
 .g4p{border:1.5px solid var(--line);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 12px;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;text-align:left}
 .g4p.lock{border-color:#C0262C;color:#C0262C}.g4redo{margin-top:6px;width:100%}
+
+.shrme .shrsc{display:flex;align-items:baseline;gap:4px;margin:4px 0 6px}.shrme .shrsc b{font-size:38px;line-height:1;color:var(--acc,#0F9D8A)}.shrme .shrsc span{color:var(--mut)}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1722,6 +1724,9 @@ Object.assign(T.es,{"tgT": "Termine primero su prueba", "tgS": "Esta función se
 Object.assign(T.en,{salesFinal:'All sales are final.'});
 Object.assign(T.es,{salesFinal:'Todas las ventas son definitivas.'});Object.assign(T.en,{lab_deal:'Deal breaker',g4_deal:'Which ones are worse?',g4_must:'Which ones matter more?',g4_deal_w:'Which are the worst of these?',g4_must_w:'Which matter most?',g4_deal_r:'Which could you live with?',g4_must_r:'Which would you still like to have?',g4_pick:'Pick {n}',g4_picked:'{a} of {n} picked',g4_round:'{a} of {b}',g4_back:'Back',g4_next:'Next',g4_done:'Done',g4_rvT:'Check your lists',g4_rvS:'Tap a pill to move it to the next list.',g4_redo:'Start over',g4_locked:'Safety items are always on this list.',g4_full:'That list is full. Move something out first.'});
 Object.assign(T.es,{lab_deal:'No tolerable',g4_deal:'¿Cuáles son peores?',g4_must:'¿Cuáles importan más?',g4_deal_w:'¿Cuáles son las peores?',g4_must_w:'¿Cuáles importan más?',g4_deal_r:'¿Con cuáles podría vivir?',g4_must_r:'¿Cuáles aún le gustaría tener?',g4_pick:'Elija {n}',g4_picked:'{a} de {n} elegidos',g4_round:'{a} de {b}',g4_back:'Atrás',g4_next:'Siguiente',g4_done:'Listo',g4_rvT:'Revise sus listas',g4_rvS:'Toque una etiqueta para pasarla a la siguiente lista.',g4_redo:'Empezar de nuevo',g4_locked:'Los temas de seguridad siempre están en esta lista.',g4_full:'Esa lista está llena. Saque algo primero.'});
+
+Object.assign(T.en,{shrT:'Share my score',shrS:'Share your Social IQ. Only the score is shared, never your answers.',shrBtn:'Share',shrMsg:'My Social IQ on OneSocial is {s}/100. What is yours?',shrCopied:'Link copied'});
+Object.assign(T.es,{shrT:'Compartir mi puntaje',shrS:'Comparte tu IQ social. Solo se comparte el puntaje, nunca tus respuestas.',shrBtn:'Compartir',shrMsg:'Mi IQ social en OneSocial es {s}/100. ¿Cuál es el tuyo?',shrCopied:'Enlace copiado'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1867,7 +1872,7 @@ function canGo(i){const P=S.me,k=STEPS[i].k;if(k==='market')return mkOrd(P).ever
   if(k==='social')return SOCIAL_IDS.every(i=>P.soc&&P.soc[i]!=null);if(k==='points')return P.must.length===0||pointsTotal()===100;if(k==='dil')return P.scen.every(s=>P.dil[s]!=null);return true}
 const pointsTotal=()=>P_sum(S.me.points,S.me.must);const P_sum=(pts,ids)=>ids.reduce((s,id)=>s+(pts[id]||0),0);
 function navBar(i){const last=i===STEPS.length-1;return `<div class="navrow"><button class="btn ghost" data-a="prev">${t('back')}</button><button class="btn" data-a="next" ${canGo(i)?'':'disabled'}>${last?t('finish'):t('next')}</button></div><p class="saved">✓ ${t('savedDev')}</p>`}
-const FEATURES={custom:false};
+const FEATURES={custom:false,g4:/[?&#]g4=1/.test(location.search+location.hash)};
 function customBlock(k){if(!FEATURES.custom)return '';const P=S.me,c=P.custom[k]||[];const st=stOf(k);
   return c.map((x,j)=>`<button class="row on" data-a="delcustom" data-k="${k}" data-j="${j}"><span class="chk"></span><span><b>${esc(x)}</b><small>${t('addNote')}</small></span></button>`).join('')+
   (c.length<5?`<div class="addrow"><input id="cu-${k}" maxlength="40" placeholder="${t('addPh')}"><button class="btn ghost sm2" data-a="addcustom" data-k="${k}">${t('add')}</button></div>`:'')}
@@ -1903,7 +1908,7 @@ function g4Targets(k){const P=S.me,st=STEPS.find(s=>s.k===k);return{w:Math.max(1
 function g4Items(k){const st=STEPS.find(s=>s.k===k);return poolItems(st.pool).filter(x=>!(k==='deal'&&(isSafe(x.id)||hiddenIds(S.me).includes(x.id))))}
 function g4Init(k){const P=S.me,st=STEPS.find(s=>s.k===k),ids=g4Items(k).map(x=>x.id);[k,st.b,'neu'].forEach(x=>{P[x]=(P[x]||[]).filter(id=>!ids.includes(id))});if(k==='deal')P.k2auto=false;reconcile(P);
   const T2=g4Targets(k);P.g4=P.g4||{};P.g4[k]={ph:'all',groups:g4Split(ids),gi:0,picks:[],W:[],R:[],nxt:[],neu:[],pool:ids,tw:T2.w,tb:T2.r,total:g4Sim(ids.length,T2.w,T2.r),done:0,stack:[],fin:false};persist()}
-function g4State(k){const P=S.me;if(P.g4&&P.g4[k])return P.g4[k];const st=STEPS.find(s=>s.k===k);const ids=g4Items(k).map(x=>x.id);if(ids.some(id=>P[k].includes(id)||P[st.b].includes(id)||(P.neu||[]).includes(id)))return null;if(ids.length<2)return null;g4Init(k);return P.g4[k]}
+function g4State(k){if(!FEATURES.g4)return null;const P=S.me;if(P.g4&&P.g4[k])return P.g4[k];const st=STEPS.find(s=>s.k===k);const ids=g4Items(k).map(x=>x.id);if(ids.some(id=>P[k].includes(id)||P[st.b].includes(id)||(P.neu||[]).includes(id)))return null;if(ids.length<2)return null;g4Init(k);return P.g4[k]}
 function g4Round(g,pile){ // start next round for pile 'w' or 'r', or finish
   const tgt=pile==='w'?g.tw:g.tb;const pool=pile==='w'?g.W:g.R;
   if(pool.length<=tgt){g['f'+pile]=pool.slice();if(pile==='w'){g.ph='r';return g4Round(g,'r')}g.ph='fin';return g4Finish(g)}
@@ -2156,8 +2161,9 @@ function renderMe(){const P=S.me;if(S.sub==='odds')return renderOdds();if(S.sub=
   const pl0=P.plan&&P.plan.items?P.plan:null,nd0=pl0?Object.keys(pl0.done).length:0;
   const rtBody=rtOK(P)?`<p class="sm"><b>${t('rtEarned')}</b> ${t('rtKeep')}</p><div class="btnrow"><button class="btn ghost sm2" data-a="retake">${t('retakeBtn')}</button></div>`:`<p class="sm"><b>${t('rtProg',{n:nd0,m:PLEN})}</b> ${t('rtUnlock')}</p><div class="btnrow"><button class="btn ghost sm2" data-a="tab" data-v="today">${t('rtGoPlan')}</button>${buyBtn('retake')}</div>`;
   const retake=S.rtk&&rtOK(P)?`<div class="card rtconf"><h3>${t('rtkT')}</h3><p class="sm">${t('rtkB')}</p><div class="btnrow stack"><button class="btn sm2" data-a="rtkyes">${t('rtkYes')}</button><button class="btn ghost sm2" data-a="rtkx">${t('rtkNo')}</button></div></div>`:`<div class="card"><h3>${t('retakeT')}</h3>${rtBody}</div>`;
+  const shr=`<div class="card shrme"><h3>${t('shrT')}</h3><div class="shrsc"><b>${q}</b><span>/100</span></div><p class="sm">${t('shrS')}</p><button class="btn sm2" data-a="shareme">${t('shrBtn')}</button></div>`;
   const cmp=`<div class="card"><h3>${t('cmpT')}</h3><p class="sm">${t('cmpS')}</p><button class="btn sm2" data-a="tab" data-v="matches">${t('cmpGo')}</button></div>`;
-  return `${photoCard(P)}${mine}${cmp}${retake}`+(DEV?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
+  return `${photoCard(P)}${mine}${shr}${cmp}${retake}`+(DEV?`<p class="sm"><a href="#" data-a="newPerson" style="color:var(--mut)">${t('newPerson')}</a></p>`:'')}
 const CHECKOUT='https://go.oneworldlabs.ai/pay',PACKS={one:1,three:3,five:5,ten:10,retake:0};
 const isUS=P=>!!(P&&P.acct&&P.acct.cc==='US');
 const canPay=P=>!!(P&&P.acct&&(P.acct.cc==='US'||P.acct.cc==='CO'));
@@ -2204,7 +2210,7 @@ function renderReview(){const r=S.rev;if(!r)return renderDone();const it=reviewI
   return head()+`<h2>${t('rvT')}</h2><div class="card rvbox"><div class="rvline"><span>${esc(it.name)}</span><b>${TR?'$0.00 <small>'+t('trialToday')+'</small>':pr+(it.sub?' <small>'+t(W?'rvPer30':'rvPerMonth')+'</small>':'')}</b></div>${TR?`<div class="rvline"><span class="sm">${t('trialThen')}</span><b>${pr} <small>${t('rvPerMonth')}</small></b></div>`:''}<p class="sm" style="margin:8px 0 0">${it.get}</p>${W||pv==='wompi'&&r.pack==='retake'?'':''}</div>${provSel}
   <div class="card"><p class="sm" style="margin:0">${TR?t('rvTermsTrial',{p:pr,d:dFmt(Date.now()+7*864e5)}):it.sub?t(W?'rvTermsSubW':'rvTermsSub',{p:pr}):r.pack==='retake'?t('rvTermsRt'):t('rvTermsOne')}</p>${pv==='wompi'?`<p class="sm rvwd" style="margin:8px 0 0">${t('rvWdW')}</p>`:''}<p class="sm" style="margin:8px 0 0">${t(pv==='wompi'?'payNoteW':'payNote')} ${t('consent')} <a href="#" data-a="terms">${t('termsLink')}</a>.</p></div>
   ${(()=>{const key=r.pack+'|'+(r.code||'')+'|'+provOf();if(S.rvAgree&&S.rvAgree!==key)S.rvAgree=null;const on=S.rvAgree===key,k=W?'rvAgreeW':it.sub?'rvAgreeSub':'rvAgreeOne';return `<button class="rvagree ${on?'on':''} ${S.rvErr&&!on?'bad':''}" data-a="rvagree" role="checkbox" aria-checked="${on}"><span class="chk"></span><span>${t(k,{p:pr})} <a href="#" data-a="terms">${t('termsLink')}</a></span></button>${S.rvErr&&!on?`<p class="sm" style="color:#D93A3A;margin:6px 4px 0">${t('rvAgreeErr')}</p>`:''}`})()}
-  <p class="sm rvfin" style="text-align:center;margin:10px 0 0;opacity:.75">${t('salesFinal')}</p>
+  ${pv==='wompi'?'':`<p class="sm rvfin" style="text-align:center;margin:10px 0 0;opacity:.75">${t('salesFinal')}</p>`}
   <div class="bar"><div><button class="btn ghost" data-a="revcancel">${t('payCancel')}</button><button class="btn" data-a="revpay">${TR?t('trialStartShort'):t('rvPay',{p:pr})}</button></div></div>`+foot()}
 function renderPay(){return head()+`<div class="card" style="text-align:center"><div class="spin"></div><h2>${t('payWaitT')}</h2><p>${t('payWaitS')}</p></div>`+(DEV?`<p class="sm" style="text-align:center"><a href="#" data-a="paidtest" style="color:var(--mut)">${t('payTest')}</a></p>`:'')+`<div class="bar"><div><button class="btn ghost" data-a="paycancel">${t('payCancel')}</button></div></div>`+foot()}
 function renderPaid(){const o=(db.wallet.pending||{})[S.order]||{};const sub=o.pack==='sub'||o.pack==='pair',n=PACKS[o.pack]||0,now=o.t||Date.now(),w=o.prov==='wompi';
@@ -2470,6 +2476,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='g4next'){g4Confirm(STEPS[S.me.step].k);window.scrollTo({top:0});render();return}
   if(a==='g4back'){g4Back(STEPS[S.me.step].k);window.scrollTo({top:0});render();return}
   if(a==='g4cyc'){g4Cycle(STEPS[S.me.step].k,d.id);S.keepScroll=true;render();return}
+  if(a==='shareme'){const q=iq(S.me),n=S.me.name||'',m=t('shrMsg',{s:q,n}),u='https://www.oneworldlabs.ai/match/';if(navigator.share){navigator.share({title:'OneSocial',text:m,url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(m+' '+u)}catch(err){}toast&&toast(t('shrCopied'))}return}
   if(a==='g4redo'){g4Init(STEPS[S.me.step].k);window.scrollTo({top:0});render();return}
   if(a==='sortmove'&&S._noclick){return}
   if(a==='sortmove'){sortMove(STEPS[S.me.step].k,d.id,d.to||null);S.keepScroll=true;render();return}
@@ -2600,7 +2607,7 @@ if(EMBED){document.documentElement.classList.add('embed');
  const toTab=tb=>{if(!tb)return;if(tb==='settings'||tb==='me'||tb==='today'||tb==='matches'||tb==='conn'){if(S.me&&S.me.complete&&(S.screen==='done'||S.screen==='home')){S.tab=tb==='settings'?'settings':tb;S.screen='done';render()}}};
  window.addEventListener('message',ev=>{const m=ev.data;if(!m||m.om!==true)return;
   if(m.type==='paysettled'&&m.id){if(m.ok)settlePaid(m.id);else{S.payBusy=false;render()}return}
-  if(m.type==='tab'){S.wantTab=m.tab;S.gateTool=(['me','daily','connect','matches','analysis'].includes(m.tool)&&S.me&&!S.me.complete)?m.tool:null;if(S.gateTool)render();else toTab(m.tab)}
+  if(m.type==='tab'){S.wantTab=m.tab;{const tl=m.tool||({me:'me',today:'daily',matches:'matches',conn:'connect'})[m.tab];S.gateTool=(['me','daily','connect','matches','analysis'].includes(tl)&&S.me&&!S.me.complete)?tl:null}if(S.gateTool)render();else toTab(m.tab)}
   if(m.type==='session'&&m.access_token){SES=m;setTimeout(loadAcct,50);db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang){S.lang=normLang(m.lang);if(S.me)S.me.lang=S.lang}save();
    fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
     if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=m.lang?normLang(m.lang):(S.me.lang||S.lang);S.me.lang=S.lang;if(!S.me.complete&&(S.screen==='setup'||S.screen==='home'))S.screen='step'}
