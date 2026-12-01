@@ -1875,7 +1875,7 @@ function canGo(i){const P=S.me,k=STEPS[i].k;if(k==='market')return mkOrd(P).ever
   if(k==='social')return SOCIAL_IDS.every(i=>P.soc&&P.soc[i]!=null);if(k==='points')return P.must.length===0||pointsTotal()===100;if(k==='dil')return P.scen.every(s=>P.dil[s]!=null);return true}
 const pointsTotal=()=>P_sum(S.me.points,S.me.must);const P_sum=(pts,ids)=>ids.reduce((s,id)=>s+(pts[id]||0),0);
 function navBar(i){const last=i===STEPS.length-1;return `<div class="navrow"><button class="btn ghost" data-a="prev">${t('back')}</button><button class="btn" data-a="next" ${canGo(i)?'':'disabled'}>${last?t('finish'):t('next')}</button></div><p class="saved">✓ ${t('savedDev')}</p>`}
-const FEATURES={custom:false,g4:/[?&#]g4=1/.test(location.search+location.hash)};
+const FEATURES={custom:false,g4:!/[?&#]g4=0/.test(location.search+location.hash)};
 function customBlock(k){if(!FEATURES.custom)return '';const P=S.me,c=P.custom[k]||[];const st=stOf(k);
   return c.map((x,j)=>`<button class="row on" data-a="delcustom" data-k="${k}" data-j="${j}"><span class="chk"></span><span><b>${esc(x)}</b><small>${t('addNote')}</small></span></button>`).join('')+
   (c.length<5?`<div class="addrow"><input id="cu-${k}" maxlength="40" placeholder="${t('addPh')}"><button class="btn ghost sm2" data-a="addcustom" data-k="${k}">${t('add')}</button></div>`:'')}
