@@ -730,6 +730,20 @@ html.embed #app{padding-bottom:8px}
 
 .mkc{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:10px 0}.mkc .mkl{flex:1;min-width:0}.mkc .mkrest{white-space:normal;margin:1px 0 0;font-size:12.5px}.mkc .mkcity{margin:2px 0 0;font-size:11.5px;color:var(--mut)}.mkc .mkp{text-align:right;flex:none;align-items:flex-end}.mkc .mkp b{font-size:20px!important;line-height:1}.mkc .mkp small{font-size:10.5px;color:var(--mut)}.mkc .mknote b{font-size:15px}
 .mkc .mknote b{white-space:nowrap}.mkc .mkrest .scope{display:inline;font:800 12px Inter,sans-serif;color:#6D28D9;white-space:normal}.dark .mkc .mkrest .scope{color:#C4B5FD}
+
+/* sorter: vertical divider between the two lists + touch-and-hold hint */
+.brow{position:relative}
+.brow::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;border-radius:2px;background:var(--mut);opacity:.55;pointer-events:none;z-index:1}
+.holdhint{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px;font:600 13px/1.3 Inter,sans-serif;color:var(--mut);text-align:left}
+.holdhint .hhd{position:relative;flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--state);animation:hhp 1.8s ease-in-out infinite}
+.holdhint .hhd::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--state);opacity:0;animation:hhr 1.8s ease-out infinite}
+@keyframes hhp{0%,35%{transform:scale(1)}50%,80%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes hhr{0%,35%{transform:scale(.6);opacity:0}50%{opacity:.8}100%{transform:scale(1.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.holdhint .hhd,.holdhint .hhd::after{animation:none}.holdhint .hhd::after{opacity:.5;transform:none}}
+
+.relhd{margin:10px 0 2px;padding:0 2px}.relhd b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}.relhd span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mut)}
+
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 8px}.ctabs button{padding:10px 8px;line-height:1.2;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.ctabs button.on{background:linear-gradient(180deg,var(--act1),var(--act2));color:var(--actx);border-color:transparent}.coachbtns{display:grid;gap:8px;margin-top:10px}.cact{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.cact .btn{flex:1 1 0;min-width:90px}
 </style></head><body><div id="app"></div><script>// ===== DATA: traits, negatives, dilemmas, market, i18n =====
 const TRAITS=[
 ['safety','Emotional safety','Feeling free to be myself, laugh, and be vulnerable without judgment.','Seguridad emocional','Poder ser auténtico, reír y mostrarse vulnerable sin ser juzgado.'],
@@ -1739,6 +1753,20 @@ Object.assign(T.en,{rvAgreeW:'I agree to the Terms and understand this is a sing
 Object.assign(T.es,{rvAgreeW:'Acepto los Términos y entiendo que es un solo pago de {p} por 30 días que no se renueva. '+CO_CONSENT.es});
 Object.assign(T.en,{rvAgreeWOne:'I agree to the Terms and understand this is a single payment of {p}. '+CO_CONSENT.en});
 Object.assign(T.es,{rvAgreeWOne:'Acepto los Términos y entiendo que es un solo pago de {p}. '+CO_CONSENT.es});
+
+Object.assign(T.en,{holdHint:'Touch and hold an item, then drag it to a list.'});Object.assign(T.es,{holdHint:'Toque y mantenga un elemento, luego arrástrelo a una lista.'});
+Object.assign(T.en,{must_s:'You will see traits in small groups. In each group, check the ones that matter more to you. We keep narrowing until your lists are ready: up to 7 Required and 7 Preferred. You can change them at the end.',deal_s:'You will see traits in small groups. In each group, check the ones that would be worse for you. We keep narrowing until your lists are ready: up to 7 Deal-breakers and 8 Tolerable. Safety limits are placed for you. You can change them at the end.'});
+Object.assign(T.es,{must_s:'Verá los rasgos en grupos pequeños. En cada grupo, marque los que más le importan. Seguimos reduciendo hasta que sus listas estén listas: hasta 7 Esenciales y 7 Deseables. Podrá cambiarlas al final.',deal_s:'Verá los rasgos en grupos pequeños. En cada grupo, marque los que serían peores para usted. Seguimos reduciendo hasta que sus listas estén listas: hasta 7 No tolerables y 8 Tolerables. Los límites de seguridad se colocan solos. Podrá cambiarlas al final.'});
+Object.assign(T.en,{rel_partner:'Romantic relationships',rel_partner_s:'These questions are about a romantic partner.',rel_friend:'Friends',rel_friend_s:'These questions are about a friend.',rel_family:'Family',rel_family_s:'These questions are about family.',rel_work:'Work and clients',rel_work_s:'These questions are about coworkers and clients.',rel_any:'All your relationships',rel_any_s:'This test covers every kind of interaction, not only romance: friends, family, work and clients.',rel_other:'Other relationships',rel_other_s:'These questions are about someone in your life.'});
+Object.assign(T.es,{rel_partner:'Relaciones de pareja',rel_partner_s:'Estas preguntas son sobre una pareja romántica.',rel_friend:'Amistades',rel_friend_s:'Estas preguntas son sobre un amigo o amiga.',rel_family:'Familia',rel_family_s:'Estas preguntas son sobre la familia.',rel_work:'Trabajo y clientes',rel_work_s:'Estas preguntas son sobre compañeros de trabajo y clientes.',rel_any:'Todas sus relaciones',rel_any_s:'Este test cubre todo tipo de interacciones, no solo el romance: amistades, familia, trabajo y clientes.',rel_other:'Otras relaciones',rel_other_s:'Estas preguntas son sobre alguien de su vida.'});
+Object.assign(T.en,{cmpIntroT:'Analyze and compare personalities with {n}',cmpIntroS:'See where you fit, where you differ, and what you could each work on. It takes a minute and stays between the two of you.',cmpNow:'Compare now',cmpFinal:'All sales are final.',ct_sim:'Similarities',ct_dif:'Differences',ct_imp:'What you could improve',ct_coach:'Coaching',cmpCoachS:'Turn this comparison with {n} into daily practice.',cmpSolo:'Improve on my own',cmpPair:'Coach together',cmpSave:'Save',cmpSaved:'Saved',cmpDl:'Download',cmpShare:'Share',cmpSavedT:'Saved to your account',cmpUnsavedT:'Removed from saved',cmpShareMsg:'We compared our personalities on OneSocial: {b}.',cmpCopied:'Link copied'});
+Object.assign(T.es,{cmpIntroT:'Analiza y compara personalidades con {n}',cmpIntroS:'Mira dónde coinciden, dónde se diferencian y en qué puede trabajar cada uno. Toma un minuto y queda entre los dos.',cmpNow:'Comparar ahora',cmpFinal:'Todas las ventas son definitivas.',ct_sim:'Similitudes',ct_dif:'Diferencias',ct_imp:'Qué podrían mejorar',ct_coach:'Coaching',cmpCoachS:'Convierte esta comparación con {n} en práctica diaria.',cmpSolo:'Mejorar por mi cuenta',cmpPair:'Coaching en pareja',cmpSave:'Guardar',cmpSaved:'Guardado',cmpDl:'Descargar',cmpShare:'Compartir',cmpSavedT:'Guardado en tu cuenta',cmpUnsavedT:'Quitado de guardados',cmpShareMsg:'Comparamos nuestras personalidades en OneSocial: {b}.',cmpCopied:'Enlace copiado'});
+
+Object.assign(T.en,{must_sc:'The good qualities you are looking for. Required means you need it. Preferred means it would be nice. Slide each card left, right or down, or tap the buttons. Up to 7 of each; anything neutral goes down.',deal_sc:'The opposite list: habits and traits you do not want in a partner. Deal-breaker means you walk away. Tolerable means it bothers you but you can live with it. Up to 7 deal-breakers and 8 tolerable. Safety limits are placed for you.'});
+Object.assign(T.es,{must_sc:'Las cualidades que buscas. Esencial es lo que necesitas. Deseable es lo que sería bueno. Desliza cada tarjeta a la izquierda, derecha o hacia abajo, o toca los botones. Hasta 7 de cada uno; lo neutral va hacia abajo.',deal_sc:'La lista opuesta: hábitos y rasgos que no quieres en una pareja. No tolerable es lo que te hace irte. Tolerable es lo que te molesta pero puedes aguantar. Hasta 7 no tolerables y 8 tolerables. Los límites de seguridad ya están puestos.'});
+
+Object.assign(T.en,{cmpSaveFail:'Could not save. Try again.',cmpSavedLocal:'Saved on this device'});
+Object.assign(T.es,{cmpSaveFail:'No se pudo guardar. Inténtalo de nuevo.',cmpSavedLocal:'Guardado en este dispositivo'});
 // ===== APP =====
 const ONEID='https://auth.oneworldlabs.ai',ONEID_KEY='sb_publishable_hO1MOsFr6lk0XDC6gizF8g_WfBZ68Tc';
 const PREVIEW=!/(^|\.)onesocial\.ai$/.test(location.hostname);
@@ -1774,6 +1802,14 @@ function snapshot(P){const f=flex(P),p=funnel(P.seek,P.mk||{}).slice(-1)[0].rem;
 const isOpen=(P,code)=>{const inv=db.invites[code];if(!inv)return false;const U=db.wallet.unlocked;return !!((U[P.id]||{})[code]||(U[inv.owner]||{})[code]||(inv.invitee&&(U[inv.invitee]||{})[code]))};
 const unlockFor=code=>{const inv=db.invites[code];const U=db.wallet.unlocked;[inv.owner,inv.invitee].filter(Boolean).forEach(id=>{(U[id]=U[id]||{})[code]=true})};
 const KINDS=['partner','parent','child','sibling','cousin','friend','coworker','other'];
+/* Question segmentation (Lee, 1 Dec 2026): every question carries a relationship tag. Default 'any' = fits every relationship. */
+const REL_KIND={partner:'partner',friend:'friend',parent:'family',child:'family',sibling:'family',cousin:'family',coworker:'work',other:'other'};
+const DIL_REL={work:'partner',income:'partner',blunt:'partner',space:'partner',kidsview:'partner',texting:'partner',spend:'partner',social:'partner',romance:'partner',cooloff:'partner',familyties:'partner',type:'partner'};
+const relOf=id=>DIL_REL[id]||'any';
+const relOk=(rel,kind)=>!rel||rel==='any'||rel===(REL_KIND[kind]||'other');
+const dilFor=(ids,kind)=>ids.filter(id=>relOk(relOf(id),kind));
+const QTAGS=()=>[...DILEMMAS.map(d=>[d[0],relOf(d[0])]),['wantsKids','partner'],...Object.keys(typeof TRAITS!=='undefined'?TRAITS:{}).map(k=>[k,'any'])];
+const relHead=rel=>`<div class="relhd"><b>${t('rel_'+rel)}</b><span>${t('rel_'+rel+'_s')}</span></div>`;
 function invitesOf(P){return Object.values(db.invites).filter(i=>i.owner===P.id)}
 function matchesOf(P){const out=[];Object.values(db.invites).forEach(i=>{if(i.owner===P.id&&i.invitee)out.push({code:i.code,label:i.label,partner:db.profiles[i.invitee]});if(i.invitee===P.id)out.push({code:i.code,label:db.profiles[i.owner]?.name,partner:db.profiles[i.owner]})});return out}
 function attach(code,P){const inv=db.invites[code];if(inv&&!inv.invitee&&inv.owner!==P.id){inv.invitee=P.id;save();return true}return false}
@@ -1870,7 +1906,7 @@ function renderSetup(){const P=S.setup;const seg=(k,opts)=>`<div class="seg" sty
   <div class="bar"><div><button class="btn ghost" data-a="${S.me&&S.me.complete?'done':'home'}">${t('back')}</button><button class="btn" data-a="setupGo">${t('cont')}</button></div></div>`+foot()}
 function stepHead(i){const st=STEPS[i];const left=Math.max(1,Math.round((STEPS.length-i)*0.85));
   return head()+`<div class="meta"><span>${t('stepOf',{a:i+2,b:STEPS.length+1})}</span><span>${t('minLeft',{n:left})}</span></div><div class="prog"><i style="width:${Math.round(100*(i+2)/(STEPS.length+1))}%"></i></div>
-  <h2 style="margin-top:12px">${t(st.k+'_t')}</h2><p class="stsub">${st.k==='market'?t('market_s'):t(st.k+'_s')}</p>
+  <h2 style="margin-top:12px">${t(st.k+'_t')}</h2><p class="stsub">${st.k==='market'?t('market_s'):((st.k==='must'||st.k==='deal')&&!g4State(st.k)?t(st.k+'_sc'):t(st.k+'_s'))}</p>
   ${i===0||st.k==='points'||st.k==='dil'||st.k==='market'?'':meter()}`}
 const ivf=v=>{const r=Math.round(v*10)/10,i=Math.floor(r);return {i,d:r>=100?0:Math.round((r-i)*10),r}};
 const fmtIq=v=>{const o=ivf(v);return o.r>=100?'100':o.i+(S.lang==='es'?',':'.')+o.d};
@@ -1884,7 +1920,7 @@ function canGo(i){const P=S.me,k=STEPS[i].k;if(k==='market')return mkOrd(P).ever
   if(k==='social')return SOCIAL_IDS.every(i=>P.soc&&P.soc[i]!=null);if(k==='points')return P.must.length===0||pointsTotal()===100;if(k==='dil')return P.scen.every(s=>P.dil[s]!=null);return true}
 const pointsTotal=()=>P_sum(S.me.points,S.me.must);const P_sum=(pts,ids)=>ids.reduce((s,id)=>s+(pts[id]||0),0);
 function navBar(i){const last=i===STEPS.length-1;return `<div class="navrow"><button class="btn ghost" data-a="prev">${t('back')}</button><button class="btn" data-a="next" ${canGo(i)?'':'disabled'}>${last?t('finish'):t('next')}</button></div><p class="saved">✓ ${t('savedDev')}</p>`}
-const FEATURES={custom:false,g4:!/[?&#]g4=0/.test(location.search+location.hash)};
+const isFreshSetup=P=>!P.step&&!(P.must||[]).length&&!(P.nice||[]).length&&!(P.deal||[]).length&&!(P.tol||[]).length&&!(P.neu||[]).length&&!(P.g4&&Object.keys(P.g4).some(k=>P.g4[k]));const GATED_TOOLS=['me','daily','connect','matches','analysis'];const reGate=()=>{const p=S.pendTab;S.pendTab=null;if(!p)return false;if(S.me&&!S.me.complete&&GATED_TOOLS.includes(p.tool)){S.gateTool=p.tool;return true}return false};const FEATURES={custom:false,g4:true};
 function customBlock(k){if(!FEATURES.custom)return '';const P=S.me,c=P.custom[k]||[];const st=stOf(k);
   return c.map((x,j)=>`<button class="row on" data-a="delcustom" data-k="${k}" data-j="${j}"><span class="chk"></span><span><b>${esc(x)}</b><small>${t('addNote')}</small></span></button>`).join('')+
   (c.length<5?`<div class="addrow"><input id="cu-${k}" maxlength="40" placeholder="${t('addPh')}"><button class="btn ghost sm2" data-a="addcustom" data-k="${k}">${t('add')}</button></div>`:'')}
@@ -1905,7 +1941,7 @@ function sortMove(k,id,to){const P=S.me,st=STEPS.find(s=>s.k===k),b=st.b,before=
   P.neu=P.neu||[];const cur=P[k].includes(id)?k:P[b].includes(id)?b:P.neu.includes(id)?'neu':null;if(cur===to)return;
   if(to&&to!=='neu'){const mx=to===k?st.max:st.bmax;const used=(to==='deal')?dealUsed(P):P[to].length+(P.custom[to]||[]).length;if(!(to==='deal'&&isSafe(id))&&used>=mx){blockToast(k,id,to)||coach('c_full',{m:mx});return}if(blockToast(k,id,to))return}
   [k,b,'neu'].forEach(x=>{const j=P[x].indexOf(id);if(j>=0)P[x].splice(j,1)});delete P.points[id];
-  if(to==='neu'){P.neu.push(id);(P.sortHist=P.sortHist||[]).push({k,id,to});S.coach=null}else if(to){P[to].push(id);(P.sortHist=P.sortHist||[]).push({k,id,to});fbPick(to,id,true,before);if(to==='deal'&&(id==='nokids'||id==='wantkids'))toast(t('bk_aside',{x:negName(id),y:negName(CONFX[id])}),2600)}else S.coach=null;reconcile(P);persist()}
+  if(to==='neu'){P.neu.push(id);(P.sortHist=P.sortHist||[]).push({k,id,to});S.coach=null}else if(to){P[to].push(id);(P.sortHist=P.sortHist||[]).push({k,id,to});fbPick(to,id,true,before);if(to==='deal'&&(id==='nokids'||id==='wantkids'))toast(t('bk_aside',{x:negName(id),y:negName(CONFX[id])}),2600)}else S.coach=null;P.heldOnce=1;reconcile(P);persist()}
 const CHV='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const UNDOI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DRG=(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)?' draggable="true"':'';
@@ -1915,16 +1951,24 @@ const g4need=n=>n>=4?2:n>=2?1:0;
 function g4Needs(groups,keep){const tot=groups.reduce((a,g)=>a+g.length,0);const half=groups.reduce((a,g)=>a+g4need(g.length),0);if(keep==null||half>=keep)return groups.map(g=>g4need(g.length));const nd=groups.map(g=>Math.min(g.length-1,Math.floor(g.length*keep/tot)));let r=keep-nd.reduce((a,b)=>a+b,0);for(let j=0;r>0&&j<groups.length*3;j++){const x=j%groups.length;if(nd[x]<groups[x].length-1){nd[x]++;r--}}return nd}
 const g4NeedAt=g=>g.ph==='all'||!g.needs?g4need(g.groups[g.gi].length):g.needs[g.gi];
 function g4Split(ids){const n=ids.length,c=Math.ceil(n/4),out=[];let p=0;for(let j=0;j<c;j++){const sz=Math.ceil((n-p)/(c-j));out.push(ids.slice(p,p+sz));p+=sz}return out}
+/* Strategic groups (Lee, 1 Dec 2026): every group of four mixes importance so each choice is easy.
+   Order below = how often people pick it, most common first, per sex sought. Dealt round-robin:
+   each group gets one obvious pick, then a mild one, then lesser ones; later groups are less obvious. */
+const G4_RANK={man:['honesty','loyalty','respect','kindness','safety','communication','reliability','commitment','humor','maturity','intelligence','confidence','provider','affection','protection','ambition','family','attraction','care','leadership','generosity','masculinity'],
+woman:['honesty','loyalty','kindness','respect','attraction','communication','affection','humor','commitment','maturity','chemistry','appreciation','encouragement','intelligence','family','peace','patience','fun','safety','independence','health','femininity'],
+deal:['cheating','lying','jealous','substance','nocommit','money','smoking','rude','criticizes','defensive','distant','avoids','nokids','wantkids','argumentative','needy','pessimistic','complains','stubborn','workaholic','lowdrive','hygiene','messy','late','noinit','unstable','coldaff','kids1','kids2']};
+function g4Rank(k){if(k==='deal')return G4_RANK.deal;const w=S.me.seek;if(w==='man')return G4_RANK.man;if(w==='woman')return G4_RANK.woman;const p=id=>Math.min(...[G4_RANK.man,G4_RANK.woman].map(r=>r.indexOf(id)<0?99:r.indexOf(id)));return traitIdsFor('any').slice().sort((x,y)=>p(x)-p(y))}
+function g4Mix(ids,k){const rk=g4Rank(k),pos=id=>{const i=rk.indexOf(id);return i<0?rk.length:i},sorted=ids.slice().sort((a,b)=>pos(a)-pos(b)),sizes=g4Split(ids).map(g=>g.length),out=sizes.map(()=>[]);let j=0;sorted.forEach(id=>{let n=0;while(out[j].length>=sizes[j]&&n++<sizes.length)j=(j+1)%sizes.length;out[j].push(id);j=(j+1)%sizes.length});return out}
 function g4Sim(n,tw,tb){const cnt=(m,t)=>{let c=0;while(m>t){const gs=g4Split(Array.from({length:m},(_,i)=>i));c+=gs.length;const nm=gs.reduce((a,g)=>a+g4need(g.length),0);if(nm>=m)break;m=nm}return c};const gs=g4Split(Array.from({length:n},(_,i)=>i));const w=gs.reduce((a,g)=>a+g4need(g.length),0);return gs.length+cnt(w,tw)+cnt(n-w,tb)}
 function g4Targets(k){const P=S.me,st=STEPS.find(s=>s.k===k);return{w:Math.max(1,Math.min(6,st.max-(P.custom[k]||[]).length)),r:Math.max(1,Math.min(6,st.bmax-(P.custom[st.b]||[]).length))}}
 function g4Items(k){const st=STEPS.find(s=>s.k===k);return poolItems(st.pool).filter(x=>!(k==='deal'&&(isSafe(x.id)||hiddenIds(S.me).includes(x.id))))}
 function g4Init(k){const P=S.me,st=STEPS.find(s=>s.k===k),ids=g4Items(k).map(x=>x.id);[k,st.b,'neu'].forEach(x=>{P[x]=(P[x]||[]).filter(id=>!ids.includes(id))});if(k==='deal')P.k2auto=false;reconcile(P);
-  const T2=g4Targets(k);P.g4=P.g4||{};P.g4[k]={ph:'all',groups:g4Split(ids),gi:0,picks:[],W:[],R:[],nxt:[],neu:[],pool:ids,tw:T2.w,tb:T2.r,total:g4Sim(ids.length,T2.w,T2.r),done:0,stack:[],fin:false};persist()}
+  const T2=g4Targets(k);P.g4=P.g4||{};P.g4[k]={ph:'all',groups:g4Mix(ids,k),gi:0,picks:[],W:[],R:[],nxt:[],neu:[],pool:ids,tw:T2.w,tb:T2.r,total:g4Sim(ids.length,T2.w,T2.r),done:0,stack:[],fin:false};persist()}
 function g4State(k){if(!FEATURES.g4)return null;const P=S.me;if(P.g4&&P.g4[k])return P.g4[k];const st=STEPS.find(s=>s.k===k);const ids=g4Items(k).map(x=>x.id);if(ids.some(id=>P[k].includes(id)||P[st.b].includes(id)||(P.neu||[]).includes(id)))return null;if(ids.length<2)return null;g4Init(k);return P.g4[k]}
 function g4Round(g,pile){ // start next round for pile 'w' or 'r', or finish
   const tgt=pile==='w'?g.tw:g.tb;const pool=pile==='w'?g.W:g.R;
   if(pool.length<=tgt){g['f'+pile]=pool.slice();if(pile==='w'){g.ph='r';return g4Round(g,'r')}g.ph='fin';return g4Finish(g)}
-  g.ph=pile;g.pool=pool.slice();g.groups=g4Split(g.pool);g.needs=g4Needs(g.groups,tgt);g.gi=0;g.picks=[];g.nxt=[]}
+  g.ph=pile;g.pool=pool.slice();g.groups=g4Mix(g.pool,Object.keys(S.me.g4).find(x=>S.me.g4[x]===g));g.needs=g4Needs(g.groups,tgt);g.gi=0;g.picks=[];g.nxt=[]}
 function g4Finish(g){const P=S.me,k=Object.keys(P.g4).find(x=>P.g4[x]===g),st=STEPS.find(s=>s.k===k),b=st.b;P.neu=P.neu||[];
   const put=(id,to)=>{if(to!=='neu'){const bad=(hiddenIds(P).includes(id)&&CONFX[id])||(to===k?(k==='deal'?dealUsed(P):P[k].length+(P.custom[k]||[]).length)>=st.max:P[b].length+(P.custom[b]||[]).length>=st.bmax);if(bad)to='neu'}
     if(to==='neu')P.neu.push(id);else P[to].push(id);reconcile(P)};
@@ -1971,7 +2015,7 @@ function renderSort(i){const st=STEPS[i],P=S.me,k=st.k,b=st.b;{const g=g4State(k
   const tray=`<div class="tray ${S.trayOpen?'open':''}"><button class="trh" data-a="tray"><b>${t('trayT',{n:mid.length,m:items.length})}</b><i class="tgl">${CHV}</i></button><div class="trlist">${mid.length?mid.map(it=>`<button class="chip tr ${S.focus===it.id?'cur':''} ${k==='deal'&&isSafe(it.id)?'safechip':''}" ${DRG} data-drag="${it.id}" data-a="focus" data-id="${it.id}">${esc(it.n)}</button>`).join(''):`<small class="zempty">${t('trayDone')}</small>`}</div></div>`;
   if(!cur&&!(P.rvTip||{})[k]&&!S.tip&&S.revise!==k)S.revise=k;if(cur&&S.revise===k)S.revise=null;
   const safeNote=k==='deal'?`<div class="safefree"><b>${t('safeFreeT')}</b> ${t('safeFree',{n:SAFE.length})}<div class="sfl">${SAFE.map(id=>`<span>${esc(negName(id))}</span>`).join('')}</div></div>`:'';
-  return stepHead(i)+`<div class="board ${cur?'':'fin'}"><div class="brow">${zone(k)}${zone(b)}</div><div class="bmid"><div class="bdeck swstage">${stage}</div></div><div class="bn">${zone('neu')}</div></div><button class="swundo" data-a="sortundo" ${hist.length?'':'disabled'}>${UNDOI}<span>${t('undo')}</span></button>${tray}${noteImpl}<p class="sm" style="margin:2px 0 8px">${cur?t('tapHint')+' '+t('sortHint'):t('tapHint')}</p>${safeNote}`+
+  return stepHead(i)+`<div class="board ${cur?'':'fin'}"><div class="brow">${zone(k)}${zone(b)}</div><div class="bmid"><div class="bdeck swstage">${stage}</div></div><div class="bn">${zone('neu')}</div></div>${P.heldOnce?'':`<p class="holdhint" role="note"><i class="hhd" aria-hidden="true"></i><span>${t('holdHint')}</span></p>`}<button class="swundo" data-a="sortundo" ${hist.length?'':'disabled'}>${UNDOI}<span>${t('undo')}</span></button>${tray}${noteImpl}<p class="sm" style="margin:2px 0 8px">${cur?t('tapHint')+' '+t('sortHint'):t('tapHint')}</p>${safeNote}`+
    (FEATURES.custom?[k,b].map(x=>`<h3 style="margin:14px 0 4px">${lab(x)} · ${t('addOwn')}</h3>`+customBlock(x).replace(/<button class="row on"[^]*?<\/button>/g,'')).join(''):'')+navBar(i)+foot()}
 function renderPick(i){const st=STEPS[i],P=S.me,k=st.k;const items=poolItems(st.pool);const sel=P[k];const cnt=sel.length+(P.custom[k]||[]).length;
   const cntTxt=st.max>=99?t('pickedFree',{a:cnt}):t('picked',{a:cnt,b:st.max});
@@ -2024,7 +2068,7 @@ function renderDil(i){const P=S.me,es=S.lang==='es',ids=P.scen,n=ids.length;cons
   const dots=ids.map((x,j)=>`<i class="${j===q?'on':P.dil[x]!=null?'done':''}"></i>`).join('');
   const anim=S.dslide?' '+S.dslide:'';S.dslide='';
   if(S.dfin&&P.scen.every(x=>P.dil[x]!=null))return stepHead(i)+`<div class="dqmeta"><span>${t('qOf',{a:n,b:n})}</span><span class="dqdots">${ids.map(()=>'<i class="done"></i>').join('')}</span></div><div class="card dqdone"><div class="dqchk">✓</div><h3>${t('dqAll')}</h3><p class="sm">${t('dqAllS')}</p></div>`+navBar(i)+foot();
-  return stepHead(i)+`<div class="dqmeta"><span>${t('qOf',{a:q+1,b:n})}</span><span class="dqdots">${dots}</span></div><div class="dqwrap"><div class="card dqcard${anim}" id="dqc"><h3>${esc(es?d[2]:d[1])}</h3>${(es?d[4]:d[3]).map((o,j)=>`<button class="opt ${P.dil[id]===j?'on':''}" data-a="dil" data-id="${id}" data-v="${j}">${esc(o)}</button>`).join('')}</div></div>`+navBar(i)+foot()}
+  return stepHead(i)+relHead(relOf(id))+`<div class="dqmeta"><span>${t('qOf',{a:q+1,b:n})}</span><span class="dqdots">${dots}</span></div><div class="dqwrap"><div class="card dqcard${anim}" id="dqc"><h3>${esc(es?d[2]:d[1])}</h3>${(es?d[4]:d[3]).map((o,j)=>`<button class="opt ${P.dil[id]===j?'on':''}" data-a="dil" data-id="${id}" data-v="${j}">${esc(o)}</button>`).join('')}</div></div>`+navBar(i)+foot()}
 // ---------- done screen ----------
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -2309,14 +2353,16 @@ async function sendChat(){const el=document.getElementById('chatin');const txt=(
   try{await SAMPLE(msgs,{cache:false,onText:({text})=>{ans.c=text;paintChat()}})}catch(e){if(!ans.c)ans.c=t('chatErr');paintChat()}S.busy=false;render()}
 function renderSocial(i){const P=S.me,L=SOC[S.lang],n=SOCIAL_IDS.length;const q=Math.max(0,Math.min(n-1,S.sq||0));S.sq=q;const id=SOCIAL_IDS[q];const anim=S.dslide?' '+S.dslide:'';S.dslide='';
   const done=S.sqd===undefined?SOCIAL_IDS.every(x=>P.soc[x]!=null):S.sqd;const card=`<div class="card dqcard${anim}" id="dqc"><h3>${esc(L[Number(id.slice(1))-1])}</h3><div class="sc5">${[1,2,3,4,5].map(x=>`<button data-a="socans" data-id="${id}" data-v="${x}" class="${P.soc[id]===x?'on':''}">${x}</button>`).join('')}</div><div class="sc5l"><span>${t('scNever')}</span><span>${t('scAlways')}</span></div></div>`;
-  return stepHead(i)+(done?cqDone('sq'):cqMeta('sq',n,q,P.soc[id]!=null)+`<div class="dqwrap">${card}</div>`)+navBar(i)+foot()}
+  return stepHead(i)+(done?'':relHead('any'))+(done?cqDone('sq'):cqMeta('sq',n,q,P.soc[id]!=null)+`<div class="dqwrap">${card}</div>`)+navBar(i)+foot()}
 // ---------- match / report ----------
 function renderMatch(){const P=S.me,code=S.matchCode,inv=db.invites[code];if(!inv)return head()+foot();
   const other=db.profiles[inv.owner===P.id?inv.invitee:inv.owner];const open=isOpen(P,code);const credits=(db.wallet.credits||{})[P.id]||0;const promo=!!db.wallet.promo[P.id];
   const nameO=esc(other.name||'—');
   if(!open){const pk=(key,lbl,price,cop,sv)=>`<div class="pack"><div><b>${lbl}</b>${sv?`<br><small>${t('save',{s:'$'+sv})}</small>`:''}</div><div style="text-align:right"><b>$${price}</b>${S.lang==='es'?`<br><small>≈ COP ${cop.toLocaleString('es-CO')}</small>`:''}<br><span style="display:inline-block;margin-top:6px">${buyBtn(key,code)}</span></div></div>`;
-    return head()+`<h2>${t('matchTitle',{n:nameO})}</h2><p>${t('bothDone')} ${t('lockedSub')}</p>
-    <div class="card blur"><div class="big">88</div><p>Strong Match</p></div>
+    if(S.cmpgo!==code)return head()+`<h2>${t('cmpIntroT',{n:nameO})}</h2><p>${t('cmpIntroS')}</p><div class="card blur" aria-hidden="true"><div class="big">88</div><p>Strong Match</p></div><button class="btn" data-a="cmpgo" data-code="${code}">${t('cmpNow')}</button>
+    <div class="bar"><div><button class="btn ghost" data-a="backm">${t('back')}</button></div></div>`+foot();
+    return head()+`<h2>${t('matchTitle',{n:nameO})}</h2><p>${t('bothDone')} ${t('lockedSub')}</p><p class="sm"><b>${t('cmpFinal')}</b></p>
+    <div class="card blur" aria-hidden="true"><div class="big">88</div><p>Strong Match</p></div>
     ${credits>0?`<button class="btn" data-a="usecredit" data-code="${code}">${t('useCredit')}</button><p class="sm">${t('credits',{n:credits})}</p>`:''}
     <div class="card">${packPicker(code)}</div>
     <p class="sm">${t('packTxt')}</p><div class="addrow"><input id="promo" placeholder="${t('promoPh')}" autocomplete="off"><button class="btn sm2" data-a="promo" data-code="${code}">${t('apply')}</button></div>${S.promoMsg?`<p class="sm" style="color:${S.promoMsg==='promoOk'?'var(--ok)':'var(--bad)'}">${t(S.promoMsg)}</p>`:''}
@@ -2329,8 +2375,8 @@ function renderMatch(){const P=S.me,code=S.matchCode,inv=db.invites[code];if(!in
   const strA=R.ab.strengths.map(x=>`<span class="tag">${esc(traitName(x.id))}</span>`).join('');const strB=R.ba.strengths.map(x=>`<span class="tag">${esc(traitName(x.id))}</span>`).join('');
   const conf=R.conflicts.map(c=>{const byMe=c.by==='A';return `<li>${t('confLine',{who:byMe?t('whoYou'):nameO,x:esc(negName(c.id)),w:byMe?t('whoYou'):nameO,w2:byMe?nameO:t('whoYou')})}</li>`}).join('');
   const gaps=R.ab.gaps.map(x=>x.id);const gapsB=R.ba.gaps.map(x=>x.id);
-  const diffs=R.shared.diffs.map(id=>{const d=DILEMMAS.find(x=>x[0]===id);return S.lang==='es'?d[2]:d[1]});
-  const kidsDiff=P.wantsKids&&other.wantsKids&&kidsCompat(P,other)===0;
+  const diffs=dilFor(R.shared.diffs,kind).map(id=>{const d=DILEMMAS.find(x=>x[0]===id);return S.lang==='es'?d[2]:d[1]});
+  const kidsDiff=relOk('partner',kind)&&P.wantsKids&&other.wantsKids&&kidsCompat(P,other)===0;
   const qs=[];gaps.slice(0,2).forEach(id=>qs.push(t('q_gap',{x:esc(traitName(id)).toLowerCase(),n:nameO,l:lvTxt(bl(other,id)).toLowerCase()})));
   R.conflicts.slice(0,1).forEach(c=>qs.push(t('q_conf',{x:esc(negName(c.id)).toLowerCase(),w:c.by==='A'?t('whoYou'):nameO})));
   diffs.slice(0,2).forEach(s=>qs.push(t('q_diff',{s:esc(s)})));qs.push(t('q_gen'));
@@ -2338,21 +2384,25 @@ function renderMatch(){const P=S.me,code=S.matchCode,inv=db.invites[code];if(!in
   const qa=Math.round(iqExact(P)),qb=Math.round(iqExact(other));const tg=a=>a.slice(0,2).map(x=>`<span class="tag">${esc(traitName(x.id))}</span>`).join('')||'<span class="sm">–</span>';
   const mem=P.mem&&P.mem.start&&!P.mem.cancelled;
   const hero=`<div class="card mhero"><div class="mpair"><div class="mp">${avatar(P,'xl')}<b>${t('whoYou')}</b><span class="eq">${qa}</span><small>${t('eqLbl')}</small></div><div class="mmid">${ring(R.overall)}<span class="band b-${R.band}">${t('b_'+R.band)}</span></div><div class="mp">${avatar(other,'xl')}<b>${nameO}</b><span class="eq" style="color:var(--teal)">${qb}</span><small>${t('eqLbl')}</small></div></div><p class="mbt">${t('bt_'+R.band)}</p>
-  <div class="mqs"><div><small>${t('qsStr')}</small>${tg(R.ab.strengths)}${tg(R.ba.strengths)}</div><div><small>${t('qsWk')}</small>${(gaps.length||gapsB.length)?[...gaps.slice(0,1),...gapsB.slice(0,1)].map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join(''):'<span class="sm">–</span>'}</div></div></div>
-  <div class="card coachc"><h3>${t('coachT')}</h3><p class="sm">${t('coachS')}</p>${mem?`<p class="sm"><b>${t('coachOn')}</b></p>`:`<div class="coachrow"><b>${t('memPrice')}</b>${buyBtn('sub',code)}</div>`}</div>
-  <button class="btn ghost sm2 mtog" data-a="mfull">${t(S.mfull?'mHide':'mShow')}</button><div class="mdet" ${S.mfull?'':'hidden'}>`
-  return head()+`<h2>${t('matchTitle',{n:nameO})}</h2>${hero}
-  <div class="card" style="text-align:center">${R.capped?`<p class="sm" style="color:var(--warn)">${t('capNote')}</p>`:''}
+  <div class="mqs"><div><small>${t('qsStr')}</small>${tg(R.ab.strengths)}${tg(R.ba.strengths)}</div><div><small>${t('qsWk')}</small>${(gaps.length||gapsB.length)?[...gaps.slice(0,1),...gapsB.slice(0,1)].map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join(''):'<span class="sm">–</span>'}</div></div></div>`
+  const ct=S.ctab||'sim';const tabs=[['sim','ct_sim'],['dif','ct_dif'],['imp','ct_imp'],['coach','ct_coach']];
+  const tabSim=`  <div class="card" style="text-align:center">${R.capped?`<p class="sm" style="color:var(--warn)">${t('capNote')}</p>`:''}
    <div class="meta" style="margin-top:10px"><span>${t('scale')}</span></div><div class="scale">${bands.map(b=>`<div class="${b===R.band?'on':''}">${ranges[b]}<br>${t('bs_'+b)}</div>`).join('')}</div></div>
   <div class="grid2"><div class="card"><small>${t('youMeet',{n:nameO})}</small><div class="big">${A.score}</div></div><div class="card"><small>${t('theyMeet',{n:nameO})}</small><div class="big" style="color:var(--teal)">${B.score}</div></div></div>
   <div class="card"><p class="sm" style="margin:0 0 6px"><span style="color:var(--pink)">■</span> ${t('legendA',{n:nameO})}<br><span style="color:var(--teal)">■</span> ${t('legendB',{n:nameO})}</p>${cats.map(catRow).join('')}<p class="sm">${t('complete')}: ${R.complete}%</p></div>
-  <div class="card ${R.conflicts.length?'bad':'good'}"><h3>${t('conflictsT')}</h3>${R.conflicts.length?`<ul>${conf}</ul>`:`<p>${t('noConf')}</p>`}</div>
   ${(()=>{const a1=socialProfile(P.soc),b1=socialProfile(other.soc);return a1&&b1?`<div class="card"><h3>${t('steadyT')}</h3>${bar(t('eqYou'),a1.steady)}${bar(t('eqThem',{n:nameO}),b1.steady)}<p class="sm">${t('eqNote')}</p></div>`:''})()}<div class="card"><h3>${t('strT')}</h3><p class="sm">${t('youMeet',{n:nameO})}</p>${strA||'<p class="sm">–</p>'}<p class="sm" style="margin-top:8px">${t('theyMeet',{n:nameO})}</p>${strB||'<p class="sm">–</p>'}</div>
-  ${gaps.length||gapsB.length?`<div class="card warn"><h3>${t('gapT')}</h3><p class="sm">${t('gapNote')}</p>${gaps.map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join('')}${gapsB.length?`<p class="sm" style="margin-top:8px">${nameO}:</p>${gapsB.map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join('')}`:''}</div>`:''}
-  ${(R.ab.accepted.length||R.ba.accepted.length)?`<div class="card"><h3>${t('accT')}</h3>${[...new Set([...R.ab.accepted,...R.ba.accepted])].map(id=>`<span class="tag">${esc(negName(id))}</span>`).join('')}</div>`:''}
-  ${(diffs.length||kidsDiff)?`<div class="card warn"><h3>${t('diffT')}</h3><ul>${diffs.map(s=>`<li>${esc(s)}</li>`).join('')}${kidsDiff?`<li>${t('kidsDiff')}</li>`:''}</ul></div>`:''}
-  <div class="card"><h3>${t('askT')}</h3><ul>${qs.map(q=>`<li>${q}</li>`).join('')}</ul>${tips.length?`<h3 style="margin-top:12px">${t('tryT')}</h3><ul>${tips.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}</div>
-  </div><p class="sm">${t('disc')}</p><p class="sm">${t('keepNote')}</p><div class="bar"><div><button class="btn ghost" data-a="backm">${t('back')}</button> <button class="btn ghost" data-a="print">${t('saveCopy')}</button></div></div>`+foot()}
+  ${(R.ab.accepted.length||R.ba.accepted.length)?`<div class="card"><h3>${t('accT')}</h3>${[...new Set([...R.ab.accepted,...R.ba.accepted])].map(id=>`<span class="tag">${esc(negName(id))}</span>`).join('')}</div>`:''}`;
+  const tabDif=`  <div class="card ${R.conflicts.length?'bad':'good'}"><h3>${t('conflictsT')}</h3>${R.conflicts.length?`<ul>${conf}</ul>`:`<p>${t('noConf')}</p>`}</div>
+  ${(diffs.length||kidsDiff)?`<div class="card warn"><h3>${t('diffT')}</h3><ul>${diffs.map(s=>`<li>${esc(s)}</li>`).join('')}${kidsDiff?`<li>${t('kidsDiff')}</li>`:''}</ul></div>`:''}`;
+  const tabImp=`  ${gaps.length||gapsB.length?`<div class="card warn"><h3>${t('gapT')}</h3><p class="sm">${t('gapNote')}</p>${gaps.map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join('')}${gapsB.length?`<p class="sm" style="margin-top:8px">${nameO}:</p>${gapsB.map(id=>`<span class="tag">${esc(traitName(id))}</span>`).join('')}`:''}</div>`:''}
+  <div class="card"><h3>${t('askT')}</h3><ul>${qs.map(q=>`<li>${q}</li>`).join('')}</ul>${tips.length?`<h3 style="margin-top:12px">${t('tryT')}</h3><ul>${tips.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}</div>`;
+  const solo=(PREVIEW||PAY_ON)&&canPay(S.me);const tabCoach=`<div class="card coachc"><h3>${t('ct_coach')}</h3><p class="sm">${t('cmpCoachS',{n:nameO})}</p>${mem?`<p class="sm"><b>${t('coachOn')}</b></p>`:''}<div class="coachbtns"><button class="btn" data-a="sub" data-v="csub">${t('cmpSolo')}</button><button class="btn" data-a="sub" data-v="cpair">${t('cmpPair')}</button></div></div>`;
+  const tabBody={sim:tabSim,dif:tabDif,imp:tabImp,coach:tabCoach}[ct]||tabSim;
+  const saved=!!(P.savedCmp&&P.savedCmp[code]);
+  return head()+`<h2>${t('matchTitle',{n:nameO})}</h2>${hero}
+  <div class="ctabs" role="tablist">${tabs.map(x=>`<button role="tab" aria-selected="${ct===x[0]}" class="${ct===x[0]?'on':''}" data-a="ctab" data-v="${x[0]}">${t(x[1])}</button>`).join('')}</div>
+  ${tabBody}
+  <p class="sm">${t('disc')}</p><p class="sm">${t('keepNote')}</p><div class="cact"><button class="btn ghost sm2" data-a="cmpsave" data-code="${code}">${t(saved?'cmpSaved':'cmpSave')}</button><button class="btn ghost sm2" data-a="print">${t('cmpDl')}</button><button class="btn ghost sm2" data-a="cmpshare" data-code="${code}">${t('cmpShare')}</button></div><div class="bar"><div><button class="btn ghost" data-a="backm">${t('back')}</button></div></div>`+foot()}
 
 // ---------- sign-up gate (mock in preview; production = shell One ID + Turnstile) ----------
 const CC_PRI=['US','CO','MX','CA','GB','ES','BR','AR','PE','CL'];
@@ -2456,7 +2506,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gsopen'){if(d.id==='cc'&&S.gt)gateRead();const g=GS[d.id];if(g){S.gs=Object.assign({id:d.id},g);S.keepScroll=true;render()}return}
   if(a==='gsx'){if(e.target.closest('.gopt'))return;S.gs=null;S.keepScroll=true;render();return}
   if(a==='gspick'){const g=S.gs;S.gs=null;if(g){if(g.act==='mk'){S.me.mk[g.k]=Number(d.v);persist()}else if(g.act==='invk'){S.invKind=d.v}else if(g.act==='pk'){if(d.v==='three')S.pk='three';else if(S.pk==='three')S.pk='one'}else if(g.act==='cc'){gateRead();S.gt.cc=d.v}}S.keepScroll=true;render();return}
-  if(a==='start'){if(S.me){if(S.me.complete)S.screen='done';else if(!S.me.step&&!(S.me.must||[]).length){S.setup=S.me;S.screen='setup'}else S.screen='step'}else{const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name&&!S.setup.name)S.setup.name=firstName(SES.user.name);if(o){if(o.seek!=='any')S.setup.gender=o.seek;S.setup.seek=o.gender}S.screen='setup'}render();return}
+  if(a==='start'){if(S.me){if(S.me.complete)S.screen='done';else if(isFreshSetup(S.me)){S.setup=S.me;S.screen='setup'}else S.screen='step'}else{const inv=S.invite&&db.invites[S.invite];const o=inv&&db.profiles[inv.owner];S.setup=newProfile({lang:S.lang});if(SES&&SES.user&&SES.user.name&&!S.setup.name)S.setup.name=firstName(SES.user.name);if(o){if(o.seek!=='any')S.setup.gender=o.seek;S.setup.seek=o.gender}S.screen='setup'}render();return}
   if(a==='theme'){ls.set('om_theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');applyTheme();render();return}
   if(a==='mic'){startMic(d.t);return}
   if(a==='rvok'){S.me.rvTip=S.me.rvTip||{};S.me.rvTip[S.revise]=1;S.revise=null;persist();S.keepScroll=true;render();return}
@@ -2517,7 +2567,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='tpback'){S.goBack=1;if(S.tph==='rate'){if((S.rq||0)>0){S.rq--;S.dslide='inl'}else S.tph='pick';S.keepScroll=false;render();return}prevStep();return}
   if(a==='nmq'){const q=S.nameQ,G=S.gt;if(q&&G){if(d.v==='acct'){S.me.name=q.a}else{G.f=q.b}G.nameOk=1;S.nameQ=null;S.keepScroll=true;render();const b=document.querySelector('[data-a=gSend]');if(b)b.click()}return}
   if(a==='next'){nextStep();return}if(a==='prev'){S.goBack=1;if(S.dfin){S.dfin=0;S.dslide='inl';S.keepScroll=true;render();return}prevStep();return}
-  if(a==='gtcont'){S.gateTool=null;S.screen=(S.me&&!S.me.step&&!(S.me.must||[]).length)?'setup':'step';if(S.screen==='setup')S.setup=S.me;render();return}
+  if(a==='gtcont'){S.gateTool=null;S.screen=(S.me&&isFreshSetup(S.me))?'setup':'step';if(S.screen==='setup')S.setup=S.me;render();return}
   if(a==='retake'){S.rtk=true;S.keepScroll=true;render();return}
   if(a==='rtkx'){if(e.target.closest('.cfm')&&!e.target.closest('[data-a=rtkx]'))return;S.rtk=false;S.keepScroll=true;render();return}
   if(a==='rtkyes'){const P=S.me,fr=newProfile();if(!rtOK(P)){S.rtk=false;render();return}P.rtCredit=Math.max(0,(P.rtCredit||0)-1);P.past=(P.past||[]).concat({t:Date.now(),iq:iqExact(P)});['must','nice','deal','tol','bring','imp','points','pointsDone','dil','custom','mk','mkd','soc','step','complete'].forEach(k=>{P[k]=fr[k]});['neu','impLv','impWork','sortHist','tips','iqBank','plan'].forEach(k=>{delete P[k]});S.rtk=false;S.dq=0;S.coach=null;S.setup=P;S.screen='setup';persist();render();return}
@@ -2532,6 +2582,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='alertn'){const A=S.me.alerts||(S.me.alerts={n:1,t1:'08:00',t2:'19:00'});A.n=Number(d.v);persist();S.keepScroll=true;render();return}
   if(a==='mkinv'){const el=document.getElementById('invn');const label=(el.value||'').trim();if(!label){toast(t('invNeed'));el.focus();return}const code=mkCode();const kd=S.invKind||'partner';db.invites[code]={code,owner:S.me.id,label,kind:KINDS.includes(kd)?kd:'partner',invitee:null,created:Date.now()};save();S.share=code;render();return}
   if(a==='print'){window.print();return}
+  if(a==='cmpgo'){S.cmpgo=d.code;render();window.scrollTo(0,0);return}
+  if(a==='ctab'){S.ctab=d.v;S.keepScroll=true;render();return}
+  if(a==='cmpsave'){const P=S.me,c=d.code;P.savedCmp=P.savedCmp||{};const was=!!P.savedCmp[c];if(was)delete P.savedCmp[c];else P.savedCmp[c]=Date.now();save();render();
+    window.__cmpSeq=window.__cmpSeq||{};const my=(window.__cmpSeq[c]=(window.__cmpSeq[c]||0)+1),latest=()=>window.__cmpSeq[c]===my;
+    window.__cmpAck=window.__cmpAck||{};window.__cmpBase=window.__cmpBase||{};window.__cmpPend=window.__cmpPend||{};let sent=null;const undo=()=>{if(!latest())return;const tgt=(c in window.__cmpAck)?window.__cmpAck[c]:window.__cmpBase[c];if(tgt)P.savedCmp[c]=P.savedCmp[c]||Date.now();else delete P.savedCmp[c];save();render()};
+    if(!(db.auth&&db.auth.a)){toast(t(was?'cmpUnsavedT':'cmpSavedLocal'));return}
+    if(!(window.__cmpPend[c]>0))window.__cmpBase[c]=was;window.__cmpPend[c]=(window.__cmpPend[c]||0)+1;
+    window.__cmpQ=(window.__cmpQ||Promise.resolve()).then(()=>{sent=!!(P.savedCmp&&P.savedCmp[c]);const b={me:S.me,wallet:db.wallet,profiles:Object.fromEntries(Object.entries(db.profiles).slice(0,40)),invites:db.invites};
+    return fetch(ONEID+'/rest/v1/rpc/match_state_put',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+db.auth.a},body:JSON.stringify({b})}).then(r=>{if(!r.ok)throw 0;window.__cmpAck[c]=sent;if(latest())toast(t(was?'cmpUnsavedT':'cmpSavedT'))})}).catch(()=>{if(latest()){undo();toast(t('cmpSaveFail'))}}).then(()=>{window.__cmpPend[c]=Math.max(0,(window.__cmpPend[c]||1)-1)});return}
+  if(a==='cmpshare'){const inv=db.invites[d.code];const R=inv&&matchScore(S.me,db.profiles[inv.owner===S.me.id?inv.invitee:inv.owner],inv.kind||'partner');const m=t('cmpShareMsg',{b:R?t('b_'+R.band):''}),u='https://www.oneworldlabs.ai/match/';if(navigator.share){navigator.share({title:'OneSocial',text:m,url:u}).catch(()=>{})}else{try{navigator.clipboard.writeText(m+' '+u)}catch(e){}toast(t('cmpCopied'))}return}
   if(a==='mfull'){S.mfull=!S.mfull;S.keepScroll=true;render();return}
   if(a==='phdel'){delete S.me.photo;if(db.profiles[S.me.id])delete db.profiles[S.me.id].photo;save();persist();S.keepScroll=true;render();return}
   if(a==='tray'){S.trayOpen=!S.trayOpen;S.keepScroll=true;render();return}
@@ -2574,7 +2634,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='prov'){S.prov=d.v==='wompi'?'wompi':'stripe';render();return}
   if(a==='rvagree'){const key=S.rev.pack+'|'+(S.rev.code||'')+'|'+provOf();S.rvAgree=S.rvAgree===key?null:key;if(S.rvAgree)S.rvErr=false;render();return}
   if(a==='revpay'){const P=S.me;if(!canPay(P)||!S.rev||S.payBusy)return;if(S.rvAgree!==S.rev.pack+'|'+(S.rev.code||'')+'|'+provOf()){S.rvErr=true;render();return}const pk=S.rev.pack,cd=S.rev.code||'',pv=provOf();
-    if(EMBED&&pv==='wompi'&&COPP[pk]){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now(),prov:pv,trial:false,gate:false,amt:copFmt(COPP[pk])};save();ls.set('om_pend',id);S.payId=id;try{window.parent.postMessage({om:true,type:'pay',pack:pk,code:cd,id:id,label:copFmt(COPP[pk])},'*')}catch(e){}return}
     const go=tok=>{S.payBusy=true;render();const ret=EMBED?location.origin+'/match':location.origin+location.pathname;
       fetch(ONEID+'/functions/v1/'+(pv==='wompi'?'match-wompi-checkout':'match-checkout'),{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({pack:pk,code:cd,returnUrl:ret,trial:false})}).then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&j.url){const id='ord_'+Math.random().toString(36).slice(2,10);db.wallet.pending=db.wallet.pending||{};db.wallet.pending[id]={uid:P.id,pack:pk,code:cd||null,t:Date.now(),prov:pv,trial:false,gate:!!(S.rev&&S.rev.trial),amt:(pv==='wompi'&&COPP[pk]?copFmt(COPP[pk]):'$'+reviewItem(S.rev||{pack:pk}).price.toFixed(2))};save();ls.set('om_pend',id);try{(EMBED&&window.top?window.top:window).location.href=j.url}catch(e){window.open(j.url,'_blank')}return}S.payBusy=false;render();toast(t('payFail'))}).catch(()=>{S.payBusy=false;render();toast(t('payFail'))})};
     const A=db.auth;
@@ -2619,13 +2678,13 @@ if(EMBED){document.documentElement.classList.add('embed');
  const toTab=tb=>{if(!tb)return;if(tb==='settings'||tb==='me'||tb==='today'||tb==='matches'||tb==='conn'){if(S.me&&S.me.complete&&(S.screen==='done'||S.screen==='home')){S.tab=tb==='settings'?'settings':tb;S.screen='done';render()}}};
  window.addEventListener('message',ev=>{const m=ev.data;if(!m||m.om!==true)return;
   if(m.type==='paysettled'&&m.id){if(m.ok)settlePaid(m.id);else{S.payBusy=false;render()}return}
-  if(m.type==='tab'){S.wantTab=m.tab;{const tl=m.tool||({me:'me',today:'daily',matches:'matches',conn:'connect'})[m.tab];S.gateTool=(['me','daily','connect','matches','analysis'].includes(tl)&&S.me&&!S.me.complete)?tl:null}if(S.gateTool)render();else toTab(m.tab)}
+  if(m.type==='tab'){S.wantTab=m.tab;{const tl=m.tool||({me:'me',today:'daily',matches:'matches',conn:'connect'})[m.tab];S.pendTab={tab:m.tab,tool:tl};S.gateTool=(GATED_TOOLS.includes(tl)&&S.me&&!S.me.complete)?tl:null}if(S.gateTool)render();else if(EMBED&&!S.me&&!(SES&&SES.ready)){/* cold start: wait for the saved state, then re-check the gate */}else toTab(m.tab)}
   if(m.type==='session'&&m.access_token){SES=m;setTimeout(loadAcct,50);db.auth={a:m.access_token,r:m.refresh_token,exp:m.expires_at};if(m.lang){S.lang=normLang(m.lang);if(S.me)S.me.lang=S.lang}save();
    fetch(ONEID+'/rest/v1/rpc/match_state_get',{method:'POST',headers:{'Content-Type':'application/json',apikey:ONEID_KEY,Authorization:'Bearer '+m.access_token},body:'{}'}).then(r=>r.ok?r.json():null).then(bl=>{
     if(bl&&bl.me&&(!S.me||S.me.id!==bl.me.id)){db.profiles=Object.assign({},db.profiles,bl.profiles||{});db.profiles[bl.me.id]=bl.me;db.invites=Object.assign({},bl.invites||{},db.invites);db.wallet=Object.assign({promo:{},unlocked:{}},bl.wallet||{});ls.set('om_me',bl.me.id);S.me=bl.me;S.lang=m.lang?normLang(m.lang):(S.me.lang||S.lang);S.me.lang=S.lang;if(!S.me.complete&&(S.screen==='setup'||S.screen==='home'))S.screen='step'}
     if(S.me){embAcct();persist();if(S.me.complete){S.tab=S.wantTab&&['settings','me','today','matches','conn'].includes(S.wantTab)?S.wantTab:(S.tab==='me'?'today':S.tab);S.screen=needTrial(S.me)?'trial':'done'}}
     if(PAID_RET){const pid=ls.get('om_pend');if(S.me&&pid&&(db.wallet.pending||{})[pid]&&!(db.wallet.pending[pid]||{}).done){if(!S.order)settlePaid(pid);else S.screen='pay'}else if(S.order&&(db.wallet.pending||{})[S.order]&&(db.wallet.pending[S.order]||{}).done)S.screen='paid'}
-    SES.ready=1;fillName();render()}).catch(()=>{SES.ready=1;fillName();render()})}});
+    SES.ready=1;fillName();reGate();render()}).catch(()=>{SES.ready=1;fillName();reGate();render()})}});
  const postT=()=>{try{window.parent.postMessage({om:true,type:'title',title:(S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'')},'*')}catch(e){}};let lastT=null;const postT2=()=>{const x=S.screen==='setup'?setupTitle().replace(/&amp;/g,'&'):'';if(x!==lastT){lastT=x;postT()}};setInterval(postT2,400);
  const postH=()=>{try{const a=document.getElementById('app');window.parent.postMessage({om:true,type:'height',h:Math.ceil(a.offsetTop+a.offsetHeight+8)},'*')}catch(e){}};
  try{new ResizeObserver(postH).observe(document.getElementById('app'))}catch(e){}setInterval(postH,700);
