@@ -56,7 +56,7 @@
 .v2 .cm-card p{margin-top:12px;font-size:17px;line-height:1.55;color:var(--muted)}
 .v2 .cm-card .cm-act{margin-top:auto;padding-top:24px}
 .v2 .hero-cta .cm-ghost{min-height:56px;padding:0 30px;font-size:17px}@media (max-width:640px){.v2 .hero-cta .cm-ghost{width:auto;max-width:80%;padding:0 44px}}html[data-theme="dark"] .v2 .hero-cta .btn.cm-ghost{background:rgba(255,255,255,.04);color:#F5F7FA;border:1.5px solid rgba(45,212,191,.6);box-shadow:none}.v2 .cm-nw{display:inline-block}@media (max-width:899px){html.ow-f-vaia .v2 .hero2 .hero-copy::before{content:"";float:right;width:124px;height:100px}html.ow-f-vaia .v2 .hero2 .hero-copy h1{clear:right}html.ow-f-vaia .v2 .hero2 .cm-eyebrow{max-width:calc(100% - 132px)}}
-.v2 .cm-apps{padding-bottom:24px}
+.v2 .cm-apps{padding-bottom:24px;overflow-x:hidden;overflow-x:clip}
 .v2 .cm-apps .apps2{margin-top:0}
 @media (max-width:760px){.v2 .cm-vs,.v2 .cm-two{grid-template-columns:minmax(0,1fr)}.v2 .cm-col,.v2 .cm-card{padding:24px}.v2 .cm-chips{justify-content:flex-start}.v2 .cm-browse{text-align:left}}
 </style></head>
@@ -112,4 +112,4 @@
 <script src="../assets/v2/v2.js?v=v2i" defer></script>
 
 <script>/* feature flag vaia: her scripts load only when the flag is on */if(window.owFlag&&owFlag("vaia")){["vaia-living.js","vaia-living-home.js","vaia.js"].forEach(function(f){var s=document.createElement("script");s.src="../assets/"+f+"?v=09f8469a";s.async=false;document.body.appendChild(s)})}</script>
-<script id="cm-dbg">setTimeout(function(){var H=document.documentElement,W=H.clientWidth,base=H.scrollWidth,o=[];var c=[].slice.call(document.body.children).concat([].slice.call(document.querySelectorAll("main > *, .hero-copy > *, header > *")));c.forEach(function(e){var d=e.style.display;e.style.display="none";var sw=H.scrollWidth;e.style.display=d;if(sw<base)o.push((e.tagName+"."+(typeof e.className==="string"?e.className:"")+"#"+e.id).slice(0,50)+" ->"+sw)});var d=document.createElement("div");d.style.cssText="position:fixed;left:0;top:0;z-index:99999;background:#000;color:#ff0;font:11px monospace;padding:4px;white-space:pre;max-width:100%;overflow:hidden";d.textContent="W"+W+" sw"+base+"\n"+o.slice(0,10).join("\n");document.body.appendChild(d)},2500)</script></body></html>
+</body></html>
