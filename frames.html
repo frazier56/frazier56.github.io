@@ -1,4 +1,4 @@
 <!doctype html><meta charset="utf-8"><title>Phone frames</title>
 <style>body{margin:0;display:flex;gap:12px;padding:8px;background:#888}iframe{border:0;height:880px;background:#fff}</style>
 <iframe id="a" style="width:390px"></iframe><iframe id="b" style="width:360px"></iframe>
-<script>var q=location.search.slice(1)||'index.html';a.src=q;b.src=q;</script>
+<script>var q=location.search.slice(1)||'index.html',y=+(location.hash.slice(1)||0);a.src=q;b.src=q;[a,b].forEach(function(f){f.onload=function(){setTimeout(function(){f.contentWindow.scrollTo(0,y)},600)}});</script>
