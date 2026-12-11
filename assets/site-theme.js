@@ -14,6 +14,7 @@
   };
   var choice = null;
   try { choice = localStorage.getItem('owl_site_theme'); } catch (e) {}
+  if (/[?&]theme=dark/.test(location.search)) choice = 'dark';
   if (choice !== 'light' && choice !== 'dark') choice = null;
   var button = document.createElement('button');
   button.type = 'button'; button.className = 'site-theme-toggle';
