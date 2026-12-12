@@ -351,7 +351,7 @@ html{scroll-behavior:smooth}.v2 #find,.v2 #list{scroll-margin-top:70px}
 <script src="../assets/site-theme.js?v=wb26" defer></script>
 <script src="../assets/v2/v2.js?v=v2i" defer></script>
 
-<script>/* feature flag vaia: her scripts load only when the flag is on */if(window.owFlag&&owFlag("vaia")){["vaia-living.js","vaia-living-home.js","vaia.js"].forEach(function(f){var s=document.createElement("script");s.src="../assets/"+f+"?v=09f8469a";s.async=false;document.body.appendChild(s)})}</script>
+<script>/* feature flag vaia: her scripts load only when the flag is on */if(false){/* preview: VAIA hidden */["vaia-living.js","vaia-living-home.js","vaia.js"].forEach(function(f){var s=document.createElement("script");s.src="../assets/"+f+"?v=09f8469a";s.async=false;document.body.appendChild(s)})}</script>
 <script>(function(){var sec=document.querySelector('.cm-sw-sec');if(!sec)return;var sw=sec.querySelector('.cm-sw'),ps=sw.querySelectorAll('.cm-sw-p'),tb=sec.querySelector('.cm-sw-tabs'),ts=tb.querySelectorAll('[role=tab]'),ds=sec.querySelectorAll('.cm-sw-dots i'),cur=0;
 function fit(){sw.style.height=ps[cur].offsetHeight+'px'}if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit()});[].forEach.call(ps,function(p){ro.observe(p)})}
 function mark(i){if(i===cur&&sw.style.height)return;cur=i;tb.classList.toggle('t2',i===1);ts.forEach(function(t,k){var on=k===i;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});ds.forEach(function(d,k){d.classList.toggle('on',k===i)});fit()}
