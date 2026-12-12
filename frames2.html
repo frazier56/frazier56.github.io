@@ -4,7 +4,7 @@
 <script>
 var P=new URLSearchParams(location.search),p=P.get('p')||'index.html',t=P.get('t'),y=+(P.get('y')||0),s=+(P.get('s')||760),i=+(P.get('i')||7000),d=P.get('d');
 var src=p+(t==='dark'?'?theme=dark':'');var fr=[a,b];
-if(d){document.body.className='d';b.remove();fr=[a];s=+(P.get('s')||1300);}
+if(d){document.body.className='d';b.remove();a.style.width='1440px';fr=[a];s=+(P.get('s')||1300);}
 fr.forEach(function(f){f.src=src});
 function go(){fr.forEach(function(f){try{f.contentWindow.scrollTo(0,y)}catch(e){}});document.getElementById('y').textContent=y;}
 a.onload=function(){setTimeout(function(){go();setInterval(function(){y+=s;go()},i)},1200)};
