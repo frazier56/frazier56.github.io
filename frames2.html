@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><title>Frames</title>
-<style>body{margin:0;display:flex;gap:12px;padding:8px;background:#888;font:12px sans-serif}iframe{border:0;height:860px;background:#fff}#y{position:fixed;right:4px;bottom:4px;background:#000;color:#fff;padding:2px 6px}.d iframe{width:1440px;height:1560px;transform:scale(.54);transform-origin:0 0}</style>
+<style>body{margin:0;display:flex;gap:12px;padding:8px;background:#888;font:12px sans-serif}iframe{border:0;height:860px;background:#fff}#y{position:fixed;right:4px;bottom:4px;background:#000;color:#fff;padding:2px 6px}.d iframe{flex-shrink:0;height:1560px;transform-origin:0 0}</style>
 <div id="y">0</div><iframe id="a" style="width:390px"></iframe><iframe id="b" style="width:360px"></iframe>
 <script>
 var P=new URLSearchParams(location.search),p=P.get('p')||'index.html',t=P.get('t'),y=+(P.get('y')||0),s=+(P.get('s')||760),i=+(P.get('i')||7000),d=P.get('d');
 var src=p+(t==='dark'?'?theme=dark':'');var fr=[a,b];
-if(d){document.body.className='d';b.remove();a.style.width='1440px';fr=[a];s=+(P.get('s')||1300);}
+if(d){document.body.className='d';b.remove();var w=+(P.get('w')||1440);a.style.width=w+'px';a.style.transform='scale('+(780/w)+')';fr=[a];s=+(P.get('s')||1300);}
 fr.forEach(function(f){f.src=src});
 function go(){fr.forEach(function(f){try{f.contentWindow.scrollTo(0,y)}catch(e){}});document.getElementById('y').textContent=y;}
 a.onload=function(){setTimeout(function(){go();setInterval(function(){y+=s;go()},i)},1200)};
