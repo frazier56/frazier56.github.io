@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card style sample</title>
+<style>
+:root{--ink:#14151F;--muted:#5A6070;--teal:#0D9488;--gl-bg:rgba(255,255,255,.55);--gl-line:rgba(255,255,255,.7);--gl-sh:0 18px 50px rgba(20,20,40,.10);--bg:#FAFAF8;
+--b1:rgba(20,184,166,.32);--b2:rgba(123,92,240,.30);--b3:rgba(23,164,92,.22);--b4:rgba(226,113,29,.18);--b5:rgba(236,72,153,.18)}
+html[data-theme="dark"]{--ink:#F5F7FA;--muted:#A9B1C2;--teal:#2DD4BF;--gl-bg:rgba(20,26,44,.55);--gl-line:rgba(255,255,255,.10);--gl-sh:0 18px 50px rgba(0,0,0,.45);--bg:#0B0F1A;
+--b1:rgba(20,184,166,.50);--b2:rgba(123,92,240,.56);--b3:rgba(23,164,92,.42);--b4:rgba(226,113,29,.30);--b5:rgba(236,72,153,.30)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(40vmax 40vmax at 10% 10%,var(--b1),transparent 70%),
+radial-gradient(40vmax 40vmax at 90% 20%,var(--b2),transparent 70%),
+radial-gradient(40vmax 40vmax at 20% 80%,var(--b3),transparent 70%),
+radial-gradient(35vmax 35vmax at 85% 85%,var(--b4),transparent 70%),
+radial-gradient(30vmax 30vmax at 50% 50%,var(--b5),transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tog{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid var(--gl-line);background:var(--gl-bg);color:var(--ink);cursor:pointer;backdrop-filter:blur(16px)}
+.opt{margin-top:36px}
+.lbl{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.opt h2{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.grid{margin-top:18px;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.k{font-size:14px;font-weight:750;color:var(--teal)}
+h3{margin-top:8px;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+p{margin-top:10px;font-size:17px;line-height:1.55;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:linear-gradient(135deg,#2DD4BF,#0D9488);color:#04201D;font-weight:750;font-size:16px;text-decoration:none;box-shadow:0 10px 24px rgba(13,148,136,.3)}
+html[data-theme="light"] .btn{color:#fff}
+/* Now: glass card, photo on top */
+.glass{border-radius:28px;padding:24px;background:var(--gl-bg);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--gl-line);box-shadow:var(--gl-sh);overflow:hidden;display:flex;flex-direction:column}
+.glass .media{margin:-24px -24px 18px;aspect-ratio:16/9;overflow:hidden}
+.glass .media img{display:block;width:100%;height:100%;object-fit:cover}
+.glass .act{margin-top:auto;padding-top:22px}
+/* Option: full photo, text on top */
+.over{position:relative;border-radius:28px;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;box-shadow:var(--gl-sh);border:1px solid var(--gl-line)}
+.over img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(5,8,16,.55) 55%,rgba(5,8,16,.88) 100%)}
+.over>*:not(img){position:relative;z-index:1}
+.over .k{color:#5EEAD4}.over h3{color:#fff}.over p{color:rgba(255,255,255,.86)}
+.over .act{padding-top:18px}
+.over .btn{color:#04201D}
+.note{margin-top:10px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Card style sample</h1><button class="tog" type="button" id="tog">Dark mode</button></div>
+
+<section class="opt">
+<span class="lbl">Now</span>
+<h2>Photo on top, glass panel</h2>
+<div class="grid">
+<article class="glass"><div class="media"><img src="img/handshake.jpg" alt="Two people shaking hands over a signed job"></div><span class="k">OneJob</span><h3>Jobs that need a contract</h3><p>Put the job in writing and sign in the app. The Vault holds the money and pays out when the work is done.</p><div class="act"><a class="btn" href="#">See OneJob</a></div></article>
+<article class="glass"><div class="media"><img src="img/living.jpg" alt="Bright living room in a home for rent"></div><span class="k">OneHome</span><h3>Homes for rent and sale</h3><p>Rent or buy from agents and owners who have a OneScore.</p><div class="act"><a class="btn" href="#">See OneHome</a></div></article>
+</div>
+</section>
+
+<section class="opt">
+<span class="lbl">Option</span>
+<h2>Full photo, text on top</h2>
+<div class="grid">
+<article class="over"><img src="img/handshake.jpg" alt="Two people shaking hands over a signed job"><span class="k">OneJob</span><h3>Jobs that need a contract</h3><p>Put the job in writing and sign in the app. The Vault holds the money and pays out when the work is done.</p><div class="act"><a class="btn" href="#">See OneJob</a></div></article>
+<article class="over"><img src="img/living.jpg" alt="Bright living room in a home for rent"><span class="k">OneHome</span><h3>Homes for rent and sale</h3><p>Rent or buy from agents and owners who have a OneScore.</p><div class="act"><a class="btn" href="#">See OneHome</a></div></article>
+</div>
+</section>
+</div>
+<script>
+var t=document.getElementById('tog');
+t.addEventListener('click',function(){var d=document.documentElement,dark=d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dark?'light':'dark');t.textContent=dark?'Dark mode':'Light mode';});
+</script>
+</body>
+</html>
