@@ -54,6 +54,7 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - [Infrastructure](https://www.oneworldlabs.ai/infrastructure/): the one foundation every app shares: one profile (One ID), OneScore, OneSocial, payments, messages, reviews, contracts and signatures.
 - [Blog](https://www.oneworldlabs.ai/blog/) — every guide, filterable by topic (small business, hiring in Medellín, getting hired, events, homes, rides), e.g. https://www.oneworldlabs.ai/blog/topic/hire/
 - [What is OneScore?](https://www.oneworldlabs.ai/blog/what-is-onescore/)
+- [Medellín to Guatapé: bus, private car or tour (2026)](https://www.oneworldlabs.ai/blog/medellin-to-guatape-bus-private-car-day-trip-2026/)
 - [AI answering services for small business](https://www.oneworldlabs.ai/blog/ai-answering-service-small-business/)
 - [How to get more five-star reviews](https://www.oneworldlabs.ai/blog/get-more-five-star-reviews/)
 - [Event planning tips for first-time hosts](https://www.oneworldlabs.ai/blog/event-planning-tips/)
