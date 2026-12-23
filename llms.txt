@@ -53,6 +53,15 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - Guides by topic: [small business](https://www.oneworldlabs.ai/blog/topic/business/), [hiring in Medellín](https://www.oneworldlabs.ai/blog/topic/hire/), [getting hired](https://www.oneworldlabs.ai/blog/topic/work/), [events](https://www.oneworldlabs.ai/blog/topic/events/), [homes](https://www.oneworldlabs.ai/blog/topic/homes/), [private drivers](https://www.oneworldlabs.ai/blog/topic/rides/), [getting paid](https://www.oneworldlabs.ai/blog/topic/payments/)
 - [Infrastructure](https://www.oneworldlabs.ai/infrastructure/): the one foundation every app shares: one profile (One ID), OneScore, OneSocial, payments, messages, reviews, contracts and signatures.
 - [Blog](https://www.oneworldlabs.ai/blog/) — every guide, filterable by topic (small business, hiring in Medellín, getting hired, events, homes, rides), e.g. https://www.oneworldlabs.ai/blog/topic/hire/
+- [Where to live in Medellín: El Poblado, Laureles, Envigado or Sabaneta](https://www.oneworldlabs.ai/blog/where-to-live-medellin-el-poblado-laureles-envigado-sabaneta/)
+- [Jobs in Medellín for English speakers: where to look and what they pay](https://www.oneworldlabs.ai/blog/jobs-in-medellin-for-english-speakers/)
+- [Digital nomad in Medellín: internet, coworking and getting around (2026)](https://www.oneworldlabs.ai/blog/digital-nomad-medellin-internet-coworking-getting-around/)
+- [AI receptionist for real estate agents: never miss a buyer or seller call](https://www.oneworldlabs.ai/blog/ai-receptionist-real-estate-agents-never-miss-lead-call/)
+- [Medellín Christmas lights 2026: dates, hours, Metro and what to know](https://www.oneworldlabs.ai/blog/medellin-christmas-lights-alumbrados-2026-guide/)
+- [New Year's Eve in Medellín 2026: Metro hours, fireworks rules and how to plan the 31st](https://www.oneworldlabs.ai/blog/new-years-eve-medellin-2026-metro-fireworks-plans/)
+- [Can an AI receptionist answer calls in Spanish? What to test before you trust it](https://www.oneworldlabs.ai/blog/ai-receptionist-spanish-bilingual-callers-small-business/)
+- [Medellín taxi fares in 2026: the official rates and how to ride safely](https://www.oneworldlabs.ai/blog/medellin-taxi-fares-2026-official-rates-safety-tips/)
+- [Medellín to Guatapé: bus, private car or tour (2026)](https://www.oneworldlabs.ai/blog/medellin-to-guatape-bus-private-car-day-trip-2026/)
 - [What is OneScore?](https://www.oneworldlabs.ai/blog/what-is-onescore/)
 - [AI answering services for small business](https://www.oneworldlabs.ai/blog/ai-answering-service-small-business/)
 - [How to get more five-star reviews](https://www.oneworldlabs.ai/blog/get-more-five-star-reviews/)
