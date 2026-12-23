@@ -13,7 +13,7 @@
   var SRC = '/assets/audio/one-world-lounge.mp3?v=1';
   var LOOP = 3681391 / 44100;          /* exact length of the loop in seconds */
   var KEY = 'ow-music', VKEY = 'ow-music-vol', PKEY = 'ow-music-pos';
-  var DEF_VOL = 0.25;
+  var DEF_VOL = 0.20;                  /* Lee, 23 Dec 2026: 20 percent */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -63,8 +63,37 @@
     return loading;
   }
 
+  /* Lee, 23 Dec 2026: never two sounds at once. While any video on the page plays with its sound on,
+     the music is off; it comes back when that sound stops (unless the visitor turned the music off). */
+  function loud() {
+    return [].slice.call(document.querySelectorAll('video')).filter(function (v) {
+      return !v.paused && !v.ended && !v.muted && v.volume > 0;
+    });
+  }
+  var held = false;
+  function check() {
+    var h = loud().length > 0;
+    if (h === held) return;
+    held = h;
+    if (h) { resume = playing || pending; stop(); }
+    else if (resume) { resume = false; play(); }
+  }
+  var resume = false;
+  /* turning the music on by hand silences the video instead */
+  function quiet() {
+    var b = document.querySelector('.cm-sw-snd[aria-pressed="true"]');
+    if (b && loud().length) b.click();   /* the video's own button, so it shows the right state */
+    loud().forEach(function (v) { v.muted = true; });
+    held = false;
+  }
+  ['play', 'playing', 'pause', 'ended', 'volumechange', 'emptied'].forEach(function (n) {
+    document.addEventListener(n, check, true);   /* media events do not bubble: listen on the way down */
+  });
+
   var pending = false;
   function play() {
+    if (held) { resume = true; return; }
+    if (pending && ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }   /* a touch counts only when the finger lifts */
     if (playing || muted || pending) return;
     pending = true;
     var want = parseFloat(ssGet(PKEY)) || 0;
@@ -73,7 +102,7 @@
     if (ctx && ctx.state !== 'running') { try { resumed = ctx.resume() || resumed; } catch (e) {} }
     Promise.all([load(), resumed.catch(function () {})]).then(function () {
       pending = false;
-      if (playing || muted) return;
+      if (playing || muted || held) return;
       if (el) {
         el.volume = vol;
         try { el.currentTime = want % LOOP; } catch (e) {}
@@ -179,12 +208,12 @@
     setInterval(function () { wrap.style.display = document.querySelector('chat-widget[data-active="true"]') ? 'none' : ''; }, 400);
     btn.addEventListener('click', function () {
       if (playing && !muted) { muted = true; lsSet(KEY, 'off'); stop(); }
-      else { muted = false; lsSet(KEY, 'on'); play(); peek(); }
+      else { muted = false; lsSet(KEY, 'on'); quiet(); play(); peek(); }
       render();
     });
     slider.addEventListener('input', function () {
       setVol(slider.value / 100);
-      if (slider.value > 0 && (muted || !playing)) { muted = false; lsSet(KEY, 'on'); play(); }
+      if (slider.value > 0 && (muted || !playing)) { muted = false; lsSet(KEY, 'on'); quiet(); play(); }
       peek();
     });
     render();

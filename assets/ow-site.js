@@ -641,7 +641,46 @@
      The round speaker button bottom right; its own file so a page can work without it. */
   try {
     var mu = document.createElement('script');
-    mu.src = P + '/assets/ow-music.js?v=2'; mu.async = true;
+    mu.src = P + '/assets/ow-music.js?v=3'; mu.async = true;
     document.head.appendChild(mu);
+  } catch (e) {}
+  /* ---------------- inside the installed app (Lee, 23 Dec 2026) ----------------
+     The app's "One World Labs" link opens this site INSIDE the app. A store badge there is a loop: the store
+     says "Open", and Open brings back the app, still on this site. So in the app the badges go away, one
+     "Back to the app" button stays on screen, and coming back after a minute away goes
+     straight to the app. In a normal browser nothing changes. */
+  try {
+    (function () {
+      var APP = 'https://app.oneworldlabs.ai/', K = 'ow-in-app', C = window.Capacitor, yes = false;
+      try { yes = sessionStorage.getItem(K) === '1'; } catch (e) {}
+      if (!yes) {
+        var ua = navigator.userAgent || '';
+        yes = !!window.androidBridge || !!(C && C.isNativePlatform && C.isNativePlatform()) ||
+          (/; wv\)/.test(ua) && !/FBAN|FBAV|Instagram|WhatsApp|TikTok|musical_ly|Line\//i.test(ua) && document.referrer.indexOf(APP) === 0);
+      }
+      if (!yes) return;
+      try { sessionStorage.setItem(K, '1'); } catch (e) {}
+      var es = /^es/i.test(document.documentElement.lang || ''), label = es ? 'Volver a la app' : 'Back to the app';
+      var arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+      function link(cls) {
+        var a = document.createElement('a');
+        a.href = APP; a.className = 'ow-back ' + cls; a.innerHTML = arrow + '<span>' + label + '</span>';
+        return a;
+      }
+      function put() {
+        var st = document.createElement('style');
+        st.textContent = '.ow-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:99px;font:700 14px/1 Inter,system-ui,sans-serif;white-space:nowrap;text-decoration:none!important;color:#fff!important;background:linear-gradient(135deg,#14B8A6,#0B6B62);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 24px -8px rgba(11,15,26,.45)}' +
+          '.ow-back-float{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147481000}@media print{.ow-back{display:none}}';
+        document.head.appendChild(st);
+        document.body.appendChild(link('ow-back-float'));
+        [].slice.call(document.querySelectorAll('.cm-dl')).forEach(function (d) { d.style.display = 'none'; });
+      }
+      if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+      var left = 0;
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) left = Date.now();
+        else if (left && Date.now() - left > 60000) location.replace(APP);
+      });
+    })();
   } catch (e) {}
 })();
