@@ -63,6 +63,7 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - [Medellín taxi fares in 2026: the official rates and how to ride safely](https://www.oneworldlabs.ai/blog/medellin-taxi-fares-2026-official-rates-safety-tips/)
 - [Medellín to Guatapé: bus, private car or tour (2026)](https://www.oneworldlabs.ai/blog/medellin-to-guatape-bus-private-car-day-trip-2026/)
 - [How to find a good private driver in Medellín: where to look, what to ask, what to check (2026)](https://www.oneworldlabs.ai/blog/find-a-good-private-driver-medellin-what-to-ask-check/)
+- [Uber and DiDi passes for Colombian drivers: what changes when commission becomes a subscription (2026)](https://www.oneworldlabs.ai/blog/uber-didi-passes-colombia-drivers-commission-vs-subscription/)
 - [What is OneScore?](https://www.oneworldlabs.ai/blog/what-is-onescore/)
 - [AI answering services for small business](https://www.oneworldlabs.ai/blog/ai-answering-service-small-business/)
 - [How to get more five-star reviews](https://www.oneworldlabs.ai/blog/get-more-five-star-reviews/)
