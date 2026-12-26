@@ -66,6 +66,8 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - [Uber and DiDi passes for Colombian drivers: what changes when commission becomes a subscription (2026)](https://www.oneworldlabs.ai/blog/uber-didi-passes-colombia-drivers-commission-vs-subscription/)
 - [Uber One vs Club DiDi: what rider subscriptions cost in Colombia (2026)](https://www.oneworldlabs.ai/blog/uber-one-vs-club-didi-rider-subscriptions-colombia/)
 - [I paid for Uber Black and got something else. That is why I built OneRide for Medellín.](https://www.oneworldlabs.ai/blog/why-i-built-oneride-medellin-drivers-riders-wait-list/)
+- [OneRide affiliate programme: recommend a driver with your own QR code and earn an incentive](https://www.oneworldlabs.ai/blog/oneride-affiliate-qr-code-recommend-a-driver-earn-incentive/)
+- [OneRide driver referral programme: COP 100,000 when a driver you refer completes 25 trips](https://www.oneworldlabs.ai/blog/oneride-driver-referral-program-100000-pesos-25-trips/)
 - [What is OneScore?](https://www.oneworldlabs.ai/blog/what-is-onescore/)
 - [AI answering services for small business](https://www.oneworldlabs.ai/blog/ai-answering-service-small-business/)
 - [How to get more five-star reviews](https://www.oneworldlabs.ai/blog/get-more-five-star-reviews/)
