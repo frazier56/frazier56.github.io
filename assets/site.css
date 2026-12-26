@@ -151,7 +151,7 @@ html.ow-i18n-pending body{opacity:0;animation:owShow 0s 1.4s forwards}
 #ow-notice{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:#332a49;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.35;z-index:80;box-shadow:0 12px 30px #0003}
 #ow-notice[hidden]{display:none}
 /* Longer words in other languages (Russian, German, Portuguese…) must never push a phone screen sideways */
-html:not([lang="en"]) :is(h1,h2,h3,h4,p,li,a,span,strong,label){hyphens:auto;-webkit-hyphens:auto}
+html:not([lang="en"]) :is(p,li,a,span,strong,label){hyphens:auto;-webkit-hyphens:auto}html:not([lang="en"]) :is(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *){hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
 html:not([lang="en"]) :is(h1,h2,h3,h4){overflow-wrap:anywhere}
 html:not([lang="en"]) main :is(p,li){overflow-wrap:break-word}
 /* Chinese headings: break only between phrases, never inside a word like 日常生活 */
