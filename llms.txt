@@ -65,6 +65,7 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - [How to find a good private driver in Medellín: where to look, what to ask, what to check (2026)](https://www.oneworldlabs.ai/blog/find-a-good-private-driver-medellin-what-to-ask-check/)
 - [Uber and DiDi passes for Colombian drivers: what changes when commission becomes a subscription (2026)](https://www.oneworldlabs.ai/blog/uber-didi-passes-colombia-drivers-commission-vs-subscription/)
 - [Uber One vs Club DiDi: what rider subscriptions cost in Colombia (2026)](https://www.oneworldlabs.ai/blog/uber-one-vs-club-didi-rider-subscriptions-colombia/)
+- [Why we are starting with rides](https://www.oneworldlabs.ai/blog/why-we-start-with-rides/)
 - [I paid for Uber Black and got something else. That is why I built OneRide for Medellín.](https://www.oneworldlabs.ai/blog/why-i-built-oneride/)
 - [OneRide affiliate program: 10 dollars in ride credit for each approved driver](https://www.oneworldlabs.ai/blog/oneride-affiliate-qr/)
 - [OneRide driver referral bonus: 100,000 pesos after 20 paid rides](https://www.oneworldlabs.ai/blog/oneride-driver-referral/)
