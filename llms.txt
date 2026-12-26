@@ -15,7 +15,7 @@ Key facts:
 Live now (all open in the One World app):
 - [OneBusiness](https://www.oneworldlabs.ai/apps/onebusiness/): a small business's services, AI call answering (OneVoice), website (OnePage) and own app (OneApp) in one place.
 - [OneEvent](https://www.oneworldlabs.ai/apps/oneevent/): discover local events wherever hosts list them, buy tickets, or host your own with ticket sales and QR check-in.
-- [OneRide](https://www.oneworldlabs.ai/apps/oneride/): book a ride, or offer rides as a driver. Riders choose their driver and agree the price.
+- [OneRide](https://www.oneworldlabs.ai/apps/oneride/): private rides where riders choose their driver and agree the price. Not open to the public yet; launch planned for early 2027; wait list open at https://app.oneworldlabs.ai/oneridewaitlist/
 - [OneHome](https://www.oneworldlabs.ai/apps/onehome/): homes to rent or buy; message the hosts and agents directly and request viewings or stays. One World does not hold deposits.
 - [OnePay](https://www.oneworldlabs.ai/apps/onepay/): get paid by link or QR code with card, Nequi or PSE, send money to anyone, and keep a receipt for every sale.
 - [OneJob](https://www.oneworldlabs.ai/apps/onejob/): find work or hire talent, with the contract, payment and reviews for each job in one place.
@@ -45,7 +45,7 @@ Overview of all parts: https://www.oneworldlabs.ai/apps/
 - AI receptionist / AI answering service: OneVoice answers every call 24/7, books appointments, sends follow-up texts and updates the CRM. See https://www.oneworldlabs.ai/onevoice/
 - Rentals and homes in Medellín, Colombia: OneHome lists homes to rent or buy in Medellín; you message the hosts and agents directly and request viewings or stays. Rent and deposits are agreed with the host or agent, not held by One World. See https://www.oneworldlabs.ai/apps/onehome/
 - Jobs and hiring: OneJob lets people find work or hire talent, with the contract, payment and reviews for each job in one place. See https://www.oneworldlabs.ai/apps/onejob/
-- Rides: OneRide lets riders book a ride with a driver they choose, and lets drivers offer rides. See https://www.oneworldlabs.ai/apps/oneride/
+- Rides: OneRide is being built so riders can book a driver they choose and drivers can offer rides. It is not open to the public yet; the wait list is open. See https://www.oneworldlabs.ai/apps/oneride/
 - Events: OneEvent lists local events, sells tickets and handles QR check-in for hosts. See https://www.oneworldlabs.ai/apps/oneevent/
 - Payments in Colombia: OnePay lets a small business or freelancer get paid by link or QR code with card, Nequi or PSE, and keeps a receipt for every sale. See https://www.oneworldlabs.ai/apps/onepay/
 
