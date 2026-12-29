@@ -1084,6 +1084,7 @@ function showLoading(on){
   else { buildStepsStop(); stopPoll(); }
 }
 
+var BUILDER_PAUSED = true; /* 29 Dec 2026: the builder's storage on Vercel is off, so a finished build cannot be shown. Set to false when a test build finishes again. */
 function build(){
   $('b-err').style.display='none';
   ['in-email','in-name','in-phone','in-desc','in-url'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('errfield'); });
@@ -1111,6 +1112,7 @@ function build(){
     if (nm) state._company = nm;
   } else return err('b-err','Choose an option above.');
 
+  if (BUILDER_PAUSED) return showBuildError({ code:'PAUSED' });
   showLoading(true);
   fetch(API+'/api/oneapp-redesign', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
@@ -1132,7 +1134,10 @@ function buildErrorMessage(e){
 function showBuildError(e){
   showLoading(false);
   var box=$('b-err');
-  if (e && e.code === 'ALREADY_BUILT') {
+  if (e && e.code === 'PAUSED') {
+    box.innerHTML = 'The instant builder is paused for maintenance. Send us what you typed and our team will prepare your free preview.' +
+      '<div style="margin-top:12px"><button type="button" class="retrylink" onclick="requestManualBuild()">Send it to our team →</button></div>';
+  } else if (e && e.code === 'ALREADY_BUILT') {
     // Retrying will just hit the same block again — don't offer a "try again"
     // that can't succeed. Point straight at the resolution paths instead.
     box.innerHTML = esc(buildErrorMessage(e)) +
