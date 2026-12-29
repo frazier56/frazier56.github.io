@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Your free website preview | OnePage</title>
+<style>
+html,body{margin:0;height:100%;background:#faf7f6;font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;color:#2A0D0A}
+.bar{box-sizing:border-box;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;background:#2A0D0A;color:#fff}
+.bar b{font-size:14px;line-height:1.3;font-weight:600}.bar b i{font-style:normal;color:#DE8073;font-weight:800}
+.bar a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#782519;font-weight:800;font-size:15px;text-decoration:none}
+iframe{display:block;width:100%;height:calc(100% - 60px);border:0;background:#fff}
+.msg{display:flex;align-items:center;justify-content:center;height:calc(100% - 60px);padding:24px;box-sizing:border-box;text-align:center;font-size:17px;line-height:1.5}
+</style></head><body>
+<div class="bar"><b><i>One</i>Page preview.<br>Not live yet.</b><a id="go" href="/onepage/">Back</a></div>
+<div class="msg" id="m" role="status">Opening your preview…</div>
+<script>
+(function(){
+  var id=(new URLSearchParams(location.search).get('id')||'').replace(/[^a-z0-9]/g,''),m=document.getElementById('m');
+  document.getElementById('go').href='/onepage/'+(id?'?resume='+id:'');
+  function bad(t){m.textContent=t;}
+  if(!id)return bad('This link is not complete.');
+  fetch('https://auth.oneworldlabs.ai/functions/v1/onepage-builder?preview='+id).then(function(r){return r.status===404?null:r.json()}).then(function(j){
+    if(!j)return bad('This preview has expired. Free previews are saved for 48 hours.');if(!j.html)return bad('We could not open it just now. Try again in a minute.');
+    var f=document.createElement('iframe');f.title='Your website preview';f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');f.setAttribute('referrerpolicy','no-referrer');
+    f.srcdoc=j.html;m.replaceWith(f);
+  }).catch(function(){bad('We could not open it just now. Check your connection and try again.')});
+})();
+</script></body></html>

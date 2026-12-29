@@ -1050,7 +1050,7 @@ function stopPoll(){ if (pollTimer){ clearInterval(pollTimer); pollTimer=null; }
 function checkJob(){
   if (!pollJobId) return;
   var jobId = pollJobId;
-  fetch(API+'/api/oneapp-job-status?job='+encodeURIComponent(jobId))
+  fetch(BUILDER+'?job='+encodeURIComponent(jobId))
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
     .then(function(x){
       if (jobId !== pollJobId) return; // superseded (cancelled) while this poll was in flight
@@ -1086,7 +1086,8 @@ function showLoading(on){
   else { buildStepsStop(); stopPoll(); }
 }
 
-var BUILDER_PAUSED = true; /* 29 Dec 2026: the builder's storage on Vercel is off, so a finished build cannot be shown. Set to false when a test build finishes again. */
+var BUILDER = 'https://auth.oneworldlabs.ai/functions/v1/onepage-builder'; /* 29 Dec 2026: the builder runs on our own servers */
+var CHECKOUT_PAUSED = true; /* paying for a plan still has to move; until then the request goes to us */
 function build(){
   $('b-err').style.display='none';
   ['in-email','in-name','in-phone','in-desc','in-url'].forEach(function(id){ var e=$(id); if(e) e.classList.remove('errfield'); });
@@ -1114,9 +1115,8 @@ function build(){
     if (nm) state._company = nm;
   } else return err('b-err','Choose an option above.');
 
-  if (BUILDER_PAUSED) return showBuildError({ code:'PAUSED' });
   showLoading(true);
-  fetch(API+'/api/oneapp-redesign', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
+  fetch(BUILDER, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
     .then(function(x){
       if (!x.ok || !x.j.jobId) {
@@ -1191,7 +1191,7 @@ function finishShowResult(id, changes){
   try { localStorage.setItem('oa_last_preview', JSON.stringify({ id:id, ts:Date.now() })); } catch(e){}
   $('b-ask').style.display='none';
   $('b-result').style.display='block';
-  var pv = API + '/api/oneapp-preview?id=' + encodeURIComponent(id);
+  var pv = '/onepage/preview/?id=' + encodeURIComponent(id);
   state.pv = pv;
   $('prev-open').href = pv;
   var cl=$('chg-list'); cl.innerHTML='';
@@ -1311,7 +1311,7 @@ function claim(){
   }
 
   var btn=$('o-go'); btn.disabled=true; btn.textContent='One moment…';
-  if (BUILDER_PAUSED) { btn.disabled=false; pickPlan(state.plan); owContact.open({ name:c.name, email:c.email, phone:c.phone, features:['OnePage plan: '+state.plan], title:'Sign-up is paused for a moment', text:'Leave your details and we will set up your page with you.' }); return; }
+  if (CHECKOUT_PAUSED) { btn.disabled=false; pickPlan(state.plan); owContact.open({ name:c.name, email:c.email, phone:c.phone, features:['OnePage plan: '+state.plan], title:'Sign-up is paused for a moment', text:'Leave your details and we will set up your page with you.' }); return; }
   fetch(API+'/api/oneapp-checkout', { method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({ tier:state.plan, term:state.term, options:[], previewId:state.id, notes:$('in-notes').value.trim(), contact:c, sourceUrl:state.sourceUrl, siteName:state._siteName||'' }) })
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
@@ -1399,10 +1399,10 @@ function dismissPaid(){
    still exists (48h TTL) before showing the full pricing UI, instead of silently
    revealing an expired iframe under a page that otherwise looks normal. */
 function resumePreview(id){
-  var pv = API + '/api/oneapp-preview?id=' + encodeURIComponent(id);
-  fetch(pv).then(function(r){ return r.text().then(function(t){ return { ok:r.ok, t:t }; }); })
+  var pv = '/onepage/preview/?id=' + encodeURIComponent(id);
+  fetch(BUILDER+'?preview='+encodeURIComponent(id)).then(function(r){ return r.json().then(function(j){ return { gone:r.status===404, j:j }; }); })
     .then(function(x){
-      if (!x.ok || /preview expired/i.test(x.t)) {
+      if (x.gone) {
         try { localStorage.removeItem('oa_last_preview'); } catch(e){}
         var ask=$('b-ask');
         var note=document.createElement('div');
@@ -1410,7 +1410,7 @@ function resumePreview(id){
         note.textContent = 'That free preview has expired — free previews last 48 hours. Build a new one below, it only takes about a minute.';
         ask.insertBefore(note, ask.firstChild);
       } else {
-        state.id = id; showResult(id, []);
+        state.id = id; showResult(id, (x.j && x.j.changes) || []);
       }
     })
     .catch(function(){ state.id = id; showResult(id, []); });
