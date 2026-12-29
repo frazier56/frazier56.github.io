@@ -941,6 +941,8 @@ function openDrawer(on){
   $('drawer').setAttribute('aria-hidden', on?'false':'true');
 }
 function bookCall(src, prefill){
+  /* 29 Dec 2026: the old calendar is gone. The request is already saved when we know who it is; otherwise ask. */
+  if (window.owContact) { if (prefill && prefill.email) owContact.done(); else owContact.open({ features:['Book a call', src||''] }); return; }
   var f=$('cal-frame'), url = BOOKING_URL;
   if (prefill){
     var qs=[];
@@ -1340,7 +1342,7 @@ function build(){
 
   /* capture the lead the moment a design is made — best effort, never blocks the UI */
   try {
-    fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+    owSiteFetch('oneapp', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ name:name, email:email, phone:phone, company:name,
         features:['OneApp — free app design'],
         notes:'OneApp designer · '+cat+' · '+($('in-city').value.trim()||'no city')+' · '+desc }) }).catch(function(){});
@@ -1439,7 +1441,7 @@ function claim(){
 
   var btn=$('o-go'); btn.disabled=true; btn.textContent='One moment…';
 
-  var send = fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+  var send = owSiteFetch('oneapp', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ name:c.name, email:c.email, phone:c.phone, company:c.company,
       features: featLabels.length ? featLabels : [planLabel], notes: notes.join(' · ') }) }).catch(function(){});
 
@@ -1479,7 +1481,7 @@ function submitCustomInterest(){
   if (!name || !validEmail(email) || !phone) return err('pc-err','Please add your name, a valid email, and a phone number.');
   $('pc-err').style.display='none';
   var labels = pcSel.map(function(k){ var f=EXTRAS.filter(function(x){return x.k===k;})[0]; return f?f.t:k; });
-  fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+  owSiteFetch('oneapp', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ name:name, email:email, phone:phone, company:'',
       features: labels.length?labels:['Custom app'], notes:'OneApp — custom build interest (from $'+PRICE_CUSTOM+').' }) }).catch(function(){});
   closeCustomModal();
@@ -1574,5 +1576,6 @@ function dismissPaid(){
 <!-- ======================= PRE-SALE CHAT WIDGET (GHL LeadConnector) ======================= -->
 <div data-chat-widget data-widget-id="6a55ac3cc40835bdcdee59d9" data-location-id="9AHrSPtp1aptBzN06ZdE"></div>
 
-<script src="/assets/ow-grip.js?v=1" defer></script></body>
+<script src="/assets/ow-grip.js?v=1" defer></script><script defer src="/assets/ow-contact.js?v=1"></script>
+</body>
 </html>

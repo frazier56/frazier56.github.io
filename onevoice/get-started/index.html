@@ -778,6 +778,8 @@
     go.disabled=lock; go.style.pointerEvents=lock?'none':''; go.style.opacity=lock?'.55':'';
   }
   function ovStartCheckout(order, btn, orig){
+    /* 29 Dec 2026: the phone service is off, so nobody may be charged for it */
+    if(window.OV_PAUSED!==false){ var rv=document.getElementById('ovReview'); if(rv) rv.style.display='none'; if(window.owContact) owContact.open({ name:order&&(order.name||order.fullName)||'', email:order&&order.email||'', phone:order&&order.phone||'' }); return; }
     if(ovInFlight) return;                 // duplicate submit
     ovInFlight=true; ovLockGo(true);
     // stable per-attempt reference so the server can dedupe retries
@@ -1794,5 +1796,6 @@
 })();
 </script>
 
-<script src="/assets/ow-grip.js?v=1" defer></script></body>
+<script src="/assets/ow-grip.js?v=1" defer></script><script defer src="/assets/ow-contact.js?v=1"></script>
+</body>
 </html>

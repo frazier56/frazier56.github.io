@@ -923,6 +923,8 @@ function openDrawer(on){
   $('drawer').setAttribute('aria-hidden', on?'false':'true');
 }
 function bookCall(src, prefill){
+  /* 29 Dec 2026: the old calendar is gone. The request is already saved when we know who it is; otherwise ask. */
+  if (window.owContact) { if (prefill && prefill.email) owContact.done(); else owContact.open({ features:['Book a call', src||''] }); return; }
   var f=$('cal-frame');
   var url = BOOKING_URL;
   if (prefill){
@@ -964,7 +966,7 @@ function submitCustomInterest(){
   var name = $('pc-name').value.trim(), email = $('pc-email').value.trim(), phone = $('pc-phone').value.trim();
   if (!name || !validEmail(email) || !phone){ return err('pc-err','Please add your name, a valid email, and phone.'); }
   $('pc-err').style.display = 'none';
-  fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+  owSiteFetch('onepage', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ name:name, email:email, phone:phone, company:'', features:pcSel.length?pcSel:['Custom build'], notes:'From pricing table — custom $499+ interest.' }) })
     .catch(function(){});
   closeCustomModal();
@@ -976,7 +978,7 @@ function submitBooking(){
   var c={ name:$('bk-name').value.trim(), email:$('bk-email').value.trim(), phone:$('bk-phone').value.trim() };
   if(!c.name || !validEmail(c.email)) return err('bk-err','Add your name and a valid email.');
   var b=$('bk-go'); b.disabled=true; b.textContent='One moment…';
-  fetch(API+'/api/oneapp-request',{ method:'POST', headers:{'Content-Type':'application/json'},
+  owSiteFetch('onepage', { method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({ name:c.name, email:c.email, phone:c.phone, company:'', features:['Book a call'], notes:$('bk-note').value.trim() }) })
     .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
     .then(function(x){ if(!x.ok) throw new Error(x.j&&x.j.error||'Please try again.'); $('m-form').style.display='none'; $('m-done').style.display='block'; })
@@ -1168,7 +1170,7 @@ function requestManualBuild(){
   notesParts.push('(Submitted after the free AI build did not complete — customer opted for a manual build.)');
   var box=$('b-err');
   box.innerHTML = 'Sending your info…';
-  fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+  owSiteFetch('onepage', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ name:name, email:email, phone:'', company:name, features:['Manual OnePage build'], notes:notesParts.join(' · ') }) })
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
     .then(function(x){
@@ -1301,7 +1303,7 @@ function claim(){
       ? state.customFeatures.map(function(k){ var f=ADDONS.filter(function(a){ return a.k===k; })[0]; return f?f.t:k; })
       : ['Custom multi-page build (from $499)'];
     // capture the lead for Lee (best-effort), then open the calendar to pick a time
-    try { fetch(API+'/api/oneapp-request', { method:'POST', headers:{'Content-Type':'application/json'},
+    try { owSiteFetch('onepage', { method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({ name:c.name, email:c.email, phone:c.phone, company:c.company, features:featLabels, notes:($('in-notes').value.trim()+(state.sourceUrl?(' | current site: '+state.sourceUrl):'')) }) }); } catch(e){}
     var nameParts = c.name.split(' ');
     bookCall('custom', { first_name: nameParts[0], last_name: nameParts.slice(1).join(' '), email: c.email, phone: c.phone });
@@ -1309,6 +1311,7 @@ function claim(){
   }
 
   var btn=$('o-go'); btn.disabled=true; btn.textContent='One moment…';
+  if (BUILDER_PAUSED) { btn.disabled=false; pickPlan(state.plan); owContact.open({ name:c.name, email:c.email, phone:c.phone, features:['OnePage plan: '+state.plan], title:'Sign-up is paused for a moment', text:'Leave your details and we will set up your page with you.' }); return; }
   fetch(API+'/api/oneapp-checkout', { method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({ tier:state.plan, term:state.term, options:[], previewId:state.id, notes:$('in-notes').value.trim(), contact:c, sourceUrl:state.sourceUrl, siteName:state._siteName||'' }) })
     .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
@@ -1459,5 +1462,6 @@ function resumePreview(id){
 })();
 </script>
 
-<script src="/assets/ow-grip.js?v=1" defer></script></body>
+<script src="/assets/ow-grip.js?v=1" defer></script><script defer src="/assets/ow-contact.js?v=1"></script>
+</body>
 </html>
