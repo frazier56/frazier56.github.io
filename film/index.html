@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One World, a short film by Lee Frazier</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#000000">
+<meta name="description" content="What we built, why people need it, and what it can become.">
+<meta property="og:type" content="website"><meta property="og:title" content="One World, a short film by Lee Frazier">
+<meta property="og:description" content="What we built, why people need it, and what it can become. 8 minutes.">
+<meta property="og:image" content="https://www.oneworldlabs.ai/film/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:1180px;padding:0 16px}
+.logo{display:block;height:56px;width:auto;margin:0 0 18px}
+.box{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0f1a;box-shadow:0 30px 90px rgba(90,110,255,.22)}
+video{width:100%;height:100%;display:block;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin-top:20px}
+h1{font-size:clamp(20px,3.2vw,28px);line-height:1.2;margin:0;font-weight:750;letter-spacing:-.02em}p{margin:4px 0 0;color:#aeb6c8;font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:14px;color:#04211f;background:linear-gradient(135deg,#19cbbb,#5eead4);font-weight:750;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:17px;line-height:1.5;background:#0b0f1a}.msg.on{display:flex}
+.fine{margin-top:22px;font-size:13px;color:#8b93a7}
+@media(max-width:560px){main{padding:0}.logo,.row,.fine{margin-left:18px;margin-right:18px}.box{border-radius:0}.btn{width:100%}}
+</style></head><body><main>
+<img class="logo" src="logo.png" alt="One World">
+<div class="box"><video id="v" controls playsinline preload="metadata" poster="poster.jpg" controlslist="nodownload"></video><div class="msg" id="m" role="status"></div></div>
+<div class="row"><div><h1>A short film by Lee Frazier</h1><p>8 minutes. Best with sound.</p></div>
+<a class="btn" href="mailto:lee@oneworldlabs.ai?subject=One%20World">Email Lee</a></div>
+<p class="fine">Shared with you privately. Please do not post or forward this link. This is not an offer to sell shares.</p>
+</main><script>
+(function(){var v=document.getElementById('v'),m=document.getElementById('m'),k=(new URLSearchParams(location.search).get('v')||'').replace(/[^a-z0-9]/gi,''),tries=0,got=0;
+function say(t){m.textContent=t;m.className='msg on'}
+function load(at){if(!k)return say('This link is not complete. Please ask Lee for the full link.');
+ fetch('https://auth.oneworldlabs.ai/functions/v1/film-link?v='+k).then(function(r){if(r.status===404){say('This link does not work any more. Please ask Lee for a new one.');throw 0}if(!r.ok)throw 1;return r.json()}).then(function(d){m.className='msg';v.src=d.url;got=Date.now();if(at){v.addEventListener('loadedmetadata',function(){v.currentTime=at;v.play().catch(function(){})},{once:true})}}).catch(function(e){if(e===0)return;if(++tries<4)setTimeout(function(){load(at)},1500*tries);else say('The film could not load. Check your connection and open the link again.')})}
+v.addEventListener('error',function(){if(v.src&&tries<4){tries++;load(v.currentTime)}});
+load(0)})();
+</script></body></html>
