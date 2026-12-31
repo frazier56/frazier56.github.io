@@ -1,0 +1,22 @@
+/* Video link pages (sneak preview EN/ES, extended preview). Lee, 31 Dec 2026: the video stands by itself, everything else is small. */
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+main{width:100%;max-width:1120px;padding:0 16px;display:flex;flex-direction:column;align-items:center}
+.top{flex:0 0 clamp(72px,12vh,120px);display:flex;align-items:center;justify-content:center;width:100%}
+.logo{display:block;height:34px;width:auto}
+.box{position:relative;width:100%;max-width:calc((100vh - 270px)*16/9);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0f1a;box-shadow:0 30px 90px rgba(90,110,255,.22)}
+video{width:100%;height:100%;display:block;background:#000}
+h1{font-size:17px;line-height:1.3;margin:20px 0 14px;font-weight:650;letter-spacing:-.01em;text-align:center;color:#eef1f8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 17px;border-radius:19px;color:#fff;font-weight:650;font-size:14px;line-height:1;text-decoration:none;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.34);
+ -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:transform .15s,filter .15s;isolation:isolate}
+.btn::before{content:"";position:absolute;left:5px;right:5px;top:2px;height:46%;border-radius:15px 15px 12px 12px;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.06));z-index:-1;pointer-events:none}
+.btn::after{content:"";position:absolute;inset:-5px -4px}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.dl:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wa{background:linear-gradient(180deg,#2fd06c 0%,#17a84d 52%,#0b7f38 100%);box-shadow:0 8px 20px -6px rgba(23,190,86,.6),0 2px 4px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,60,24,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.ow{background:linear-gradient(105deg,#12a99b 0%,#109a91 62%,#5b63d8 86%,#8b4fe6 100%);box-shadow:0 8px 20px -6px rgba(70,120,220,.6),0 2px 4px rgba(0,0,0,.5),inset 0 -3px 6px rgba(10,20,80,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+.dl{margin-top:16px;padding:10px 14px;font-size:12px;color:#9aa3b8;text-decoration:none}.dl:hover{color:#fff}
+.msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:16px;line-height:1.5;background:#0b0f1a}.msg.on{display:flex}
+.fine{margin:18px 0 0;font-size:12px;line-height:1.5;color:#8b93a7;text-align:center;max-width:520px;padding:0 18px}
+@media(max-width:560px){main{padding:0}.box{border-radius:0;max-width:none}.top{flex-basis:clamp(84px,17vh,150px)}.logo{height:32px}}
