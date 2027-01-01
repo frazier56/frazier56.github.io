@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Save video · One World</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf8;color:#14161e;min-height:100vh;display:grid;place-items:start center;padding:22px 16px}
+main{width:100%;max-width:440px;display:grid;gap:14px}h1{font-size:22px;line-height:1.2;margin:0}p{margin:0}
+video{width:100%;max-height:52vh;border-radius:16px;background:#000;display:block}
+.b{display:flex;align-items:center;justify-content:center;min-height:54px;border:0;border-radius:16px;font:800 17px/1.2 inherit;font-family:inherit;padding:8px 14px;text-align:center;text-decoration:none;width:100%;cursor:pointer;background:#fff;color:#14161e;box-shadow:0 1px 5px rgba(0,0,0,.16)}
+.go{background:linear-gradient(90deg,#0b7f75,#12a294);color:#fff}[hidden]{display:none!important}
+.t{height:10px;border-radius:6px;background:#dedfe3;overflow:hidden}.t i{display:block;height:100%;width:0;background:#12a294;transition:width .2s}
+@media(prefers-color-scheme:dark){body{background:#08090b;color:#fff}.b:not(.go){background:#33363f;color:#fff}.t{background:#33363f}}</style></head>
+<body><main><h1 id="h">Getting the video ready</h1><div class="t" id="t"><i id="i"></i></div><p id="p" role="status">Keep this page open.</p>
+<button class="b go" id="s" hidden>Send to Instagram or another app</button><a class="b" id="d" hidden>Save to this device</a><a class="b" id="o" hidden>Open the video by itself</a>
+<video id="v" controls playsinline preload="none" hidden></video></main>
+<script>(async()=>{const q=new URLSearchParams(location.search),$=x=>document.getElementById(x);let u=null;try{u=new URL(q.get("v"))}catch{}
+const ok=u&&u.protocol==="https:"&&/\.mp4$/i.test(u.pathname)&&(["www.oneworldlabs.ai","app.oneworldlabs.ai"].includes(u.hostname)||(u.hostname==="wseblryyqxawvbjmylbo.supabase.co"&&u.pathname.startsWith("/storage/v1/object/public/videos/")));
+const say=(h,p)=>{$("h").textContent=h;$("p").textContent=p};
+if(!ok){$("t").hidden=true;say("This link is not complete","Go back to the Videos tab and tap Download again.");return}
+const name=((q.get("n")||"one-world-video").replace(/[^A-Za-z0-9_-]/g,"").slice(0,80)||"one-world-video")+".mp4";
+$("o").href=u.href;
+try{const r=await fetch(u.href);if(!r.ok)throw 0;const all=Number(r.headers.get("content-length"))||0,rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;const mb=Math.round(n/1e6);if(all){$("i").style.width=Math.min(100,100*n/all)+"%";$("p").textContent=mb+" of "+Math.round(all/1e6)+" MB. Keep this page open."}else $("p").textContent=mb+" MB. Keep this page open."}
+if(all&&n<all)throw 0;const f=new File(c,name,{type:"video/mp4"}),b=URL.createObjectURL(f);$("t").hidden=true;$("d").href=b;$("d").download=name;$("d").hidden=false;$("v").src=b;$("v").hidden=false;
+let sh=false;try{sh=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch{}
+say("The video is ready",sh?"Send it straight to Instagram, or save it to this device first.":"Tap Save, then upload it from your files.");if(!sh)$("d").classList.add("go");
+$("s").hidden=!sh;$("s").onclick=async()=>{try{await navigator.share({files:[f]})}catch(x){if(x&&x.name!=="AbortError")$("p").textContent="That did not open. Tap Save, then upload it from your gallery."}};
+if(!sh)$("d").click()}catch{$("t").hidden=true;say("The download stopped","Check your connection, then reload this page. You can also open the video and save it from there.");$("o").hidden=false}})()</script></body></html>
