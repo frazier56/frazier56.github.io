@@ -1994,8 +1994,6 @@
  "Browse now": "Explore ahora",
  "List your business free": "Publique su negocio gratis",
  "Why we built it": "Por qué lo creamos",
- "Social media turned into TV.": "Las redes sociales se volvieron televisión.",
- "Shows, then commercials, then more shows. The ads are there, but you only see the ones the algorithm picks, one at a time.": "Programas, comerciales y más programas. Los anuncios están ahí, pero solo ve los que escoge el algoritmo, uno a la vez.",
  "On social media": "En redes sociales",
  "On One World": "En One World",
  "Search. Compare. Choose.": "Busque. Compare. Elija.",
@@ -2119,7 +2117,7 @@
  "Download the app": "Descargue la app",
  "Soon": "Pronto",
  "Tap for sound": "Toque para oír",
- "Typical social media": "Redes sociales típicas",
+ "Typical social media": "Redes sociales",
  "Click one ad and you see the same kind for weeks.": "Abre un anuncio y ve anuncios iguales por semanas.",
  "Drivers · Medellín": "Conductor · Medellín",
  "Driver": "Conductor",
@@ -2236,5 +2234,9 @@
  "Six minutes with Lee Frazier, the founder.": "Seis minutos con Lee Frazier, el fundador.",
  "Captions in English and Spanish.": "En inglés, con subtítulos en español.",
  "The One World film": "La película de One World",
- "Play the One World film": "Reproducir la película de One World"
+ "Play the One World film": "Reproducir la película de One World",
+ "Social media is the new TV.": "Las redes sociales son la nueva televisión.",
+ "Remember when the whole family watched the same show, and everyone saw the same commercials?": "¿Se acuerda cuando toda la familia veía la misma novela y a todos les salían los mismos comerciales?",
+ "Today we watch our phones, and no two people see the same ads. An algorithm decides which businesses you see, and which ones you never hear about.": "Hoy miramos el celular, y a cada quien le salen anuncios distintos. Un algoritmo decide qué negocios ve usted y de cuáles nunca se entera.",
+ "One World removes the algorithm, so more people can see small businesses.": "One World quita el algoritmo, para que más gente vea los negocios pequeños."
 }
