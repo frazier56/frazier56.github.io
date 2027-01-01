@@ -10,16 +10,16 @@ video{width:100%;max-height:52vh;border-radius:16px;background:#000;display:bloc
 <button class="b go" id="s" hidden>Send to Instagram or another app</button><a class="b" id="d" hidden>Save to this device</a><a class="b" id="o" hidden>Open the video by itself</a>
 <video id="v" controls playsinline preload="none" hidden></video></main>
 <script>(async()=>{const q=new URLSearchParams(location.search),$=x=>document.getElementById(x);let u=null;try{u=new URL(q.get("v"))}catch{}
-const ok=u&&u.protocol==="https:"&&/\.mp4$/i.test(u.pathname)&&(["www.oneworldlabs.ai","app.oneworldlabs.ai"].includes(u.hostname)||(u.hostname==="wseblryyqxawvbjmylbo.supabase.co"&&u.pathname.startsWith("/storage/v1/object/public/videos/")));
-const say=(h,p)=>{$("h").textContent=h;$("p").textContent=p};
+const ok=u&&u.protocol==="https:"&&/\.(mp4|jpg)$/i.test(u.pathname)&&(["www.oneworldlabs.ai","app.oneworldlabs.ai"].includes(u.hostname)||(u.hostname==="wseblryyqxawvbjmylbo.supabase.co"&&u.pathname.startsWith("/storage/v1/object/public/videos/")));
+const pic=ok&&/\.jpg$/i.test(u.pathname),W=t=>pic?t.replace(/video/g,"cover"):t;const say=(h,p)=>{$("h").textContent=W(h);$("p").textContent=W(p)};
 if(!ok){$("t").hidden=true;say("This link is not complete","Go back to the Videos tab and tap Download again.");return}
-const name=((q.get("n")||"one-world-video").replace(/[^A-Za-z0-9_-]/g,"").slice(0,80)||"one-world-video")+".mp4";
-$("o").href=u.href;
+const name=((q.get("n")||"one-world-video").replace(/[^A-Za-z0-9_-]/g,"").slice(0,80)||"one-world-video")+(pic?".jpg":".mp4");
+$("o").href=u.href;if(pic){document.title="Save cover · One World";$("h").textContent="Getting the cover ready";$("o").textContent="Open the cover by itself"}
 /* Inside the installed One World app (an Android web view) nothing can be saved or shared. This address is not in the app's own list, so Android opens it in the phone's browser; it forwards back to this same page there. */
 const wv=/; wv\)/.test(navigator.userAgent)||(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||/(iPhone|iPad)(?!.*Safari\/)/.test(navigator.userAgent);
 if(wv){$("t").hidden=true;const g="https://frazier56.github.io/save/"+location.search;$("o").textContent="Open in my browser";$("o").href=g;$("o").classList.add("go");$("o").hidden=false;say("Opening your browser","The app cannot save videos, so your phone's browser does it. If it did not open, tap the button.");location.href=g;return}
 try{const r=await fetch(u.href);if(!r.ok)throw 0;const all=Number(r.headers.get("content-length"))||0,rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;const mb=Math.round(n/1e6);if(all){$("i").style.width=Math.min(100,100*n/all)+"%";$("p").textContent=mb+" of "+Math.round(all/1e6)+" MB. Keep this page open."}else $("p").textContent=mb+" MB. Keep this page open."}
-if(all&&n<all)throw 0;const f=new File(c,name,{type:"video/mp4"}),b=URL.createObjectURL(f);$("t").hidden=true;$("d").href=u.origin===location.origin?u.href:b;$("d").download=name;$("d").hidden=false;$("v").src=b;$("v").hidden=false;
+if(all&&n<all)throw 0;const f=new File(c,name,{type:pic?"image/jpeg":"video/mp4"}),b=URL.createObjectURL(f);$("t").hidden=true;$("d").href=u.origin===location.origin?u.href:b;$("d").download=name;$("d").hidden=false;if(pic){const im=new Image;im.src=b;im.alt="Cover";im.style.cssText="display:block;width:min(70%,280px);margin:18px auto 0;border-radius:16px";$("v").after(im)}else{$("v").src=b;$("v").hidden=false}
 let sh=false;try{sh=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch{}
 say("The video is ready",sh?"Send it straight to Instagram, or save it to this device first.":"Tap Save, then upload it from your files.");if(!sh)$("d").classList.add("go");
 $("s").hidden=!sh;$("s").onclick=async()=>{try{await navigator.share({files:[f]})}catch(x){if(x&&x.name!=="AbortError")$("p").textContent="That did not open. Tap Save, then upload it from your gallery."}};
